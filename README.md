@@ -2,23 +2,29 @@
 
 Sodobna statična portfeljska spletna stran za ilustratorko **Moniko Klobčar** (`monikaklobcar.com`), zgrajena z **Astro** (`output: 'static'`), **Tailwind CSS**, **Astro Content Collections** in konfiguracijo za **Pages CMS**.
 
+## Računi in ključni naslovi
+
+- **GitHub račun:** `monikaklobcar` (`monika.klobcar@gmail.com`)
+- **GitHub repozitorij:** https://github.com/monikaklobcar/monikaklobcar-web
+- **Predogled (GitHub Pages):** https://monikaklobcar.github.io/monikaklobcar-web/
+- **Urejevalnik za Moniko (Pages CMS):** https://app.pagescms.org (prijava z GitHub računom `monikaklobcar`)
+- **Produkcijska domena (kasneje):** `monikaklobcar.com` (trenutno se je ne dotikamo)
+
 ## Ključne lastnosti
 
-- **Dvojezičnost (EN / SL):** popolna podpora za angleški in slovenski jezik z gumbom za preklop v glavi. Privzeti jezik je mogoče kadarkoli spremeniti v `src/content/settings/site.json` (`vDefaultLang: "en"` ali `"sl"`) ali neposredno v Pages CMS.
+- **Dvojezičnost (EN / SL):** popolna podpora za angleški in slovenski jezik s preklopnikom `EN | SL` v glavi. Privzeti jezik je trenutno **angleščina (`en`)** in ga je mogoče kadarkoli spremeniti v `Nastavitve strani` v Pages CMS (`vDefaultLang`).
 - **Vseh 7 kategorij dela s specifičnimi postavitvami:**
   - *Books* in *Boardgames*: vodoravni projektni trakovi (*Strips*) s puščicami in nalaganjem dodatnih projektov.
   - *Character Design*: 3-stolpčna mreža kartic (*Character Sheets*).
   - *AR/VR*: 2-stolpčna temna predstavitev s 3D nagibom ob premiku miške.
   - *Cartoons & Animation*, *Conceptual Illustration*, *Personal Work*: uredniška *Masonry* galerija.
-- **Samodejna optimizacija slik:** vse slike v `src/assets/images/` Astro samodejno pretvori v **AVIF** in **WebP** v več odzivnih velikostih (`sharp`). Uporabniku slik nikoli ni treba ročno pomanjševati.
-- **Globalno stikalo za trgovino (`vShowShop`):** z enim klikom v Pages CMS je mogoče prikazati ali skriti trgovino.
-- **Book a Call (Cal.com):** ko je v nastavitvah vnesena povezava `vCalComLink`, se v modalnem oknu odpre pravi Cal.com koledar; dokler je polje prazno, deluje interaktivno testno stanje.
-- **Lightbox:** podpora za povečavo slik, puščice in tipkovnico (`Esc`, `←`, `→`).
+- **Samodejna optimizacija slik:** vse slike v `src/assets/images/` Astro samodejno pretvori v **AVIF** in **WebP** v več odzivnih velikostih (`sharp`), animirani GIF-i pa ostanejo animirani. Uporabniku slik nikoli ni treba ročno pomanjševati.
+- **Globalno stikalo za trgovino (`vShowShop`):** trenutno vklopljeno (`true`); z enim klikom v Pages CMS je mogoče trgovino skriti ali znova prikazati.
+- **Book a Call (Cal.com):** trenutno v **testnem stanju**. Ko Monika ustvari račun na [cal.com](https://cal.com) in v Pages CMS pod *Nastavitve strani → Cal.com povezava* vnese svoj naslov (npr. `monika-klobcar/25min`), se gumb samodejno preklopi na pravi Cal.com koledar.
 
 ## Struktura podatkov (Astro Content Collections)
 
-Podatki so strogo ločeni od oblikovanja:
-- `src/content/projects/` — projekti (`.md`) za vseh 7 kategorij
+- `src/content/projects/` — projekti (`.md`) za vseh 7 kategorij (49 uvoženih projektov z obstoječe strani)
 - `src/content/shop/` — izdelki trgovine (`.md`)
 - `src/content/clients/` — logotipi naročnikov za vrtečo pasico (`.json`)
 - `src/content/settings/site.json` — globalne nastavitve (`vDefaultLang`, `vShowShop`, `vCalComLink`, besedila za *Home* in *About*)
@@ -27,35 +33,37 @@ Podatki so strogo ločeni od oblikovanja:
 
 ```bash
 npm install
-npm run dev       # lokalni razvojni strežnik
+npm run dev       # lokalni razvojni strežnik (http://localhost:4321/)
 npm run build     # gradnja statične strani v dist/
 npm run preview   # predogled zgrajene strani
 ```
 
 ## Zajem vsebine z obstoječe strani (`monikaklobcar.com`)
 
-Skripta v dveh varnih korakih zajame besedila in slike z obstoječe strani:
+```bash
+npm run fetch:legacy   # varno zajame besedila in slike v začasno mapo _import_staging/
+npm run import:legacy  # uvozi potrjene projekte iz _import_staging/proposal.json v src/content/projects/
+```
 
-1. **Zajem in priprava predloga (ne spreminja `src/content/projects/`):**
+## Navodila za Moniko (urejanje strani s kateregakoli računalnika)
+
+1. Odpri https://app.pagescms.org in se prijavi z GitHub računom **`monikaklobcar`** (`monika.klobcar@gmail.com`).
+2. Izberi repozitorij **`monikaklobcar/monikaklobcar-web`**.
+3. V levem meniju lahko brez programiranja urejaš:
+   - **Projekti (Portfelj)** — dodajanje novih projektov, nalaganje slik poljubne velikosti, izbira kategorije in obkljukanje *Prikaži na domači strani*.
+   - **Trgovina (Izdelki)** — dodajanje/urejanje grafik in knjig.
+   - **Naročniki (Vrteča pasica)** — dodajanje logotipov naročnikov.
+   - **Nastavitve strani** — stikalo za prikaz/skritje trgovine (`vShowShop`), vnos **Cal.com** povezave (`vCalComLink`), izbira privzetega jezika (`EN` / `SL`) in urejanje besedila *O meni*.
+4. Ob kliku na **Save** se spletna stran v približno minuti samodejno posodobi.
+
+## Prva aktivacija objave (enkratni postopek)
+
+1. Potisni lokalno kodo na GitHub:
    ```bash
-   npm run fetch:legacy
-   ```
-   Rezultati se shranijo v začasno mapo `_import_staging/` (pregled v `_import_staging/PROPOSAL.md` in uredljiv seznam v `_import_staging/proposal.json`).
-
-2. **Uvoz potrjenih projektov:**
-   ```bash
-   npm run import:legacy
-   ```
-
-## Kako Monika ureja stran s svojega računalnika (GitHub + Pages CMS)
-
-1. Ustvari nov repozitorij na GitHubu in potisni to mapo na vejo `main`:
-   ```bash
-   git add .
-   git commit -m "Initial Astro portfolio backbone"
-   git branch -M main
-   git remote add origin <URL-TVOJEGA-REPOZITORIJA>
+   cd /Volumes/Data/monikaklobcar-web
    git push -u origin main
    ```
-2. V nastavitvah GitHub repozitorija (*Settings → Pages*) izberi **Source: GitHub Actions**. Ob vsaki spremembi bo `.github/workflows/deploy.yml` samodejno zgradil in objavil predogled strani na GitHub Pages (brez poseganja v produkcijsko domeno `monikaklobcar.com`).
-3. Na [app.pagescms.org](https://app.pagescms.org) se Monika prijavi z GitHub računom in izbere ta repozitorij. Pages CMS samodejno prebere `.pages.yml` in ji prikaže preprost slovenski vmesnik za dodajanje projektov, slik, naročnikov, izdelkov in nastavitev — brez programiranja ali lokalnega Gita.
+2. V repozitoriju https://github.com/monikaklobcar/monikaklobcar-web odpri **Settings → Pages** in pod **Build and deployment → Source** izberi **GitHub Actions**.
+3. Ko se pod zavihkom **Actions** obarva zelena kljukica, je predogled v živo na:
+   https://monikaklobcar.github.io/monikaklobcar-web/
+4. **Ne pozabi na Cal.com:** ko boš pripravljena na pravo rezerviranje klicev, ustvari brezplačni račun na https://cal.com in v Pages CMS v polje *Cal.com povezava* vnesi svoj naslov (npr. `monika-klobcar/25min`).
