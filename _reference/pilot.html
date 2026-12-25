@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monika Klobčar — Illustrator & Visual Storyteller</title>
+
+  <!-- Google Fonts: Fraunces (Editorial Display Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF8F5',
+            paperDark: '#F2EFE9',
+            ink: '#1E1D1B',
+            inkMuted: '#5C5852',
+            terracotta: '#D95D39',
+            terracottaDark: '#B84727',
+            tealForest: '#2E6F68',
+            ochre: '#E5A93B',
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base editorial styling */
+    body {
+      background-color: #FAF8F5;
+      color: #1E1D1B;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Seamless Infinite Client Logos Marquee ('vrteča pasica') */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Hide scrollbar for horizontal project strips while keeping smooth scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle 3D Tilt Card for AR/VR showcase */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+    }
+
+    /* Dropdown animation */
+    .dropdown-panel {
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .dropdown-open .dropdown-panel {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Modal fade transition */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-ochre/30 selection:text-ink">
+
+  <!-- =========================================================
+       1. STICKY HEADER & NAVIGATION
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-ink/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+      
+      <!-- Left: Whimsical SVG Emblem + Wordmark -->
+      <button id="brand-home-btn" class="flex items-center gap-3 group focus:outline-none text-left" aria-label="Go to Home">
+        <span class="w-10 h-10 rounded-full bg-tealForest/10 border border-tealForest/25 flex items-center justify-center group-hover:bg-terracotta/15 group-hover:border-terracotta/40 transition-colors">
+          <!-- Custom Whimsical Frog & Moon Emblem SVG -->
+          <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="21" r="12" fill="#2E6F68" />
+            <circle cx="13" cy="12" r="4.5" fill="#2E6F68" />
+            <circle cx="27" cy="12" r="4.5" fill="#2E6F68" />
+            <circle cx="13" cy="12" r="2.2" fill="#FAF8F5" />
+            <circle cx="27" cy="12" r="2.2" fill="#FAF8F5" />
+            <circle cx="13.5" cy="12" r="1.1" fill="#1E1D1B" />
+            <circle cx="27.5" cy="12" r="1.1" fill="#1E1D1B" />
+            <path d="M13 23.5C16.5 27 23.5 27 27 23.5" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round" />
+            <circle cx="11" cy="21" r="2" fill="#D95D39" opacity="0.85" />
+            <circle cx="29" cy="21" r="2" fill="#D95D39" opacity="0.85" />
+            <path d="M32 6L33.2 8.8L36 10L33.2 11.2L32 14L30.8 11.2L28 10L30.8 8.8L32 6Z" fill="#E5A93B" />
+          </svg>
+        </span>
+        <span class="font-sans font-bold tracking-[0.14em] text-sm sm:text-base text-ink group-hover:text-terracotta transition-colors">
+          MONIKA KLOBČAR
+        </span>
+      </button>
+
+      <!-- Right: Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-7" aria-label="Main Navigation">
+        <!-- WORK Dropdown -->
+        <div id="work-dropdown-wrapper" class="relative">
+          <button id="work-dropdown-btn" class="flex items-center gap-1.5 text-sm font-semibold tracking-wide text-ink hover:text-terracotta transition-colors py-2 focus:outline-none" aria-expanded="false" aria-haspopup="true">
+            <span>WORK</span>
+            <svg id="work-chevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </button>
+
+          <!-- 7 Categories Dropdown Menu -->
+          <div class="dropdown-panel absolute left-0 mt-2 w-60 rounded-2xl bg-paper border border-ink/10 shadow-xl py-2.5 z-50">
+            <button data-category="books" class="work-cat-link w-full text-left px-4 py-2.5 text-sm font-medium text-ink hover:bg-paperDark hover:text-terracotta flex items-center justify-between transition-colors">
+              <span>Books</span>
+              <span class="text-xs text-inkMuted">Strips</span>
+            </button>
+            <button data-category="boardgames" class="work-cat-link w-full text-left px-4 py-2.5 text-sm font-medium text-ink hover:bg-paperDark hover:text-terracotta flex items-center justify-between transition-colors">
+              <span>Boardgames</span>
+              <span class="text-xs text-inkMuted">Strips</span>
+            </button>
+            <button data-category="cartoons" class="work-cat-link w-full text-left px-4 py-2.5 text-sm font-medium text-ink hover:bg-paperDark hover:text-terracotta flex items-center justify-between transition-colors">
+              <span>Cartoons &amp; Animation</span>
+              <span class="text-xs text-inkMuted">Gallery</span>
+            </button>
+            <button data-category="conceptual" class="work-cat-link w-full text-left px-4 py-2.5 text-sm font-medium text-ink hover:bg-paperDark hover:text-terracotta flex items-center justify-between transition-colors">
+              <span>Conceptual Illustration</span>
+              <span class="text-xs text-inkMuted">Masonry</span>
+            </button>
+            <button data-category="character" class="work-cat-link w-full text-left px-4 py-2.5 text-sm font-medium text-ink hover:bg-paperDark hover:text-terracotta flex items-center justify-between transition-colors">
+              <span>Character Design</span>
+              <span class="text-xs text-inkMuted">Sheets</span>
+            </button>
+            <button data-category="arvr" class="work-cat-link w-full text-left px-4 py-2.5 text-sm font-medium text-ink hover:bg-paperDark hover:text-terracotta flex items-center justify-between transition-colors">
+              <span>AR/VR</span>
+              <span class="text-xs text-inkMuted">3D Tilt</span>
+            </button>
+            <div class="my-1.5 border-t border-ink/10"></div>
+            <button data-category="personal" class="work-cat-link w-full text-left px-4 py-2.5 text-sm font-medium text-ink hover:bg-paperDark hover:text-terracotta flex items-center justify-between transition-colors">
+              <span>Personal Work</span>
+              <span class="text-xs text-inkMuted">Archive</span>
+            </button>
+          </div>
+        </div>
+
+        <button data-view="about" class="nav-view-btn text-sm font-semibold tracking-wide text-ink hover:text-terracotta transition-colors">
+          ABOUT
+        </button>
+
+        <!-- Prominent Pill CTA Button -->
+        <button id="open-booking-btn" class="px-5 py-2.5 rounded-full bg-terracotta text-paper text-sm font-semibold tracking-wide hover:bg-terracottaDark shadow-sm hover:shadow-md transition-all active:scale-95">
+          BOOK A CALL
+        </button>
+
+        <button data-view="shop" class="nav-view-btn text-sm font-semibold tracking-wide text-ink hover:text-terracotta transition-colors">
+          SHOP
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl border border-ink/15 text-ink hover:bg-paperDark focus:outline-none" aria-label="Toggle Menu">
+        <svg id="mobile-menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-paper border-t border-ink/10 px-5 py-4 space-y-3 shadow-lg">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-widest text-inkMuted mb-2">Work Categories</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button data-category="books" class="work-cat-link text-left px-3 py-2 rounded-xl bg-paperDark/70 text-sm font-medium text-ink hover:text-terracotta">Books</button>
+          <button data-category="boardgames" class="work-cat-link text-left px-3 py-2 rounded-xl bg-paperDark/70 text-sm font-medium text-ink hover:text-terracotta">Boardgames</button>
+          <button data-category="cartoons" class="work-cat-link text-left px-3 py-2 rounded-xl bg-paperDark/70 text-sm font-medium text-ink hover:text-terracotta">Cartoons &amp; Anim.</button>
+          <button data-category="conceptual" class="work-cat-link text-left px-3 py-2 rounded-xl bg-paperDark/70 text-sm font-medium text-ink hover:text-terracotta">Conceptual Illus.</button>
+          <button data-category="character" class="work-cat-link text-left px-3 py-2 rounded-xl bg-paperDark/70 text-sm font-medium text-ink hover:text-terracotta">Character Design</button>
+          <button data-category="arvr" class="work-cat-link text-left px-3 py-2 rounded-xl bg-paperDark/70 text-sm font-medium text-ink hover:text-terracotta">AR/VR</button>
+          <button data-category="personal" class="work-cat-link col-span-2 text-left px-3 py-2 rounded-xl bg-paperDark/70 text-sm font-medium text-ink hover:text-terracotta">Personal Work</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 pt-2 border-t border-ink/10">
+        <button data-view="about" class="nav-view-btn flex-1 py-2.5 rounded-xl border border-ink/15 text-sm font-semibold text-ink">ABOUT</button>
+        <button data-view="shop" class="nav-view-btn flex-1 py-2.5 rounded-xl border border-ink/15 text-sm font-semibold text-ink">SHOP</button>
+      </div>
+      <button id="mobile-booking-btn" class="w-full py-3 rounded-full bg-terracotta text-paper text-sm font-semibold tracking-wide">
+        BOOK A CALL
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. HERO VIDEO SECTION (Custom Animated Canvas Showreel)
+       ========================================================= -->
+  <section id="hero-section" class="w-full bg-ink relative overflow-hidden">
+    <!-- Wide panoramic container on desktop (~440px), compact on mobile -->
+    <div id="hero-canvas-container" class="relative w-full h-[250px] sm:h-[340px] lg:h-[440px]">
+      <canvas id="showreel-canvas" class="w-full h-full block"></canvas>
+
+      <!-- Subtle vignette overlay -->
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-ink/15"></div>
+
+      <!-- Scene Label Badge (Top Left) -->
+      <div class="absolute top-4 left-4 sm:top-6 sm:left-8 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ink/55 backdrop-blur-md border border-paper/15 text-paper text-xs font-medium tracking-wide">
+        <span class="w-2 h-2 rounded-full bg-ochre animate-pulse"></span>
+        <span id="hero-scene-label">Showreel — Fairy-Tale Forest</span>
+      </div>
+
+      <!-- Bottom Right Controls: Scene Indicator Dots & Play/Pause -->
+      <div class="absolute bottom-4 right-4 sm:bottom-6 sm:right-8 flex items-center gap-3 bg-ink/55 backdrop-blur-md px-3.5 py-2 rounded-full border border-paper/15">
+        <div id="hero-scene-dots" class="flex items-center gap-2">
+          <button data-scene="0" class="scene-dot w-6 h-2 rounded-full bg-ochre transition-all" aria-label="Scene 1: Fairy-Tale Forest"></button>
+          <button data-scene="1" class="scene-dot w-2 h-2 rounded-full bg-paper/45 hover:bg-paper/80 transition-all" aria-label="Scene 2: Board Games"></button>
+          <button data-scene="2" class="scene-dot w-2 h-2 rounded-full bg-paper/45 hover:bg-paper/80 transition-all" aria-label="Scene 3: AR/VR Portals"></button>
+          <button data-scene="3" class="scene-dot w-2 h-2 rounded-full bg-paper/45 hover:bg-paper/80 transition-all" aria-label="Scene 4: Character Sketchbook"></button>
+        </div>
+        <div class="w-px h-4 bg-paper/20"></div>
+        <button id="hero-play-toggle" class="text-paper hover:text-ochre transition-colors focus:outline-none flex items-center gap-1 text-xs font-semibold" aria-label="Pause or Play Showreel">
+          <svg id="hero-pause-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
+          </svg>
+          <svg id="hero-play-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. INTRO STATEMENT & CLIENT LOGOS MARQUEE ('vrteča pasica')
+       ========================================================= -->
+  <section id="intro-and-clients" class="border-b border-ink/10 bg-paper">
+    <!-- Concise Editorial Statement -->
+    <div class="max-w-4xl mx-auto px-5 pt-10 pb-8 sm:pt-14 sm:pb-10 text-center">
+      <p class="font-serif text-2xl sm:text-3xl lg:text-[2.2rem] leading-snug text-ink font-normal">
+        Visual storyteller crafting <span class="italic text-terracotta">whimsical worlds</span> for books, board games, characters, and interactive AR/VR experiences.
+      </p>
+    </div>
+
+    <!-- Seamless Infinite Marquee -->
+    <div class="marquee-wrapper relative overflow-hidden py-5 border-t border-ink/5 bg-paperDark/45">
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-paper to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-paper to-transparent z-10"></div>
+
+      <div id="client-marquee-track" class="marquee-track items-center gap-12 sm:gap-16 px-6">
+        <!-- Populated dynamically with 8 monochrome SVG logos duplicated for seamless infinite loop -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. MAIN DYNAMIC CONTENT AREA (Home, Categories, About, Shop)
+       ========================================================= -->
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 min-h-[60vh]">
+    <!-- Rendered dynamically by JavaScript based on active view/category -->
+  </main>
+
+  <!-- =========================================================
+       5. FOOTER
+       ========================================================= -->
+  <footer class="border-t border-ink/10 bg-paperDark/60 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-inkMuted">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+        <span class="font-semibold text-ink tracking-wider">MONIKA KLOBČAR</span>
+        <span>· Ljubljana, Slovenia</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <button data-category="books" class="work-cat-link hover:text-terracotta transition-colors">Books</button>
+        <button data-category="boardgames" class="work-cat-link hover:text-terracotta transition-colors">Boardgames</button>
+        <button data-view="about" class="nav-view-btn hover:text-terracotta transition-colors">About</button>
+        <button id="footer-booking-btn" class="text-terracotta font-semibold hover:underline">Book a Call</button>
+      </div>
+      <div class="text-xs">© 2026 Monika Klobčar. Interactive Pilot.</div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       6. LIGHTBOX MODAL (Keyboard: Escape, Left, Right)
+       ========================================================= -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/85 backdrop-blur-sm p-3 sm:p-6 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="relative w-full max-w-5xl bg-paper rounded-3xl shadow-2xl overflow-hidden border border-paper/20 flex flex-col lg:flex-row max-h-[92vh]">
+      
+      <!-- Close Button -->
+      <button id="lightbox-close" class="absolute top-3.5 right-3.5 z-20 w-10 h-10 rounded-full bg-ink/80 text-paper hover:bg-terracotta flex items-center justify-center transition-colors" aria-label="Close Lightbox">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Artwork Stage -->
+      <div class="relative flex-1 bg-paperDark flex items-center justify-center p-4 sm:p-8 min-h-[280px] sm:min-h-[420px]">
+        <div id="lightbox-artwork" class="w-full max-w-2xl aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border border-ink/10 bg-paper"></div>
+
+        <!-- Prev / Next Arrows -->
+        <button id="lightbox-prev" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-paper/90 border border-ink/15 text-ink hover:bg-terracotta hover:text-paper hover:border-terracotta shadow-md flex items-center justify-center transition-all" aria-label="Previous Artwork">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button id="lightbox-next" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-paper/90 border border-ink/15 text-ink hover:bg-terracotta hover:text-paper hover:border-terracotta shadow-md flex items-center justify-center transition-all" aria-label="Next Artwork">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Artwork Metadata Panel -->
+      <div class="w-full lg:w-80 p-6 sm:p-7 flex flex-col justify-between bg-paper border-t lg:border-t-0 lg:border-l border-ink/10 overflow-y-auto">
+        <div>
+          <span id="lightbox-category" class="inline-block px-3 py-1 rounded-full bg-tealForest/10 text-tealForest text-xs font-semibold uppercase tracking-wider mb-3">Books</span>
+          <h3 id="lightbox-title" class="font-serif text-2xl text-ink font-medium leading-tight mb-2">Project Title</h3>
+          <p id="lightbox-panel-name" class="text-sm font-semibold text-terracotta mb-4">Panel Title</p>
+          <p id="lightbox-desc" class="text-sm text-inkMuted leading-relaxed mb-6">Description text.</p>
+
+          <div class="space-y-2.5 pt-4 border-t border-ink/10 text-xs">
+            <div class="flex justify-between">
+              <span class="text-inkMuted">Medium &amp; Tools</span>
+              <span id="lightbox-medium" class="font-semibold text-ink text-right">Digital Illustration</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-inkMuted">Panel</span>
+              <span id="lightbox-counter" class="font-semibold text-ink">1 / 5</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-ink/10">
+          <button id="lightbox-inquire-btn" class="w-full py-2.5 rounded-full bg-ink text-paper text-xs font-semibold tracking-wide hover:bg-terracotta transition-colors">
+            Inquire About Similar Project
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7. BOOK A CALL MODAL
+       ========================================================= -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <div class="relative w-full max-w-lg bg-paper rounded-3xl shadow-2xl border border-ink/10 p-6 sm:p-8 max-h-[92vh] overflow-y-auto">
+      <button id="booking-close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-paperDark text-ink hover:bg-terracotta hover:text-paper flex items-center justify-center transition-colors" aria-label="Close Booking Modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Booking Form View -->
+      <div id="booking-form-container">
+        <span class="inline-block px-3 py-1 rounded-full bg-terracotta/10 text-terracotta text-xs font-semibold uppercase tracking-wider mb-2">Discovery Call · 25 min</span>
+        <h3 id="booking-title" class="font-serif text-2xl sm:text-3xl text-ink mb-1">Let’s bring your world to life</h3>
+        <p class="text-sm text-inkMuted mb-6">Pick a day and time slot, and tell me briefly about your book, game, or character project.</p>
+
+        <form id="booking-form" class="space-y-5">
+          <!-- Day Picker -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-inkMuted mb-2">1. Select a Day</label>
+            <div id="booking-days" class="grid grid-cols-5 gap-2"></div>
+          </div>
+
+          <!-- Time Slot Picker -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-inkMuted mb-2">2. Select a Time (CET)</label>
+            <div id="booking-times" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <!-- Contact Details -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="booking-name" class="block text-xs font-semibold text-ink mb-1">Your Name</label>
+              <input id="booking-name" type="text" required placeholder="Ana Novak" class="w-full px-3.5 py-2.5 rounded-xl bg-paperDark/70 border border-ink/15 text-sm focus:outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <label for="booking-email" class="block text-xs font-semibold text-ink mb-1">Email Address</label>
+              <input id="booking-email" type="email" required placeholder="ana@publisher.com" class="w-full px-3.5 py-2.5 rounded-xl bg-paperDark/70 border border-ink/15 text-sm focus:outline-none focus:border-terracotta" />
+            </div>
+          </div>
+
+          <div>
+            <label for="booking-project-type" class="block text-xs font-semibold text-ink mb-1">Project Category</label>
+            <select id="booking-project-type" class="w-full px-3.5 py-2.5 rounded-xl bg-paperDark/70 border border-ink/15 text-sm focus:outline-none focus:border-terracotta">
+              <option>Children's Book Illustration</option>
+              <option>Boardgame Art &amp; Packaging</option>
+              <option>Character Design / Mascot</option>
+              <option>AR/VR Visual Experience</option>
+              <option>Cartoons &amp; Animation</option>
+              <option>Conceptual / Editorial Illustration</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="booking-notes" class="block text-xs font-semibold text-ink mb-1">Project Brief (Optional)</label>
+            <textarea id="booking-notes" rows="2" placeholder="Timeline, number of illustrations, or initial idea..." class="w-full px-3.5 py-2.5 rounded-xl bg-paperDark/70 border border-ink/15 text-sm focus:outline-none focus:border-terracotta resize-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-full bg-terracotta text-paper text-sm font-semibold tracking-wide hover:bg-terracottaDark shadow-md transition-all">
+            Confirm Call Request
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation View -->
+      <div id="booking-success-container" class="hidden text-center py-8">
+        <div class="w-16 h-16 mx-auto rounded-full bg-tealForest/15 text-tealForest flex items-center justify-center mb-4">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h4 class="font-serif text-2xl text-ink mb-2">Call Requested!</h4>
+        <p id="booking-summary-text" class="text-sm text-inkMuted mb-6 leading-relaxed"></p>
+        <button id="booking-done-btn" class="px-6 py-2.5 rounded-full bg-ink text-paper text-sm font-semibold hover:bg-terracotta transition-colors">
+          Back to Portfolio
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-ink text-paper text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4"></div>
+
+  <!-- =========================================================
+       8. APPLICATION JAVASCRIPT
+       ========================================================= -->
+  <script>
+    /********************************************************************
+     * A. RICH INLINE SVG ARTWORK GENERATOR
+     * Generates bespoke, stylized editorial & whimsical SVG illustrations
+     * so every artwork loads 100% reliably with zero external URLs.
+     ********************************************************************/
+    function createIllustrationSVG(theme, variant = 0) {
+      const palettes = {
+        moonFrog: ['#1A3B3A', '#2E6F68', '#E5A93B', '#FAF8F5', '#D95D39'],
+        pineForest: ['#1E3A2F', '#3A6B5C', '#D95D39', '#F2C14E', '#FAF8F5'],
+        clockAttic: ['#2B2320', '#5E4B43', '#E5A93B', '#D95D39', '#FAF3E0'],
+        starFox: ['#1B243B', '#2E436E', '#D95D39', '#E5A93B', '#FAF8F5'],
+        dirtyGame: ['#2D2424', '#5C3D2E', '#D95D39', '#E5A93B', '#B8D8BA'],
+        boardFantasy: ['#1F363D', '#40798C', '#E5A93B', '#D95D39', '#FAF8F5'],
+        vitaMascot: ['#2E6F68', '#48A999', '#E5A93B', '#D95D39', '#FAF8F5'],
+        arPortal: ['#181F2E', '#2E6F68', '#5EEAD4', '#E5A93B', '#D95D39'],
+        editorial: ['#FAF3E0', '#2E6F68', '#D95D39', '#E5A93B', '#1E1D1B'],
+      };
+      const p = palettes[theme] || palettes.moonFrog;
+      const shift = (variant * 27) % 90;
+
+      // Switch between rich illustrative compositions
+      if (theme === 'moonFrog') {
+        return `<svg viewBox="0 0 400 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="300" fill="${p[0]}"/>
+          <circle cx="${290 - shift}" cy="${75 + (variant*8)}" r="46" fill="${p[2]}" opacity="0.95"/>
+          <circle cx="${290 - shift}" cy="${75 + (variant*8)}" r="62" fill="${p[2]}" opacity="0.18"/>
+          <path d="M0 220 Q120 ${180 + variant*6} 240 215 T400 205 L400 300 L0 300 Z" fill="${p[1]}"/>
+          <ellipse cx="180" cy="245" rx="95" ry="22" fill="#1E4D48"/>
+          <!-- Stylized Frog -->
+          <g transform="translate(${130 + variant*12}, 155)">
+            <ellipse cx="45" cy="60" rx="36" ry="26" fill="#4E9F76"/>
+            <circle cx="28" cy="36" r="11" fill="#4E9F76"/>
+            <circle cx="62" cy="36" r="11" fill="#4E9F76"/>
+            <circle cx="28" cy="35" r="5" fill="${p[3]}"/>
+            <circle cx="62" cy="35" r="5" fill="${p[3]}"/>
+            <circle cx="29" cy="35" r="2.5" fill="#1E1D1B"/>
+            <circle cx="63" cy="35" r="2.5" fill="#1E1D1B"/>
+            <path d="M30 58 Q45 70 60 58" stroke="${p[3]}" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="22" cy="54" r="5" fill="${p[4]}" opacity="0.7"/>
+            <circle cx="68" cy="54" r="5" fill="${p[4]}" opacity="0.7"/>
+          </g>
+          <!-- Fireflies -->
+          <circle cx="70" cy="90" r="3" fill="${p[2]}"/><circle cx="110" cy="130" r="2" fill="${p[3]}"/>
+          <circle cx="340" cy="160" r="3.5" fill="${p[2]}"/><circle cx="60" cy="180" r="2.5" fill="${p[2]}"/>
+        </svg>`;
+      }
+
+      if (theme === 'pineForest') {
+        return `<svg viewBox="0 0 400 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="300" fill="#F3EDE2"/>
+          <circle cx="${85 + shift}" cy="75" r="42" fill="${p[3]}" opacity="0.85"/>
+          <!-- Layered Pine Trees -->
+          <polygon points="70,250 115,90 160,250" fill="${p[1]}"/>
+          <polygon points="150,260 210,60 270,260" fill="${p[0]}"/>
+          <polygon points="245,255 305,100 365,255" fill="${p[1]}"/>
+          <path d="M0 245 Q200 220 400 250 L400 300 L0 300 Z" fill="${p[2]}"/>
+          <!-- Tiny Woodland Cabin / Lantern -->
+          <rect x="${185 + variant*8}" y="210" width="38" height="34" rx="4" fill="${p[4]}" stroke="${p[0]}" stroke-width="3"/>
+          <polygon points="${180 + variant*8},212 ${204 + variant*8},190 ${228 + variant*8},212" fill="${p[2]}"/>
+          <rect x="${199 + variant*8}" y="222" width="10" height="12" rx="2" fill="${p[3]}"/>
+        </svg>`;
+      }
+
+      if (theme === 'clockAttic') {
+        return `<svg viewBox="0 0 400 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="300" fill="${p[0]}"/>
+          <!-- Warm Attic Sunbeam -->
+          <polygon points="60,0 180,0 320,300 120,300" fill="${p[2]}" opacity="0.12"/>
+          <!-- Clockwork Gears -->
+          <circle cx="${130 + variant*15}" cy="145" r="52" fill="none" stroke="${p[2]}" stroke-width="10" stroke-dasharray="14 8"/>
+          <circle cx="${130 + variant*15}" cy="145" r="24" fill="${p[3]}"/>
+          <circle cx="${255 - variant*10}" cy="180" r="38" fill="none" stroke="${p[4]}" stroke-width="8" stroke-dasharray="10 6"/>
+          <circle cx="${255 - variant*10}" cy="180" r="14" fill="${p[2]}"/>
+          <!-- Hanging Pendulum -->
+          <line x1="200" y1="0" x2="200" y2="120" stroke="${p[4]}" stroke-width="3"/>
+          <circle cx="200" cy="128" r="16" fill="${p[2]}"/>
+          <rect x="40" y="245" width="320" height="14" rx="7" fill="${p[1]}"/>
+        </svg>`;
+      }
+
+      if (theme === 'starFox') {
+        return `<svg viewBox="0 0 400 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="300" fill="${p[0]}"/>
+          <!-- Constellation Lines -->
+          <polyline points="55,70 130,50 210,85 310,45 350,110" fill="none" stroke="${p[3]}" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7"/>
+          <circle cx="55" cy="70" r="4" fill="${p[3]}"/><circle cx="130" cy="50" r="5" fill="${p[4]}"/>
+          <circle cx="210" cy="85" r="4" fill="${p[3]}"/><circle cx="310" cy="45" r="5" fill="${p[3]}"/>
+          <!-- Rolling Night Hills -->
+          <path d="M0 230 Q140 175 280 225 T400 210 L400 300 L0 300 Z" fill="${p[1]}"/>
+          <!-- Stylized Little Fox -->
+          <g transform="translate(${145 + variant*12}, 150)">
+            <path d="M15 70 Q50 30 95 70 Z" fill="${p[2]}"/>
+            <polygon points="35,45 55,15 75,45" fill="${p[2]}"/>
+            <polygon points="40,30 48,10 56,28" fill="${p[2]}"/>
+            <polygon points="56,28 65,10 72,30" fill="${p[2]}"/>
+            <circle cx="55" cy="42" r="4" fill="#1E1D1B"/>
+            <path d="M85 68 Q115 45 108 25 Q90 35 80 60" fill="${p[4]}"/>
+          </g>
+        </svg>`;
+      }
+
+      if (theme === 'dirtyGame') {
+        return `<svg viewBox="0 0 400 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="300" fill="${p[0]}"/>
+          <!-- Playing Card / Board Tile Frame -->
+          <rect x="35" y="25" width="330" height="250" rx="18" fill="#FAF3E0" stroke="${p[3]}" stroke-width="6"/>
+          <rect x="48" y="38" width="304" height="224" rx="12" fill="${p[4]}" opacity="0.45"/>
+          <!-- Mischievous Rat Character ('Umazana igra') -->
+          <g transform="translate(${130 + variant*10}, 75)">
+            <circle cx="35" cy="40" r="24" fill="#7D746D"/>
+            <circle cx="105" cy="40" r="24" fill="#7D746D"/>
+            <circle cx="35" cy="40" r="13" fill="#E8A598"/>
+            <circle cx="105" cy="40" r="13" fill="#E8A598"/>
+            <ellipse cx="70" cy="85" rx="46" ry="42" fill="#8E857E"/>
+            <circle cx="54" cy="74" r="6" fill="#1E1D1B"/>
+            <circle cx="86" cy="74" r="6" fill="#1E1D1B"/>
+            <circle cx="70" cy="94" r="8" fill="${p[2]}"/>
+            <!-- Cheese Wedge / Card Token -->
+            <polygon points="95,125 145,105 145,140" fill="${p[3]}" stroke="#1E1D1B" stroke-width="2.5"/>
+          </g>
+          <text x="64" y="68" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14" fill="#1E1D1B">UMAZANA IGRA #0${variant + 1}</text>
+        </svg>`;
+      }
+
+      if (theme === 'vitaMascot') {
+        return `<svg viewBox="0 0 400 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="300" fill="#FAF8F5"/>
+          <!-- Character Sheet Grid -->
+          <path d="M0 60 H400 M0 120 H400 M0 180 H400 M0 240 H400 M100 0 V300 M200 0 V300 M300 0 V300" stroke="#2E6F68" stroke-width="0.6" opacity="0.18"/>
+          <!-- Dynamic Mascot Pose -->
+          <g transform="translate(${135 + variant*8}, 55)">
+            <circle cx="65" cy="115" r="54" fill="${p[0]}"/>
+            <path d="M25 85 Q65 20 105 85" fill="${p[2]}"/>
+            <circle cx="48" cy="105" r="7" fill="${p[4]}"/>
+            <circle cx="82" cy="105" r="7" fill="${p[4]}"/>
+            <circle cx="50" cy="105" r="3.5" fill="#1E1D1B"/>
+            <circle cx="84" cy="105" r="3.5" fill="#1E1D1B"/>
+            <path d="M48 128 Q65 142 82 128" stroke="${p[4]}" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <!-- Cape / Action Swoosh -->
+            <path d="M10 120 Q-20 165 25 180 L45 150 Z" fill="${p[3]}"/>
+          </g>
+          <!-- Color Swatches -->
+          <circle cx="42" cy="262" r="10" fill="${p[0]}"/><circle cx="68" cy="262" r="10" fill="${p[2]}"/><circle cx="94" cy="262" r="10" fill="${p[3]}"/>
+        </svg>`;
+      }
+
+      if (theme === 'arPortal') {
+        return `<svg viewBox="0 0 400 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="300" fill="${p[0]}"/>
+          <!-- Isometric AR Grid -->
+          <polygon points="200,255 340,185 200,115 60,185" fill="${p[1]}" opacity="0.35" stroke="${p[2]}" stroke-width="2"/>
+          <!-- Glowing Spatial Portal Ring -->
+          <ellipse cx="200" cy="145" rx="78" ry="102" fill="none" stroke="${p[2]}" stroke-width="5" opacity="0.85"/>
+          <ellipse cx="200" cy="145" rx="60" ry="82" fill="none" stroke="${p[3]}" stroke-width="2.5" stroke-dasharray="8 6"/>
+          <!-- Floating Low-Poly Crystal -->
+          <polygon points="200,65 238,135 200,195 162,135" fill="${p[4]}" opacity="0.9"/>
+          <polygon points="200,65 238,135 200,145" fill="${p[3]}" opacity="0.85"/>
+          <circle cx="95" cy="90" r="6" fill="${p[2]}"/><circle cx="315" cy="110" r="8" fill="${p[3]}"/>
+        </svg>`;
+      }
+
+      // Default / Editorial / BoardFantasy
+      return `<svg viewBox="0 0 400 300" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="300" fill="${p[0]}"/>
+        <circle cx="${200 + (variant-1)*35}" cy="135" r="78" fill="${p[2]}" opacity="0.88"/>
+        <rect x="65" y="165" width="270" height="90" rx="20" fill="${p[1]}" opacity="0.9"/>
+        <polygon points="120,165 185,75 250,165" fill="${p[3]}"/>
+        <circle cx="110" cy="85" r="18" fill="${p[4]}"/>
+      </svg>`;
+    }
+
+    /********************************************************************
+     * B. PORTFOLIO DATA (7 Categories + Home Selected Projects + Shop)
+     ********************************************************************/
+    const BOOK_PROJECTS = [
+      {
+        id: 'book-frog',
+        title: 'The Frog Who Borrowed the Moon',
+        client: 'Mladinska Knjiga · 2025',
+        category: 'Books',
+        medium: 'Digital Gouache & Photoshop',
+        theme: 'moonFrog',
+        description: 'A bedtime picture book about a tiny pond frog who accidentally reels in the moon and must return it before sunrise.',
+        panels: ['Cover Spread', 'The Lilypad Launch', 'Firefly Lanterns', 'Moonbeam Reflection', 'Sunrise Return'],
+      },
+      {
+        id: 'book-pine',
+        title: 'Secrets of the Whispering Pine',
+        client: 'Miš Publishing · 2025',
+        category: 'Books',
+        medium: 'Procreate & Textured Ink',
+        theme: 'pineForest',
+        description: 'An atmospheric woodland tale exploring seasonal forest folklore through layered geometric foliage and warm lantern light.',
+        panels: ['Forest Canopy', 'The Hidden Cabin', 'Autumn Mist', 'Owl’s Map', 'Winter Hearth'],
+      },
+      {
+        id: 'book-attic',
+        title: 'Grandpa’s Clockwork Attic',
+        client: 'Nordis Books · 2024',
+        category: 'Books',
+        medium: 'Mixed Media & Digital',
+        theme: 'clockAttic',
+        description: 'Inside a dusty attic full of brass gears and ticking pendulums, two siblings discover a machine that pauses rainy afternoons.',
+        panels: ['The Brass Key', 'Pendulum Hall', 'Timepiece Blueprint', 'Flying Cogs'],
+      },
+      {
+        id: 'book-fox',
+        title: 'Little Fox & the Star Map',
+        client: 'Mladinska Knjiga · 2024',
+        category: 'Books',
+        medium: 'Digital Watercolor',
+        theme: 'starFox',
+        description: 'A young fox follows constellation lines across snowy hills to find where shooting stars go to rest.',
+        panels: ['Constellation Ridge', 'The Silver Tail', 'North Star Trail', 'Midnight Meadow', 'Dawn Horizon'],
+      },
+    ];
+
+    const EXTRA_BOOK_PROJECTS = [
+      {
+        id: 'book-extra-1',
+        title: 'The Bakery on Cloud Nine',
+        client: 'Miš Publishing · 2023',
+        category: 'Books',
+        medium: 'Procreate & Pastel Brushes',
+        theme: 'editorial',
+        description: 'Whimsical picture book following a sky-bound pastry chef who bakes thunder-puffs and rainbow croissants.',
+        panels: ['Cloud Oven', 'Sugar Wind', 'Morning Delivery', 'Sky Festival'],
+      },
+      {
+        id: 'book-extra-2',
+        title: 'River of Paper Boats',
+        client: 'Nordis Books · 2023',
+        category: 'Books',
+        medium: 'Digital Gouache',
+        theme: 'moonFrog',
+        description: 'A lyrical story about messages folded into origami boats traveling from a mountain village to the sea.',
+        panels: ['Folding the Fleet', 'Rapids at Dusk', 'Harbor Lights', 'Ocean Reunion'],
+      },
+    ];
+
+    const BOARDGAME_PROJECTS = [
+      {
+        id: 'bg-dirty',
+        title: 'Dirty Game (Umazana igra)',
+        client: 'Ravnina Games · 2025',
+        category: 'Boardgames',
+        medium: 'Vector & Digital Painting',
+        theme: 'dirtyGame',
+        description: 'A mischievous family strategy card & board game starring cunning alleyway rats competing for the ultimate cheese vault.',
+        panels: ['Box Cover Art', 'Rat Boss Card', 'Sewer Map Tile', 'Cheese Heist Tokens', 'Rulebook Spread'],
+      },
+      {
+        id: 'bg-kingdom',
+        title: 'Lanterns of the Hollow',
+        client: 'Piatnik Studio · 2025',
+        category: 'Boardgames',
+        medium: 'Photoshop & Custom Textures',
+        theme: 'pineForest',
+        description: 'Cooperative tile-laying adventure where players guide woodland spirits through enchanted pine groves.',
+        panels: ['Main Board Layout', 'Spirit Cards', 'Lantern Dice Box', 'Character Standees'],
+      },
+      {
+        id: 'bg-gears',
+        title: 'Chrono Tinkerers',
+        client: 'Ravnina Games · 2024',
+        category: 'Boardgames',
+        medium: 'Digital Illustration',
+        theme: 'clockAttic',
+        description: 'Engine-building tabletop game featuring interlocking clockwork dials, brass tokens, and eccentric inventors.',
+        panels: ['Clockwork Board', 'Inventor Deck', 'Gear Tokens', 'Box Sleeve'],
+      },
+    ];
+
+    const CHARACTER_SHEETS = [
+      {
+        title: 'VITA — Energetic Brand Mascot',
+        client: 'Zavarovalnica VITA',
+        role: 'Mascot & Expression Sheet',
+        theme: 'vitaMascot',
+        variant: 0,
+        medium: 'Vector & Digital Paint',
+        description: 'Dynamic, approachable mascot designed for omnichannel campaigns, motion bumpers, and interactive digital touchpoints.',
+      },
+      {
+        title: 'Barnaby the Sewer Baron',
+        client: 'Dirty Game / Umazana igra',
+        role: 'Boardgame Character Turnaround',
+        theme: 'dirtyGame',
+        variant: 1,
+        medium: 'Photoshop',
+        description: 'Expressive antagonist rat with modular props, mischievous grin variations, and silhouette readability at card scale.',
+      },
+      {
+        title: 'Pip the Pond Astronomer',
+        client: 'Mladinska Knjiga',
+        role: 'Picture Book Protagonist',
+        theme: 'moonFrog',
+        variant: 2,
+        medium: 'Procreate',
+        description: 'Round, tactile frog silhouette designed to feel warm and recognizable across 32 full-bleed picture book spreads.',
+      },
+      {
+        title: 'Sora the Star-Tracker',
+        client: 'Personal Development',
+        role: 'Fox Character & Color Keys',
+        theme: 'starFox',
+        variant: 0,
+        medium: 'Digital Gouache',
+        description: 'Stylized woodland explorer with high-contrast terracotta fur against deep indigo night palettes.',
+      },
+      {
+        title: 'Captain Tock',
+        client: 'Nordis Books',
+        role: 'Supporting Cast Sheet',
+        theme: 'clockAttic',
+        variant: 1,
+        medium: 'Mixed Media Digital',
+        description: 'Eccentric clockmaker grandfather featuring oversized spectacles, brass pocket watches, and warm gesture poses.',
+      },
+      {
+        title: 'Ljubljana Runner Sprite',
+        client: 'Ljubljana Marathon',
+        role: 'Event Mascot & Stickers',
+        theme: 'vitaMascot',
+        variant: 2,
+        medium: 'Vector Illustration',
+        description: 'Playful, kinetic character created for youth race medals, social stickers, and city wayfinding banners.',
+      },
+    ];
+
+    const ARVR_PROJECTS = [
+      {
+        title: 'Enchanted Pond AR',
+        badge: 'WebAR · Spatial Art',
+        client: 'Kres Animation',
+        theme: 'arPortal',
+        variant: 0,
+        medium: 'Illustrative 3D & Spatial UI',
+        description: 'Point your phone at the printed picture book to watch glowing fireflies and a 3D animated pond frog leap off the page.',
+      },
+      {
+        title: 'Whispering Pine VR Diorama',
+        badge: 'VR · 360° World',
+        client: 'Ljubljana Cultural Hub',
+        theme: 'pineForest',
+        variant: 1,
+        medium: 'Quill VR & Painted Textures',
+        description: 'An interactive virtual reality storybook clearing where visitors walk among hand-painted volumetric pine trees.',
+      },
+      {
+        title: 'VITA Interactive Portal',
+        badge: 'AR Filter · Mascot',
+        client: 'Zavarovalnica VITA',
+        theme: 'vitaMascot',
+        variant: 1,
+        medium: 'Spark AR & 2D/3D Hybrid',
+        description: 'Playful augmented reality experience bringing the brand mascot into users’ living rooms with interactive mini-games.',
+      },
+      {
+        title: 'Clockwork Spatial Museum',
+        badge: 'Mixed Reality',
+        client: 'Technical Museum Pilot',
+        theme: 'clockAttic',
+        variant: 2,
+        medium: 'Spatial Illustration',
+        description: 'Layered holographic gears and narrated character guides designed for family-friendly museum headsets.',
+      },
+    ];
+
+    const GALLERY_COLLECTIONS = {
+      cartoons: {
+        title: 'Cartoons & Animation',
+        subtitle: 'Frame-by-frame motion loops, explainer stills, and playful animated narratives.',
+        items: [
+          { title: 'Morning Pond Loop', medium: '2D Frame Animation', theme: 'moonFrog', variant: 1, desc: 'Short looping character animation for social media.' },
+          { title: 'VITA Safety Spot', medium: 'Motion Graphics', theme: 'vitaMascot', variant: 0, desc: 'Key art and storyboard frames for a 30-second animated commercial.' },
+          { title: 'Rat Heist Teaser', medium: 'Animated Trailer', theme: 'dirtyGame', variant: 2, desc: 'Kickstarter launch animation stills for Umazana igra.' },
+          { title: 'Starlight Lullaby', medium: 'Short Film Concept', theme: 'starFox', variant: 1, desc: 'Color script and visual development for an animated short.' },
+          { title: 'Clockwork Titles', medium: 'Title Sequence', theme: 'clockAttic', variant: 0, desc: 'Opening credits illustration for a children’s TV series.' },
+          { title: 'Forest Seasons', medium: 'Looping GIF Series', theme: 'pineForest', variant: 2, desc: 'Four-part seasonal loop created for Kres Animation.' },
+        ],
+      },
+      conceptual: {
+        title: 'Conceptual Illustration',
+        subtitle: 'Editorial metaphors, magazine covers, and visual essays for print and digital publications.',
+        items: [
+          { title: 'The Architecture of Memory', medium: 'Editorial Illustration', theme: 'clockAttic', variant: 2, desc: 'Feature illustration exploring how childhood spaces shape creativity.' },
+          { title: 'Digital Wilderness', medium: 'Magazine Cover', theme: 'arPortal', variant: 1, desc: 'Conceptual piece on blending natural storytelling with spatial technology.' },
+          { title: 'Quiet Courage', medium: 'Book Essay Art', theme: 'starFox', variant: 2, desc: 'Minimalist nocturnal composition for a literary anthology.' },
+          { title: 'Balancing Act', medium: 'Editorial Spot', theme: 'editorial', variant: 0, desc: 'Warm terracotta and teal visual metaphor for modern work-life rhythm.' },
+          { title: 'Roots & Canopy', medium: 'Sustainability Report', theme: 'pineForest', variant: 0, desc: 'Full-page editorial opener for an environmental publication.' },
+        ],
+      },
+      personal: {
+        title: 'Personal Work',
+        subtitle: 'Experimental color studies, sketchbook wanderings, and self-initiated print editions.',
+        items: [
+          { title: 'Ljubljana Fog Study #04', medium: 'Digital Gouache', theme: 'pineForest', variant: 1, desc: 'Early morning color study inspired by Golovec forest trails.' },
+          { title: 'Moonlight Collector', medium: 'Risograph Print', theme: 'moonFrog', variant: 3, desc: 'Limited 3-color risograph edition in teal, ochre, and fluorescent orange.' },
+          { title: 'Nocturne Fox', medium: 'Procreate Sketch', theme: 'starFox', variant: 0, desc: 'Personal inktober piece exploring starry negative space.' },
+          { title: 'Brass & Tea', medium: 'Still Life Study', theme: 'clockAttic', variant: 1, desc: 'Warm studio lighting study with vintage objects.' },
+          { title: 'Portal Sketchbook', medium: 'Experimental 3D/2D', theme: 'arPortal', variant: 2, desc: 'Testing hand-drawn textures over geometric spatial forms.' },
+        ],
+      },
+    };
+
+    const SHOP_ITEMS = [
+      { title: 'The Frog & The Moon — Art Print', price: '€34', tag: 'Signed A3 Giclée', theme: 'moonFrog', variant: 0 },
+      { title: 'Whispering Pine — Risograph', price: '€28', tag: 'Edition of 50', theme: 'pineForest', variant: 1 },
+      { title: 'Umazana Igra — Collector Deck', price: '€24', tag: 'Signed Boardgame', theme: 'dirtyGame', variant: 0 },
+      { title: 'Little Fox Star Map — Print', price: '€32', tag: 'Archival Cotton Paper', theme: 'starFox', variant: 1 },
+    ];
+
+    /********************************************************************
+     * C. CLIENT LOGOS MARQUEE ('vrteča pasica')
+     ********************************************************************/
+    const CLIENT_LOGOS = [
+      { name: 'Zavarovalnica VITA', svg: `<svg viewBox="0 0 150 36" class="h-7 w-auto"><circle cx="16" cy="18" r="10" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 18l3 3 6-6" stroke="currentColor" stroke-width="2.2" fill="none"/><text x="34" y="23" font-family="Plus Jakarta Sans" font-weight="700" font-size="14" fill="currentColor">VITA</text></svg>` },
+      { name: 'Mladinska Knjiga', svg: `<svg viewBox="0 0 175 36" class="h-7 w-auto"><rect x="6" y="8" width="16" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><line x1="14" y1="8" x2="14" y2="28" stroke="currentColor" stroke-width="1.8"/><text x="30" y="23" font-family="Fraunces" font-weight="600" font-size="14" fill="currentColor">Mladinska Knjiga</text></svg>` },
+      { name: 'Miš Publishing', svg: `<svg viewBox="0 0 135 36" class="h-7 w-auto"><circle cx="12" cy="14" r="5" fill="currentColor"/><circle cx="24" cy="14" r="5" fill="currentColor"/><circle cx="18" cy="21" r="6" fill="currentColor"/><text x="36" y="23" font-family="Plus Jakarta Sans" font-weight="700" font-size="14" fill="currentColor">MIŠ</text></svg>` },
+      { name: 'Ravnina Games', svg: `<svg viewBox="0 0 165 36" class="h-7 w-auto"><polygon points="16,6 26,18 16,30 6,18" fill="none" stroke="currentColor" stroke-width="2.2"/><text x="34" y="23" font-family="Plus Jakarta Sans" font-weight="700" font-size="13" letter-spacing="1" fill="currentColor">RAVNINA GAMES</text></svg>` },
+      { name: 'Piatnik Studio', svg: `<svg viewBox="0 0 155 36" class="h-7 w-auto"><rect x="7" y="9" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="14" cy="18" r="2.5" fill="currentColor"/><text x="29" y="23" font-family="Fraunces" font-weight="600" font-size="15" fill="currentColor">Piatnik</text></svg>` },
+      { name: 'Ljubljana Marathon', svg: `<svg viewBox="0 0 185 36" class="h-7 w-auto"><path d="M6 25 L15 11 L21 19 L27 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><text x="35" y="23" font-family="Plus Jakarta Sans" font-weight="700" font-size="13" fill="currentColor">LJUBLJANA RUN</text></svg>` },
+      { name: 'Kres Animation', svg: `<svg viewBox="0 0 155 36" class="h-7 w-auto"><polygon points="10,9 26,18 10,27" fill="currentColor"/><text x="34" y="23" font-family="Plus Jakarta Sans" font-weight="700" font-size="14" fill="currentColor">KRES STUDIO</text></svg>` },
+      { name: 'Nordis Books', svg: `<svg viewBox="0 0 150 36" class="h-7 w-auto"><path d="M16 7 L19 15 L27 18 L19 21 L16 29 L13 21 L5 18 L13 15 Z" fill="currentColor"/><text x="35" y="23" font-family="Fraunces" font-weight="600" font-size="15" fill="currentColor">Nordis</text></svg>` },
+    ];
+
+    function initMarquee() {
+      const track = document.getElementById('client-marquee-track');
+      const itemsHTML = CLIENT_LOGOS.map(
+        (logo) => `<div class="flex items-center text-ink/50 hover:text-ink transition-colors select-none" title="${logo.name}">${logo.svg}</div>`
+      ).join('');
+      // Duplicate content twice for seamless infinite CSS scroll
+      track.innerHTML = itemsHTML + itemsHTML;
+    }
+
+    /********************************************************************
+     * D. ANIMATED HERO CANVAS SHOWREEL
+     ********************************************************************/
+    const showreel = {
+      canvas: null,
+      ctx: null,
+      width: 0,
+      height: 0,
+      isPlaying: true,
+      sceneIndex: 0,
+      sceneTimer: 0,
+      sceneDuration: 7000, // 7 seconds per scene
+      lastTime: 0,
+      particles: [],
+      sceneNames: [
+        'Showreel — Fairy-Tale Forest',
+        'Showreel — Board Games & Cards',
+        'Showreel — AR/VR Spatial Portals',
+        'Showreel — Character Sketchbook',
+      ],
+    };
+
+    function initShowreel() {
+      showreel.canvas = document.getElementById('showreel-canvas');
+      showreel.ctx = showreel.canvas.getContext('2d');
+
+      // Generate floating particles
+      for (let i = 0; i < 36; i++) {
+        showreel.particles.push({
+          x: Math.random(),
+          y: Math.random(),
+          r: 1.5 + Math.random() * 3,
+          vx: (Math.random() - 0.5) * 0.00018,
+          vy: -0.00008 - Math.random() * 0.00015,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+
+      resizeShowreel();
+      window.addEventListener('resize', resizeShowreel);
+
+      // Controls
+      document.getElementById('hero-play-toggle').addEventListener('click', () => {
+        showreel.isPlaying = !showreel.isPlaying;
+        document.getElementById('hero-pause-icon').classList.toggle('hidden', !showreel.isPlaying);
+        document.getElementById('hero-play-icon').classList.toggle('hidden', showreel.isPlaying);
+      });
+
+      document.querySelectorAll('.scene-dot').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          setShowreelScene(parseInt(dot.dataset.scene, 10));
+        });
+      });
+
+      requestAnimationFrame(animateShowreel);
+    }
+
+    function resizeShowreel() {
+      const container = document.getElementById('hero-canvas-container');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      showreel.width = container.clientWidth;
+      showreel.height = container.clientHeight;
+      showreel.canvas.width = showreel.width * dpr;
+      showreel.canvas.height = showreel.height * dpr;
+      showreel.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function setShowreelScene(idx) {
+      showreel.sceneIndex = idx % 4;
+      showreel.sceneTimer = 0;
+      document.getElementById('hero-scene-label').textContent = showreel.sceneNames[showreel.sceneIndex];
+      document.querySelectorAll('.scene-dot').forEach((dot, i) => {
+        if (i === showreel.sceneIndex) {
+          dot.classList.remove('w-2', 'bg-paper/45');
+          dot.classList.add('w-6', 'bg-ochre');
+        } else {
+          dot.classList.remove('w-6', 'bg-ochre');
+          dot.classList.add('w-2', 'bg-paper/45');
+        }
+      });
+    }
+
+    function animateShowreel(timestamp) {
+      const dt = showreel.lastTime ? Math.min(timestamp - showreel.lastTime, 50) : 16;
+      showreel.lastTime = timestamp;
+
+      if (showreel.isPlaying) {
+        showreel.sceneTimer += dt;
+        if (showreel.sceneTimer >= showreel.sceneDuration) {
+          setShowreelScene(showreel.sceneIndex + 1);
+        }
+      }
+
+      drawShowreelScene(timestamp * 0.001);
+      requestAnimationFrame(animateShowreel);
+    }
+
+    function drawShowreelScene(t) {
+      const { ctx, width: w, height: h, sceneIndex } = showreel;
+      ctx.clearRect(0, 0, w, h);
+
+      if (sceneIndex === 0) {
+        // Scene 0: Fairy-Tale Forest with Fireflies & Stylized Frog
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#132A29');
+        grad.addColorStop(1, '#244F4B');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Glowing Golden Moon
+        const moonX = w * 0.72 + Math.sin(t * 0.4) * 14;
+        const moonY = h * 0.32 + Math.cos(t * 0.5) * 6;
+        ctx.fillStyle = 'rgba(229, 169, 59, 0.14)';
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, h * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#E5A93B';
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, h * 0.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Parallax Pine Silhouettes
+        ctx.fillStyle = '#1B3D3A';
+        for (let i = 0; i < 9; i++) {
+          const tx = ((i * w) / 7) - ((t * 10) % (w / 7));
+          const th = h * (0.42 + (i % 3) * 0.12);
+          ctx.beginPath();
+          ctx.moveTo(tx, h);
+          ctx.lineTo(tx + 55, h - th);
+          ctx.lineTo(tx + 110, h);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Pond & Lilypad
+        ctx.fillStyle = '#1E4D48';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.35, h * 0.82, 110, 22, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stylized Frog Bobbing
+        const fy = h * 0.68 + Math.sin(t * 2.2) * 5;
+        const fx = w * 0.35;
+        ctx.fillStyle = '#4E9F76';
+        ctx.beginPath();
+        ctx.ellipse(fx, fy + 18, 36, 24, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Frog Eyes
+        [-16, 16].forEach((ox) => {
+          ctx.fillStyle = '#4E9F76';
+          ctx.beginPath();
+          ctx.arc(fx + ox, fy - 4, 11, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#FAF8F5';
+          ctx.beginPath();
+          ctx.arc(fx + ox, fy - 5, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#1E1D1B';
+          ctx.beginPath();
+          ctx.arc(fx + ox + 1.5, fy - 5, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        // Rosy cheeks
+        ctx.fillStyle = '#D95D39';
+        ctx.beginPath();
+        ctx.arc(fx - 20, fy + 16, 4.5, 0, Math.PI * 2);
+        ctx.arc(fx + 20, fy + 16, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Fireflies
+        showreel.particles.forEach((p) => {
+          const px = ((p.x + t * p.vx * 180) % 1 + 1) % 1 * w;
+          const py = ((p.y + t * p.vy * 140) % 1 + 1) % 1 * h;
+          const alpha = 0.35 + 0.65 * Math.abs(Math.sin(t * 2 + p.phase));
+          ctx.fillStyle = `rgba(229, 169, 59, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(px, py, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (sceneIndex === 1) {
+        // Scene 1: Floating Board Game Cards & Dice
+        ctx.fillStyle = '#2B211E';
+        ctx.fillRect(0, 0, w, h);
+
+        // Warm tabletop radial glow
+        const rg = ctx.createRadialGradient(w * 0.5, h * 0.5, 20, w * 0.5, h * 0.5, w * 0.55);
+        rg.addColorStop(0, 'rgba(217, 93, 57, 0.25)');
+        rg.addColorStop(1, 'rgba(43, 33, 30, 0)');
+        ctx.fillStyle = rg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Floating Illustrated Cards
+        const cards = [
+          { x: 0.26, y: 0.5, rot: -0.14, col: '#FAF3E0', accent: '#D95D39' },
+          { x: 0.5, y: 0.48, rot: 0.04, col: '#FAF8F5', accent: '#2E6F68' },
+          { x: 0.74, y: 0.52, rot: 0.15, col: '#F5E6C8', accent: '#E5A93B' },
+        ];
+        cards.forEach((c, i) => {
+          ctx.save();
+          const cx = w * c.x;
+          const cy = h * c.y + Math.sin(t * 1.8 + i * 1.4) * 10;
+          ctx.translate(cx, cy);
+          ctx.rotate(c.rot + Math.sin(t + i) * 0.03);
+          ctx.fillStyle = c.col;
+          ctx.beginPath();
+          ctx.roundRect(-55, -75, 110, 150, 14);
+          ctx.fill();
+          ctx.fillStyle = c.accent;
+          ctx.beginPath();
+          ctx.roundRect(-43, -62, 86, 84, 8);
+          ctx.fill();
+          ctx.fillStyle = '#1E1D1B';
+          ctx.fillRect(-35, 34, 70, 7);
+          ctx.fillRect(-22, 48, 44, 5);
+          ctx.restore();
+        });
+
+        // Floating Dice
+        for (let d = 0; d < 4; d++) {
+          ctx.save();
+          const dx = w * (0.14 + d * 0.24);
+          const dy = h * (0.25 + (d % 2) * 0.5) + Math.cos(t * 2 + d) * 12;
+          ctx.translate(dx, dy);
+          ctx.rotate(t * 0.7 + d);
+          ctx.fillStyle = '#FAF8F5';
+          ctx.beginPath();
+          ctx.roundRect(-16, -16, 32, 32, 6);
+          ctx.fill();
+          ctx.fillStyle = '#D95D39';
+          ctx.beginPath();
+          ctx.arc(-6, -6, 3, 0, Math.PI * 2);
+          ctx.arc(6, 6, 3, 0, Math.PI * 2);
+          ctx.arc(0, 0, 3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      } else if (sceneIndex === 2) {
+        // Scene 2: Geometric AR/VR Glowing Portals
+        ctx.fillStyle = '#141B29';
+        ctx.fillRect(0, 0, w, h);
+
+        // Perspective Grid
+        ctx.strokeStyle = 'rgba(94, 234, 212, 0.14)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 12; i++) {
+          const y = h * 0.55 + i * (h * 0.045);
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        // Rotating Spatial Rings
+        const cx = w * 0.5;
+        const cy = h * 0.48;
+        for (let r = 0; r < 3; r++) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(t * (0.4 + r * 0.2) * (r % 2 === 0 ? 1 : -1));
+          ctx.strokeStyle = r === 0 ? '#5EEAD4' : r === 1 ? '#E5A93B' : '#D95D39';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([18, 12]);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 65 + r * 32, 42 + r * 20, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Floating Crystal
+        const cryY = cy + Math.sin(t * 2.5) * 10;
+        ctx.fillStyle = '#D95D39';
+        ctx.beginPath();
+        ctx.moveTo(cx, cryY - 42);
+        ctx.lineTo(cx + 28, cryY);
+        ctx.lineTo(cx, cryY + 42);
+        ctx.lineTo(cx - 28, cryY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#E5A93B';
+        ctx.beginPath();
+        ctx.moveTo(cx, cryY - 42);
+        ctx.lineTo(cx + 28, cryY);
+        ctx.lineTo(cx, cryY + 6);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        // Scene 3: Character Sketchbook & Color Swatches
+        ctx.fillStyle = '#F5F0E6';
+        ctx.fillRect(0, 0, w, h);
+
+        // Sketchbook Grid
+        ctx.strokeStyle = 'rgba(46, 111, 104, 0.12)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < w; x += 36) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 0; y < h; y += 36) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+
+        // Animated Character Turnaround Circles
+        const colors = ['#2E6F68', '#D95D39', '#E5A93B'];
+        for (let i = 0; i < 3; i++) {
+          const cx = w * (0.28 + i * 0.22);
+          const cy = h * 0.5 + Math.sin(t * 2 + i) * 8;
+          ctx.fillStyle = colors[i];
+          ctx.beginPath();
+          ctx.arc(cx, cy, 44, 0, Math.PI * 2);
+          ctx.fill();
+          // Cute Eyes
+          ctx.fillStyle = '#FAF8F5';
+          ctx.beginPath();
+          ctx.arc(cx - 12, cy - 6, 6, 0, Math.PI * 2);
+          ctx.arc(cx + 12, cy - 6, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#1E1D1B';
+          ctx.beginPath();
+          ctx.arc(cx - 10, cy - 6, 3, 0, Math.PI * 2);
+          ctx.arc(cx + 14, cy - 6, 3, 0, Math.PI * 2);
+          ctx.fill();
+          // Smile
+          ctx.strokeStyle = '#FAF8F5';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(cx, cy + 6, 12, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+        }
+      }
+    }
+
+    /********************************************************************
+     * E. VIEW & CATEGORY RENDERING ENGINE
+     ********************************************************************/
+    const state = {
+      currentView: 'home', // 'home' | 'books' | 'boardgames' | 'cartoons' | 'conceptual' | 'character' | 'arvr' | 'personal' | 'about' | 'shop'
+      extraBooksLoaded: false,
+      extraBoardgamesLoaded: false,
+      lightboxItems: [],
+      lightboxIndex: 0,
+    };
+
+    function renderMainContent() {
+      const container = document.getElementById('main-content');
+      const heroSection = document.getElementById('hero-section');
+      const introSection = document.getElementById('intro-and-clients');
+
+      // Show Hero + Intro on Home; keep page clean & focused on sub-views
+      const isHome = state.currentView === 'home';
+      heroSection.classList.toggle('hidden', !isHome);
+      introSection.classList.toggle('hidden', !isHome);
+
+      if (state.currentView === 'home') {
+        renderHomeView(container);
+      } else if (state.currentView === 'books') {
+        renderStripCategoryView(container, 'Books', 'Picture books, editorial spreads & illustrated tales — scroll horizontally through each project or click any panel for Lightbox.', BOOK_PROJECTS, EXTRA_BOOK_PROJECTS, 'books');
+      } else if (state.currentView === 'boardgames') {
+        renderStripCategoryView(container, 'Boardgames', 'Tabletop worlds, card decks, packaging & mischievous characters — including Umazana igra.', BOARDGAME_PROJECTS, [BOOK_PROJECTS[2]], 'boardgames');
+      } else if (state.currentView === 'character') {
+        renderCharacterDesignView(container);
+      } else if (state.currentView === 'arvr') {
+        renderARVRView(container);
+      } else if (['cartoons', 'conceptual', 'personal'].includes(state.currentView)) {
+        renderMasonryGalleryView(container, GALLERY_COLLECTIONS[state.currentView]);
+      } else if (state.currentView === 'about') {
+        renderAboutView(container);
+      } else if (state.currentView === 'shop') {
+        renderShopView(container);
+      }
+
+      if (!isHome) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    /* 1. HOME VIEW: Selected Projects — Books (4 stacked horizontal strips) */
+    function renderHomeView(container) {
+      container.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-4 border-b border-ink/10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Featured Portfolio</span>
+            <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">Selected Projects — Books</h2>
+          </div>
+          <button id="see-all-work-btn" class="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-terracotta transition-colors group self-start sm:self-auto">
+            <span>See all work</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </button>
+        </div>
+
+        <div id="home-strips-container" class="space-y-12">
+          ${BOOK_PROJECTS.map((proj) => createHorizontalStripHTML(proj)).join('')}
+        </div>
+      `;
+
+      document.getElementById('see-all-work-btn').addEventListener('click', () => {
+        state.currentView = 'books';
+        renderMainContent();
+      });
+
+      bindStripInteractions(BOOK_PROJECTS);
+    }
+
+    /* Helper: Build one horizontal scrollable project strip */
+    function createHorizontalStripHTML(project) {
+      return `
+        <article class="group/strip">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3.5">
+            <div class="flex flex-wrap items-baseline gap-3">
+              <h3 class="font-serif text-xl sm:text-2xl text-ink font-medium">${project.title}</h3>
+              <span class="text-xs font-medium text-inkMuted">${project.client}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button data-scroll-dir="-1" data-strip-id="${project.id}" class="strip-nav-btn w-9 h-9 rounded-full border border-ink/15 bg-paper hover:bg-ink hover:text-paper flex items-center justify-center transition-colors" aria-label="Scroll left">
+                ←
+              </button>
+              <button data-scroll-dir="1" data-strip-id="${project.id}" class="strip-nav-btn w-9 h-9 rounded-full border border-ink/15 bg-paper hover:bg-terracotta hover:text-paper hover:border-terracotta flex items-center justify-center transition-colors" aria-label="Scroll right">
+                →
+              </button>
+            </div>
+          </div>
+
+          <div id="strip-${project.id}" class="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth pb-2 snap-x snap-mandatory">
+            ${project.panels
+              .map(
+                (panelName, idx) => `
+              <button
+                data-project-id="${project.id}"
+                data-panel-idx="${idx}"
+                class="artwork-panel-btn shrink-0 w-[78vw] sm:w-[340px] lg:w-[380px] aspect-[4/3] rounded-2xl overflow-hidden border border-ink/10 bg-paperDark relative group/card snap-start focus:outline-none focus:ring-2 focus:ring-terracotta"
+              >
+                <div class="w-full h-full group-hover/card:scale-[1.03] transition-transform duration-500">
+                  ${createIllustrationSVG(project.theme, idx)}
+                </div>
+                <div class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-ink/75 via-ink/25 to-transparent text-left opacity-95 sm:opacity-0 sm:group-hover/card:opacity-100 transition-opacity">
+                  <div class="text-xs font-semibold text-paper">${panelName}</div>
+                  <div class="text-[11px] text-paper/80">Click to open Lightbox</div>
+                </div>
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+        </article>
+      `;
+    }
+
+    function bindStripInteractions(projectsList) {
+      // Smooth arrow scrolling
+      document.querySelectorAll('.strip-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const strip = document.getElementById(`strip-${btn.dataset.stripId}`);
+          const dir = parseInt(btn.dataset.scrollDir, 10);
+          if (strip) strip.scrollBy({ left: dir * 360, behavior: 'smooth' });
+        });
+      });
+
+      // Open Lightbox on panel click
+      document.querySelectorAll('.artwork-panel-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const proj = projectsList.find((p) => p.id === btn.dataset.projectId);
+          if (!proj) return;
+          const items = proj.panels.map((panelName, idx) => ({
+            title: proj.title,
+            panelName,
+            category: proj.category,
+            medium: proj.medium,
+            description: proj.description,
+            svg: createIllustrationSVG(proj.theme, idx),
+          }));
+          openLightbox(items, parseInt(btn.dataset.panelIdx, 10));
+        });
+      });
+    }
+
+    /* 2. BOOKS & BOARDGAMES CATEGORY VIEW (Endless Scroll Strips) */
+    function renderStripCategoryView(container, title, subtitle, initialProjects, extraProjects, key) {
+      const isLoaded = key === 'books' ? state.extraBooksLoaded : state.extraBoardgamesLoaded;
+      const allProjects = isLoaded ? [...initialProjects, ...extraProjects] : [...initialProjects];
+
+      container.innerHTML = `
+        ${createCategoryHeaderHTML(title, subtitle, 'Endless Scroll · Horizontal Strips')}
+        <div id="category-strips-list" class="space-y-12">
+          ${allProjects.map((p) => createHorizontalStripHTML(p)).join('')}
+        </div>
+
+        <div class="mt-14 text-center">
+          ${
+            !isLoaded
+              ? `<button id="load-more-strips-btn" class="px-7 py-3 rounded-full border border-ink/20 bg-paper hover:bg-ink hover:text-paper text-sm font-semibold transition-all">
+                  Load More ${title} Projects ↓
+                </button>`
+              : `<p class="text-xs uppercase tracking-widest text-inkMuted">You’ve reached the end of the ${title} archive</p>`
+          }
+        </div>
+      `;
+
+      bindBackHomeBtn();
+      bindStripInteractions(allProjects);
+
+      const loadMoreBtn = document.getElementById('load-more-strips-btn');
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+          if (key === 'books') state.extraBooksLoaded = true;
+          else state.extraBoardgamesLoaded = true;
+          renderMainContent();
+          showToast(`Loaded additional ${title.toLowerCase()} projects`);
+        });
+      }
+    }
+
+    /* 3. CHARACTER DESIGN VIEW (3-Column Character Sheet Card Grid) */
+    function renderCharacterDesignView(container) {
+      container.innerHTML = `
+        ${createCategoryHeaderHTML('Character Design', 'Expressive mascots, turnarounds, and memorable protagonists crafted for brands, books, and games.', '3-Column Character Sheet Grid')}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          ${CHARACTER_SHEETS.map(
+            (char, idx) => `
+            <article data-char-idx="${idx}" class="char-card cursor-pointer group rounded-3xl bg-paper border border-ink/10 overflow-hidden shadow-sm hover:shadow-xl transition-all">
+              <div class="aspect-[4/3] overflow-hidden bg-paperDark border-b border-ink/10">
+                <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
+                  ${createIllustrationSVG(char.theme, char.variant)}
+                </div>
+              </div>
+              <div class="p-5">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-tealForest">${char.client}</span>
+                  <span class="text-[11px] text-inkMuted">${char.role}</span>
+                </div>
+                <h3 class="font-serif text-xl text-ink font-medium mb-2 group-hover:text-terracotta transition-colors">${char.title}</h3>
+                <p class="text-sm text-inkMuted leading-relaxed">${char.description}</p>
+              </div>
+            </article>
+          `
+          ).join('')}
+        </div>
+      `;
+
+      bindBackHomeBtn();
+
+      const lightboxItems = CHARACTER_SHEETS.map((c) => ({
+        title: c.title,
+        panelName: `${c.client} — ${c.role}`,
+        category: 'Character Design',
+        medium: c.medium,
+        description: c.description,
+        svg: createIllustrationSVG(c.theme, c.variant),
+      }));
+
+      document.querySelectorAll('.char-card').forEach((card) => {
+        card.addEventListener('click', () => openLightbox(lightboxItems, parseInt(card.dataset.charIdx, 10)));
+      });
+    }
+
+    /* 4. AR/VR VIEW (2-Column Showcase with 3D Perspective Hover Tilt) */
+    function renderARVRView(container) {
+      container.innerHTML = `
+        ${createCategoryHeaderHTML('AR/VR Experiences', 'Interactive spatial worlds where traditional illustration meets augmented and virtual reality.', '2-Column 3D Tilt Showcase')}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          ${ARVR_PROJECTS.map(
+            (item, idx) => `
+            <article data-ar-idx="${idx}" class="tilt-card ar-card cursor-pointer rounded-3xl bg-ink text-paper overflow-hidden border border-ink/15 shadow-lg">
+              <div class="relative aspect-[16/10] overflow-hidden">
+                ${createIllustrationSVG(item.theme, item.variant)}
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-ink/75 backdrop-blur-md border border-paper/20 text-ochre text-xs font-semibold tracking-wide">
+                  ✦ ${item.badge}
+                </span>
+              </div>
+              <div class="p-6 sm:p-7">
+                <div class="text-xs uppercase tracking-widest text-paper/60 mb-1">${item.client}</div>
+                <h3 class="font-serif text-2xl text-paper mb-2">${item.title}</h3>
+                <p class="text-sm text-paper/75 leading-relaxed">${item.description}</p>
+              </div>
+            </article>
+          `
+          ).join('')}
+        </div>
+      `;
+
+      bindBackHomeBtn();
+
+      const lightboxItems = ARVR_PROJECTS.map((item) => ({
+        title: item.title,
+        panelName: item.badge,
+        category: 'AR/VR',
+        medium: item.medium,
+        description: item.description,
+        svg: createIllustrationSVG(item.theme, item.variant),
+      }));
+
+      // Apply subtle 3D perspective tilt on mousemove
+      document.querySelectorAll('.ar-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+        card.addEventListener('click', () => openLightbox(lightboxItems, parseInt(card.dataset.arIdx, 10)));
+      });
+    }
+
+    /* 5. EDITORIAL MASONRY / GALLERY VIEW (Cartoons, Conceptual, Personal) */
+    function renderMasonryGalleryView(container, collection) {
+      container.innerHTML = `
+        ${createCategoryHeaderHTML(collection.title, collection.subtitle, 'Editorial Masonry Grid')}
+        <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+          ${collection.items
+            .map(
+              (item, idx) => `
+            <article data-gal-idx="${idx}" class="gal-card break-inside-avoid cursor-pointer group rounded-3xl overflow-hidden bg-paper border border-ink/10 shadow-sm hover:shadow-xl transition-all">
+              <div class="${idx % 2 === 0 ? 'aspect-[4/3]' : 'aspect-[4/4]'} overflow-hidden bg-paperDark">
+                <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
+                  ${createIllustrationSVG(item.theme, item.variant)}
+                </div>
+              </div>
+              <div class="p-5">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">${item.medium}</span>
+                <h3 class="font-serif text-xl text-ink mt-1 mb-1.5">${item.title}</h3>
+                <p class="text-sm text-inkMuted">${item.desc}</p>
+              </div>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      `;
+
+      bindBackHomeBtn();
+
+      const lightboxItems = collection.items.map((item) => ({
+        title: item.title,
+        panelName: collection.title,
+        category: collection.title,
+        medium: item.medium,
+        description: item.desc,
+        svg: createIllustrationSVG(item.theme, item.variant),
+      }));
+
+      document.querySelectorAll('.gal-card').forEach((card) => {
+        card.addEventListener('click', () => openLightbox(lightboxItems, parseInt(card.dataset.galIdx, 10)));
+      });
+    }
+
+    /* 6. ABOUT VIEW */
+    function renderAboutView(container) {
+      container.innerHTML = `
+        ${createCategoryHeaderHTML('About Monika', 'Illustrator, character designer, and visual storyteller based in Ljubljana, Slovenia.', 'Studio Profile')}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 rounded-3xl overflow-hidden border border-ink/10 bg-paperDark aspect-[4/4] shadow-md">
+            ${createIllustrationSVG('vitaMascot', 0)}
+          </div>
+          <div class="lg:col-span-7 space-y-6">
+            <h3 class="font-serif text-2xl sm:text-3xl text-ink leading-snug">
+              Turning complex ideas and playful stories into tactile, unforgettable visuals.
+            </h3>
+            <p class="text-inkMuted leading-relaxed">
+              Over the past decade, I have collaborated with European publishing houses, tabletop game studios, and forward-thinking brands to build cohesive visual worlds. Whether illustrating a 32-page children’s picture book, designing mischievous boardgame characters like <em>Umazana igra</em>, or crafting spatial AR/VR dioramas, my focus is always on warmth, clarity, and narrative charm.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-paperDark/70 border border-ink/10">
+                <div class="font-serif text-2xl text-terracotta">40+</div>
+                <div class="text-xs font-semibold text-ink mt-1">Published Books &amp; Games</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-paperDark/70 border border-ink/10">
+                <div class="font-serif text-2xl text-tealForest">7</div>
+                <div class="text-xs font-semibold text-ink mt-1">Creative Disciplines</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-paperDark/70 border border-ink/10">
+                <div class="font-serif text-2xl text-ochre">100%</div>
+                <div class="text-xs font-semibold text-ink mt-1">Custom Hand-Crafted Art</div>
+              </div>
+            </div>
+            <div class="pt-4">
+              <button id="about-book-btn" class="px-7 py-3 rounded-full bg-terracotta text-paper text-sm font-semibold hover:bg-terracottaDark shadow-md transition-all">
+                Book a Discovery Call
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      bindBackHomeBtn();
+      document.getElementById('about-book-btn').addEventListener('click', openBookingModal);
+    }
+
+    /* 7. SHOP PREVIEW VIEW */
+    function renderShopView(container) {
+      container.innerHTML = `
+        ${createCategoryHeaderHTML('Print & Book Shop', 'Limited-edition archival giclée prints, risographs, and signed tabletop editions.', 'Studio Shop Preview')}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          ${SHOP_ITEMS.map(
+            (item) => `
+            <article class="rounded-3xl bg-paper border border-ink/10 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-lg transition-all">
+              <div>
+                <div class="aspect-[4/4] bg-paperDark overflow-hidden">
+                  ${createIllustrationSVG(item.theme, item.variant)}
+                </div>
+                <div class="p-5">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-ochre/20 text-ink text-[11px] font-semibold mb-2">${item.tag}</span>
+                  <h3 class="font-serif text-lg text-ink leading-snug mb-1">${item.title}</h3>
+                  <div class="text-base font-bold text-terracotta">${item.price}</div>
+                </div>
+              </div>
+              <div class="px-5 pb-5">
+                <button data-item-title="${item.title}" class="shop-add-btn w-full py-2.5 rounded-full bg-ink text-paper text-xs font-semibold hover:bg-terracotta transition-colors">
+                  Add to Order Inquiry
+                </button>
+              </div>
+            </article>
+          `
+          ).join('')}
+        </div>
+      `;
+      bindBackHomeBtn();
+      document.querySelectorAll('.shop-add-btn').forEach((btn) => {
+        btn.addEventListener('click', () => showToast(`Added "${btn.dataset.itemTitle}" to your inquiry list.`));
+      });
+    }
+
+    /* Shared Category Header */
+    function createCategoryHeaderHTML(title, subtitle, layoutBadge) {
+      return `
+        <div class="mb-10 pb-6 border-b border-ink/10">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <button id="back-to-home-btn" class="inline-flex items-center gap-1.5 text-sm font-semibold text-inkMuted hover:text-terracotta transition-colors">
+              ← Back to Home
+            </button>
+            <span class="px-3 py-1 rounded-full bg-tealForest/10 text-tealForest text-xs font-semibold">${layoutBadge}</span>
+          </div>
+          <h1 class="font-serif text-3xl sm:text-5xl text-ink mb-2">${title}</h1>
+          <p class="text-inkMuted max-w-2xl text-sm sm:text-base">${subtitle}</p>
+        </div>
+      `;
+    }
+
+    function bindBackHomeBtn() {
+      const btn = document.getElementById('back-to-home-btn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          state.currentView = 'home';
+          renderMainContent();
+        });
+      }
+    }
+
+    /********************************************************************
+     * F. LIGHTBOX MODAL LOGIC
+     ********************************************************************/
+    function openLightbox(items, index) {
+      state.lightboxItems = items;
+      state.lightboxIndex = index;
+      updateLightboxUI();
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function updateLightboxUI() {
+      const item = state.lightboxItems[state.lightboxIndex];
+      if (!item) return;
+      document.getElementById('lightbox-artwork').innerHTML = item.svg;
+      document.getElementById('lightbox-category').textContent = item.category;
+      document.getElementById('lightbox-title').textContent = item.title;
+      document.getElementById('lightbox-panel-name').textContent = item.panelName;
+      document.getElementById('lightbox-desc').textContent = item.description;
+      document.getElementById('lightbox-medium').textContent = item.medium;
+      document.getElementById('lightbox-counter').textContent = `${state.lightboxIndex + 1} / ${state.lightboxItems.length}`;
+    }
+
+    function navigateLightbox(delta) {
+      if (!state.lightboxItems.length) return;
+      state.lightboxIndex = (state.lightboxIndex + delta + state.lightboxItems.length) % state.lightboxItems.length;
+      updateLightboxUI();
+    }
+
+    /********************************************************************
+     * G. BOOK A CALL MODAL LOGIC
+     ********************************************************************/
+    let selectedDay = 'Mon 28';
+    let selectedTime = '10:00';
+
+    function initBookingModal() {
+      const days = ['Mon 28', 'Tue 29', 'Wed 30', 'Thu 31', 'Fri 01'];
+      const times = ['09:30', '10:00', '11:30', '14:00', '15:30', '17:00'];
+
+      const daysEl = document.getElementById('booking-days');
+      const timesEl = document.getElementById('booking-times');
+
+      function renderPickers() {
+        daysEl.innerHTML = days
+          .map(
+            (d) => `<button type="button" data-day="${d}" class="day-slot py-2 rounded-xl text-xs font-semibold border transition-all ${
+              d === selectedDay ? 'bg-ink text-paper border-ink' : 'bg-paperDark/60 text-ink border-ink/15 hover:border-terracotta'
+            }">${d}</button>`
+          )
+          .join('');
+
+        timesEl.innerHTML = times
+          .map(
+            (t) => `<button type="button" data-time="${t}" class="time-slot py-2 rounded-xl text-xs font-semibold border transition-all ${
+              t === selectedTime ? 'bg-terracotta text-paper border-terracotta' : 'bg-paperDark/60 text-ink border-ink/15 hover:border-terracotta'
+            }">${t}</button>`
+          )
+          .join('');
+
+        daysEl.querySelectorAll('.day-slot').forEach((b) =>
+          b.addEventListener('click', () => {
+            selectedDay = b.dataset.day;
+            renderPickers();
+          })
+        );
+        timesEl.querySelectorAll('.time-slot').forEach((b) =>
+          b.addEventListener('click', () => {
+            selectedTime = b.dataset.time;
+            renderPickers();
+          })
+        );
+      }
+
+      renderPickers();
+
+      document.getElementById('booking-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('booking-name').value.trim();
+        const type = document.getElementById('booking-project-type').value;
+        document.getElementById('booking-summary-text').textContent = `Thank you, ${name}! Your 25-minute discovery call for "${type}" is penciled in for ${selectedDay} at ${selectedTime} CET. A calendar invite has been simulated.`;
+        document.getElementById('booking-form-container').classList.add('hidden');
+        document.getElementById('booking-success-container').classList.remove('hidden');
+      });
+
+      document.getElementById('booking-done-btn').addEventListener('click', closeBookingModal);
+      document.getElementById('booking-close').addEventListener('click', closeBookingModal);
+    }
+
+    function openBookingModal() {
+      document.getElementById('booking-form-container').classList.remove('hidden');
+      document.getElementById('booking-success-container').classList.add('hidden');
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /* Toast Helper */
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast-box');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    /********************************************************************
+     * H. NAVIGATION & GLOBAL EVENT WIRING
+     ********************************************************************/
+    function initNavigation() {
+      const dropdownWrapper = document.getElementById('work-dropdown-wrapper');
+      const dropdownBtn = document.getElementById('work-dropdown-btn');
+      const chevron = document.getElementById('work-chevron');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      function closeDropdown() {
+        dropdownWrapper.classList.remove('dropdown-open');
+        dropdownBtn.setAttribute('aria-expanded', 'false');
+        chevron.classList.remove('rotate-180');
+      }
+
+      dropdownBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = dropdownWrapper.classList.toggle('dropdown-open');
+        dropdownBtn.setAttribute('aria-expanded', String(isOpen));
+        chevron.classList.toggle('rotate-180', isOpen);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!dropdownWrapper.contains(e.target)) closeDropdown();
+      });
+
+      // Brand Logo -> Home
+      document.getElementById('brand-home-btn').addEventListener('click', () => {
+        state.currentView = 'home';
+        renderMainContent();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Work Category Links (Desktop, Mobile, Footer)
+      document.querySelectorAll('.work-cat-link').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.currentView = btn.dataset.category;
+          closeDropdown();
+          mobileMenu.classList.add('hidden');
+          renderMainContent();
+        });
+      });
+
+      // About / Shop Links
+      document.querySelectorAll('.nav-view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.currentView = btn.dataset.view;
+          mobileMenu.classList.add('hidden');
+          renderMainContent();
+        });
+      });
+
+      // Mobile menu toggle
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Booking Modal Triggers
+      ['open-booking-btn', 'mobile-booking-btn', 'footer-booking-btn'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          openBookingModal();
+        });
+      });
+
+      // Lightbox Controls
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-prev').addEventListener('click', () => navigateLightbox(-1));
+      document.getElementById('lightbox-next').addEventListener('click', () => navigateLightbox(1));
+      document.getElementById('lightbox-inquire-btn').addEventListener('click', () => {
+        closeLightbox();
+        openBookingModal();
+      });
+
+      // Click outside modal to close
+      document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox-modal') closeLightbox();
+      });
+      document.getElementById('booking-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'booking-modal') closeBookingModal();
+      });
+
+      // Keyboard navigation for Lightbox & Modals
+      document.addEventListener('keydown', (e) => {
+        const lbOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
+        const bkOpen = !document.getElementById('booking-modal').classList.contains('hidden');
+        if (e.key === 'Escape') {
+          if (lbOpen) closeLightbox();
+          if (bkOpen) closeBookingModal();
+        } else if (lbOpen && e.key === 'ArrowLeft') {
+          navigateLightbox(-1);
+        } else if (lbOpen && e.key === 'ArrowRight') {
+          navigateLightbox(1);
+        }
+      });
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initMarquee();
+      initShowreel();
+      initBookingModal();
+      initNavigation();
+      renderMainContent();
+    });
+  </script>
+</body>
+</html>

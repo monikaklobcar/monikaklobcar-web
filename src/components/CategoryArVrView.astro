@@ -1,0 +1,99 @@
+---
+import { getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import OptimizedImage from './OptimizedImage.astro';
+import { vCategoryMap, vPickLocalized, type vLocale } from '../utils/i18n';
+
+interface Props {
+  vLang: vLocale;
+  vProjects: CollectionEntry<'projects'>[];
+}
+
+const { vLang, vProjects } = Astro.props;
+const vCatMeta = vCategoryMap.arvr;
+const vCatLabel = vPickLocalized(vLang, vCatMeta.labelEn, vCatMeta.labelSl);
+const vGroupId = 'arvr-showcase';
+
+const vLightboxItems = await Promise.all(
+  vProjects.map(async (vProj) => {
+    const vData = vProj.data;
+    const vFirstPanel = vData.panels[0];
+    const vOptimized =
+      vFirstPanel.image.format === 'svg' || vFirstPanel.image.format === 'gif'
+        ? { src: vFirstPanel.image.src }
+        : await getImage({ src: vFirstPanel.image, format: 'webp', width: 1600 });
+
+    return {
+      title: vPickLocalized(vLang, vData.title, vData.titleSl),
+      panelName: vPickLocalized(vLang, vData.badge || vFirstPanel.caption, vData.badgeSl || vFirstPanel.captionSl),
+      category: vCatLabel,
+      medium: vPickLocalized(vLang, vData.medium, vData.mediumSl),
+      description: vPickLocalized(vLang, vData.description, vData.descriptionSl),
+      imageSrc: vOptimized.src,
+    };
+  })
+);
+---
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+  {
+    vProjects.map((vProj, vIdx) => {
+      const vData = vProj.data;
+      const vTitle = vPickLocalized(vLang, vData.title, vData.titleSl);
+      const vBadge = vPickLocalized(vLang, vData.badge, vData.badgeSl);
+      const vDesc = vPickLocalized(vLang, vData.description, vData.descriptionSl);
+      const vCover = vData.panels[0];
+
+      return (
+        <article
+          data-lightbox-group={vGroupId}
+          data-lightbox-index={String(vIdx)}
+          class="tilt-card ar-card cursor-pointer rounded-3xl bg-ink text-paper overflow-hidden border border-ink/15 shadow-lg"
+        >
+          <div class="relative aspect-[16/10] overflow-hidden">
+            <OptimizedImage
+              vSrc={vCover.image}
+              vAlt={vTitle}
+              vWidths={[500, 900, 1400]}
+              vSizes="(max-width: 768px) 92vw, 580px"
+            />
+            {vBadge && (
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-ink/75 backdrop-blur-md border border-paper/20 text-ochre text-xs font-semibold tracking-wide">
+                ✦ {vBadge}
+              </span>
+            )}
+          </div>
+          <div class="p-6 sm:p-7">
+            {vData.client && (
+              <div class="text-xs uppercase tracking-widest text-paper/60 mb-1">
+                {vData.client}
+              </div>
+            )}
+            <h3 class="font-serif text-2xl text-paper mb-2">{vTitle}</h3>
+            <p class="text-sm text-paper/75 leading-relaxed">{vDesc}</p>
+          </div>
+        </article>
+      );
+    })
+  }
+</div>
+
+<script
+  type="application/json"
+  id={`lb-data-${vGroupId}`}
+  set:html={JSON.stringify(vLightboxItems)}
+/>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.ar-card').forEach((vCard) => {
+    vCard.addEventListener('mousemove', (vEvent) => {
+      const vRect = vCard.getBoundingClientRect();
+      const vX = (vEvent.clientX - vRect.left) / vRect.width - 0.5;
+      const vY = (vEvent.clientY - vRect.top) / vRect.height - 0.5;
+      vCard.style.transform = `perspective(900px) rotateX(${(-vY * 8).toFixed(2)}deg) rotateY(${(vX * 8).toFixed(2)}deg) translateY(-4px)`;
+    });
+    vCard.addEventListener('mouseleave', () => {
+      vCard.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+    });
+  });
+</script>

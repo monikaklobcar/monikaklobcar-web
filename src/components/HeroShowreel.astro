@@ -1,0 +1,417 @@
+---
+import { vGetDict, type vLocale } from '../utils/i18n';
+
+interface Props {
+  vLang: vLocale;
+  vVideoUrl?: string;
+}
+
+const { vLang, vVideoUrl = '' } = Astro.props;
+const vDict = vGetDict(vLang);
+const vHasVideo = vVideoUrl.trim().length > 0;
+---
+
+<section id="hero-section" class="w-full bg-ink relative overflow-hidden">
+  <div
+    id="hero-canvas-container"
+    class="relative w-full h-[250px] sm:h-[340px] lg:h-[440px]"
+    data-scene-names={JSON.stringify(vDict.showreelScenes)}
+  >
+    {
+      vHasVideo ? (
+        <video
+          id="hero-showreel-video"
+          src={vVideoUrl}
+          autoplay
+          muted
+          loop
+          playsinline
+          class="w-full h-full object-cover block"
+        />
+      ) : (
+        <canvas id="showreel-canvas" class="w-full h-full block" />
+      )
+    }
+
+    <!-- Subtle vignette overlay -->
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-ink/15"></div>
+
+    <!-- Scene Label Badge (Top Left) -->
+    <div class="absolute top-4 left-4 sm:top-6 sm:left-8 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ink/55 backdrop-blur-md border border-paper/15 text-paper text-xs font-medium tracking-wide">
+      <span class="w-2 h-2 rounded-full bg-ochre animate-pulse"></span>
+      <span id="hero-scene-label">{vDict.showreelScenes[0]}</span>
+    </div>
+
+    <!-- Bottom Right Controls -->
+    <div class="absolute bottom-4 right-4 sm:bottom-6 sm:right-8 flex items-center gap-3 bg-ink/55 backdrop-blur-md px-3.5 py-2 rounded-full border border-paper/15">
+      {
+        !vHasVideo && (
+          <>
+            <div id="hero-scene-dots" class="flex items-center gap-2">
+              {vDict.showreelScenes.map((vSceneLabel, vIdx) => (
+                <button
+                  type="button"
+                  data-scene={String(vIdx)}
+                  class:list={[
+                    'scene-dot h-2 rounded-full transition-all cursor-pointer',
+                    vIdx === 0 ? 'w-6 bg-ochre' : 'w-2 bg-paper/45 hover:bg-paper/80',
+                  ]}
+                  aria-label={vSceneLabel}
+                />
+              ))}
+            </div>
+            <div class="w-px h-4 bg-paper/20" />
+          </>
+        )
+      }
+      <button
+        id="hero-play-toggle"
+        type="button"
+        class="text-paper hover:text-ochre transition-colors focus:outline-none flex items-center gap-1 text-xs font-semibold cursor-pointer"
+        aria-label="Pause or Play Showreel"
+      >
+        <svg id="hero-pause-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"></path>
+        </svg>
+        <svg id="hero-play-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const vContainer = document.getElementById('hero-canvas-container');
+  const vVideoEl = document.getElementById('hero-showreel-video') as HTMLVideoElement | null;
+  const vCanvasEl = document.getElementById('showreel-canvas') as HTMLCanvasElement | null;
+  const vPlayToggleBtn = document.getElementById('hero-play-toggle');
+  const vPauseIcon = document.getElementById('hero-pause-icon');
+  const vPlayIcon = document.getElementById('hero-play-icon');
+
+  if (vVideoEl && vPlayToggleBtn) {
+    vPlayToggleBtn.addEventListener('click', () => {
+      if (vVideoEl.paused) {
+        vVideoEl.play();
+        vPauseIcon?.classList.remove('hidden');
+        vPlayIcon?.classList.add('hidden');
+      } else {
+        vVideoEl.pause();
+        vPauseIcon?.classList.add('hidden');
+        vPlayIcon?.classList.remove('hidden');
+      }
+    });
+  } else if (vCanvasEl && vContainer) {
+    const vCtx = vCanvasEl.getContext('2d');
+    const vParsedNames: string[] = JSON.parse(vContainer.dataset.sceneNames || '[]');
+    const vShowreel = {
+      width: 0,
+      height: 0,
+      isPlaying: true,
+      sceneIndex: 0,
+      sceneTimer: 0,
+      sceneDuration: 7000,
+      lastTime: 0,
+      particles: Array.from({ length: 36 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 1.5 + Math.random() * 3,
+        vx: (Math.random() - 0.5) * 0.00018,
+        vy: -0.00008 - Math.random() * 0.00015,
+        phase: Math.random() * Math.PI * 2,
+      })),
+      sceneNames:
+        vParsedNames.length === 4
+          ? vParsedNames
+          : [
+              'Showreel — Fairy-Tale Forest',
+              'Showreel — Board Games & Cards',
+              'Showreel — AR/VR Spatial Portals',
+              'Showreel — Character Sketchbook',
+            ],
+    };
+
+    function vResizeShowreel() {
+      if (!vContainer || !vCanvasEl || !vCtx) return;
+      const vDpr = Math.min(window.devicePixelRatio || 1, 2);
+      vShowreel.width = vContainer.clientWidth;
+      vShowreel.height = vContainer.clientHeight;
+      vCanvasEl.width = vShowreel.width * vDpr;
+      vCanvasEl.height = vShowreel.height * vDpr;
+      vCtx.setTransform(vDpr, 0, 0, vDpr, 0, 0);
+    }
+
+    function vSetShowreelScene(vIdx: number) {
+      vShowreel.sceneIndex = vIdx % 4;
+      vShowreel.sceneTimer = 0;
+      const vLabelEl = document.getElementById('hero-scene-label');
+      if (vLabelEl) {
+        vLabelEl.textContent = vShowreel.sceneNames[vShowreel.sceneIndex];
+      }
+      document.querySelectorAll('.scene-dot').forEach((vDot, vDotIdx) => {
+        if (vDotIdx === vShowreel.sceneIndex) {
+          vDot.classList.remove('w-2', 'bg-paper/45');
+          vDot.classList.add('w-6', 'bg-ochre');
+        } else {
+          vDot.classList.remove('w-6', 'bg-ochre');
+          vDot.classList.add('w-2', 'bg-paper/45');
+        }
+      });
+    }
+
+    function vDrawShowreelScene(vTime: number) {
+      if (!vCtx) return;
+      const vW = vShowreel.width;
+      const vH = vShowreel.height;
+      const vScene = vShowreel.sceneIndex;
+      vCtx.clearRect(0, 0, vW, vH);
+
+      if (vScene === 0) {
+        const vGrad = vCtx.createLinearGradient(0, 0, 0, vH);
+        vGrad.addColorStop(0, '#132A29');
+        vGrad.addColorStop(1, '#244F4B');
+        vCtx.fillStyle = vGrad;
+        vCtx.fillRect(0, 0, vW, vH);
+
+        const vMoonX = vW * 0.72 + Math.sin(vTime * 0.4) * 14;
+        const vMoonY = vH * 0.32 + Math.cos(vTime * 0.5) * 6;
+        vCtx.fillStyle = 'rgba(229, 169, 59, 0.14)';
+        vCtx.beginPath();
+        vCtx.arc(vMoonX, vMoonY, vH * 0.28, 0, Math.PI * 2);
+        vCtx.fill();
+        vCtx.fillStyle = '#E5A93B';
+        vCtx.beginPath();
+        vCtx.arc(vMoonX, vMoonY, vH * 0.15, 0, Math.PI * 2);
+        vCtx.fill();
+
+        vCtx.fillStyle = '#1B3D3A';
+        for (let vI = 0; vI < 9; vI += 1) {
+          const vTx = (vI * vW) / 7 - ((vTime * 10) % (vW / 7));
+          const vTh = vH * (0.42 + (vI % 3) * 0.12);
+          vCtx.beginPath();
+          vCtx.moveTo(vTx, vH);
+          vCtx.lineTo(vTx + 55, vH - vTh);
+          vCtx.lineTo(vTx + 110, vH);
+          vCtx.closePath();
+          vCtx.fill();
+        }
+
+        vCtx.fillStyle = '#1E4D48';
+        vCtx.beginPath();
+        vCtx.ellipse(vW * 0.35, vH * 0.82, 110, 22, 0, 0, Math.PI * 2);
+        vCtx.fill();
+
+        const vFy = vH * 0.68 + Math.sin(vTime * 2.2) * 5;
+        const vFx = vW * 0.35;
+        vCtx.fillStyle = '#4E9F76';
+        vCtx.beginPath();
+        vCtx.ellipse(vFx, vFy + 18, 36, 24, 0, 0, Math.PI * 2);
+        vCtx.fill();
+
+        [-16, 16].forEach((vOx) => {
+          vCtx.fillStyle = '#4E9F76';
+          vCtx.beginPath();
+          vCtx.arc(vFx + vOx, vFy - 4, 11, 0, Math.PI * 2);
+          vCtx.fill();
+          vCtx.fillStyle = '#FAF8F5';
+          vCtx.beginPath();
+          vCtx.arc(vFx + vOx, vFy - 5, 5.5, 0, Math.PI * 2);
+          vCtx.fill();
+          vCtx.fillStyle = '#1E1D1B';
+          vCtx.beginPath();
+          vCtx.arc(vFx + vOx + 1.5, vFy - 5, 2.5, 0, Math.PI * 2);
+          vCtx.fill();
+        });
+
+        vCtx.fillStyle = '#D95D39';
+        vCtx.beginPath();
+        vCtx.arc(vFx - 20, vFy + 16, 4.5, 0, Math.PI * 2);
+        vCtx.arc(vFx + 20, vFy + 16, 4.5, 0, Math.PI * 2);
+        vCtx.fill();
+
+        vShowreel.particles.forEach((vP) => {
+          const vPx = ((((vP.x + vTime * vP.vx * 180) % 1) + 1) % 1) * vW;
+          const vPy = ((((vP.y + vTime * vP.vy * 140) % 1) + 1) % 1) * vH;
+          const vAlpha = 0.35 + 0.65 * Math.abs(Math.sin(vTime * 2 + vP.phase));
+          vCtx.fillStyle = `rgba(229, 169, 59, ${vAlpha})`;
+          vCtx.beginPath();
+          vCtx.arc(vPx, vPy, vP.r, 0, Math.PI * 2);
+          vCtx.fill();
+        });
+      } else if (vScene === 1) {
+        vCtx.fillStyle = '#2B211E';
+        vCtx.fillRect(0, 0, vW, vH);
+
+        const vRg = vCtx.createRadialGradient(vW * 0.5, vH * 0.5, 20, vW * 0.5, vH * 0.5, vW * 0.55);
+        vRg.addColorStop(0, 'rgba(217, 93, 57, 0.25)');
+        vRg.addColorStop(1, 'rgba(43, 33, 30, 0)');
+        vCtx.fillStyle = vRg;
+        vCtx.fillRect(0, 0, vW, vH);
+
+        const vCards = [
+          { x: 0.26, y: 0.5, rot: -0.14, col: '#FAF3E0', accent: '#D95D39' },
+          { x: 0.5, y: 0.48, rot: 0.04, col: '#FAF8F5', accent: '#2E6F68' },
+          { x: 0.74, y: 0.52, rot: 0.15, col: '#F5E6C8', accent: '#E5A93B' },
+        ];
+        vCards.forEach((vCard, vIdx) => {
+          vCtx.save();
+          const vCx = vW * vCard.x;
+          const vCy = vH * vCard.y + Math.sin(vTime * 1.8 + vIdx * 1.4) * 10;
+          vCtx.translate(vCx, vCy);
+          vCtx.rotate(vCard.rot + Math.sin(vTime + vIdx) * 0.03);
+          vCtx.fillStyle = vCard.col;
+          vCtx.beginPath();
+          vCtx.roundRect(-55, -75, 110, 150, 14);
+          vCtx.fill();
+          vCtx.fillStyle = vCard.accent;
+          vCtx.beginPath();
+          vCtx.roundRect(-43, -62, 86, 84, 8);
+          vCtx.fill();
+          vCtx.fillStyle = '#1E1D1B';
+          vCtx.fillRect(-35, 34, 70, 7);
+          vCtx.fillRect(-22, 48, 44, 5);
+          vCtx.restore();
+        });
+
+        for (let vD = 0; vD < 4; vD += 1) {
+          vCtx.save();
+          const vDx = vW * (0.14 + vD * 0.24);
+          const vDy = vH * (0.25 + (vD % 2) * 0.5) + Math.cos(vTime * 2 + vD) * 12;
+          vCtx.translate(vDx, vDy);
+          vCtx.rotate(vTime * 0.7 + vD);
+          vCtx.fillStyle = '#FAF8F5';
+          vCtx.beginPath();
+          vCtx.roundRect(-16, -16, 32, 32, 6);
+          vCtx.fill();
+          vCtx.fillStyle = '#D95D39';
+          vCtx.beginPath();
+          vCtx.arc(-6, -6, 3, 0, Math.PI * 2);
+          vCtx.arc(6, 6, 3, 0, Math.PI * 2);
+          vCtx.arc(0, 0, 3, 0, Math.PI * 2);
+          vCtx.fill();
+          vCtx.restore();
+        }
+      } else if (vScene === 2) {
+        vCtx.fillStyle = '#141B29';
+        vCtx.fillRect(0, 0, vW, vH);
+
+        vCtx.strokeStyle = 'rgba(94, 234, 212, 0.14)';
+        vCtx.lineWidth = 1;
+        for (let vI = 0; vI < 12; vI += 1) {
+          const vY = vH * 0.55 + vI * (vH * 0.045);
+          vCtx.beginPath();
+          vCtx.moveTo(0, vY);
+          vCtx.lineTo(vW, vY);
+          vCtx.stroke();
+        }
+
+        const vCx = vW * 0.5;
+        const vCy = vH * 0.48;
+        for (let vR = 0; vR < 3; vR += 1) {
+          vCtx.save();
+          vCtx.translate(vCx, vCy);
+          vCtx.rotate(vTime * (0.4 + vR * 0.2) * (vR % 2 === 0 ? 1 : -1));
+          vCtx.strokeStyle = vR === 0 ? '#5EEAD4' : vR === 1 ? '#E5A93B' : '#D95D39';
+          vCtx.lineWidth = 3;
+          vCtx.setLineDash([18, 12]);
+          vCtx.beginPath();
+          vCtx.ellipse(0, 0, 65 + vR * 32, 42 + vR * 20, 0, 0, Math.PI * 2);
+          vCtx.stroke();
+          vCtx.restore();
+        }
+
+        const vCryY = vCy + Math.sin(vTime * 2.5) * 10;
+        vCtx.fillStyle = '#D95D39';
+        vCtx.beginPath();
+        vCtx.moveTo(vCx, vCryY - 42);
+        vCtx.lineTo(vCx + 28, vCryY);
+        vCtx.lineTo(vCx, vCryY + 42);
+        vCtx.lineTo(vCx - 28, vCryY);
+        vCtx.closePath();
+        vCtx.fill();
+        vCtx.fillStyle = '#E5A93B';
+        vCtx.beginPath();
+        vCtx.moveTo(vCx, vCryY - 42);
+        vCtx.lineTo(vCx + 28, vCryY);
+        vCtx.lineTo(vCx, vCryY + 6);
+        vCtx.closePath();
+        vCtx.fill();
+      } else {
+        vCtx.fillStyle = '#F5F0E6';
+        vCtx.fillRect(0, 0, vW, vH);
+
+        vCtx.strokeStyle = 'rgba(46, 111, 104, 0.12)';
+        vCtx.lineWidth = 1;
+        for (let vX = 0; vX < vW; vX += 36) {
+          vCtx.beginPath();
+          vCtx.moveTo(vX, 0);
+          vCtx.lineTo(vX, vH);
+          vCtx.stroke();
+        }
+        for (let vY = 0; vY < vH; vY += 36) {
+          vCtx.beginPath();
+          vCtx.moveTo(0, vY);
+          vCtx.lineTo(vW, vY);
+          vCtx.stroke();
+        }
+
+        const vColors = ['#2E6F68', '#D95D39', '#E5A93B'];
+        for (let vI = 0; vI < 3; vI += 1) {
+          const vCx = vW * (0.28 + vI * 0.22);
+          const vCy = vH * 0.5 + Math.sin(vTime * 2 + vI) * 8;
+          vCtx.fillStyle = vColors[vI];
+          vCtx.beginPath();
+          vCtx.arc(vCx, vCy, 44, 0, Math.PI * 2);
+          vCtx.fill();
+          vCtx.fillStyle = '#FAF8F5';
+          vCtx.beginPath();
+          vCtx.arc(vCx - 12, vCy - 6, 6, 0, Math.PI * 2);
+          vCtx.arc(vCx + 12, vCy - 6, 6, 0, Math.PI * 2);
+          vCtx.fill();
+          vCtx.fillStyle = '#1E1D1B';
+          vCtx.beginPath();
+          vCtx.arc(vCx - 10, vCy - 6, 3, 0, Math.PI * 2);
+          vCtx.arc(vCx + 14, vCy - 6, 3, 0, Math.PI * 2);
+          vCtx.fill();
+          vCtx.strokeStyle = '#FAF8F5';
+          vCtx.lineWidth = 3;
+          vCtx.beginPath();
+          vCtx.arc(vCx, vCy + 6, 12, 0.15 * Math.PI, 0.85 * Math.PI);
+          vCtx.stroke();
+        }
+      }
+    }
+
+    function vAnimateShowreel(vTimestamp: number) {
+      const vDt = vShowreel.lastTime ? Math.min(vTimestamp - vShowreel.lastTime, 50) : 16;
+      vShowreel.lastTime = vTimestamp;
+
+      if (vShowreel.isPlaying) {
+        vShowreel.sceneTimer += vDt;
+        if (vShowreel.sceneTimer >= vShowreel.sceneDuration) {
+          vSetShowreelScene(vShowreel.sceneIndex + 1);
+        }
+      }
+
+      vDrawShowreelScene(vTimestamp * 0.001);
+      requestAnimationFrame(vAnimateShowreel);
+    }
+
+    vResizeShowreel();
+    window.addEventListener('resize', vResizeShowreel);
+
+    vPlayToggleBtn?.addEventListener('click', () => {
+      vShowreel.isPlaying = !vShowreel.isPlaying;
+      vPauseIcon?.classList.toggle('hidden', !vShowreel.isPlaying);
+      vPlayIcon?.classList.toggle('hidden', vShowreel.isPlaying);
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('.scene-dot').forEach((vDot) => {
+      vDot.addEventListener('click', () => {
+        vSetShowreelScene(parseInt(vDot.dataset.scene || '0', 10));
+      });
+    });
+
+    requestAnimationFrame(vAnimateShowreel);
+  }
+</script>

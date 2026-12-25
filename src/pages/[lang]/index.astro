@@ -1,0 +1,14 @@
+---
+import HomeView from '../../components/HomeView.astro';
+import { vSupportedLocales, type vLocale } from '../../utils/i18n';
+
+export function getStaticPaths() {
+  return vSupportedLocales.map((vLang) => ({
+    params: { lang: vLang },
+  }));
+}
+
+const vLang = Astro.params.lang as vLocale;
+---
+
+<HomeView vLang={vLang} />

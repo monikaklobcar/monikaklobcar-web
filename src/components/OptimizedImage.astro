@@ -1,0 +1,53 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  vSrc: ImageMetadata;
+  vAlt: string;
+  vClass?: string;
+  vWidths?: number[];
+  vSizes?: string;
+  vLoading?: 'eager' | 'lazy';
+  vDecoding?: 'async' | 'sync' | 'auto';
+}
+
+const {
+  vSrc,
+  vAlt,
+  vClass = 'w-full h-full object-cover',
+  vWidths = [400, 760, 1200],
+  vSizes = '(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 420px',
+  vLoading = 'lazy',
+  vDecoding = 'async',
+} = Astro.props;
+
+const vPassThrough = vSrc.format === 'svg' || vSrc.format === 'gif';
+---
+
+{
+  vPassThrough ? (
+    <img
+      src={vSrc.src}
+      width={vSrc.width}
+      height={vSrc.height}
+      alt={vAlt}
+      class={vClass}
+      loading={vLoading}
+      decoding={vDecoding}
+    />
+  ) : (
+    <Picture
+      src={vSrc}
+      alt={vAlt}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={vWidths}
+      sizes={vSizes}
+      class={vClass}
+      pictureAttributes={{ class: 'block w-full h-full' }}
+      loading={vLoading}
+      decoding={vDecoding}
+    />
+  )
+}

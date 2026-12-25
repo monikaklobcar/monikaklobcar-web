@@ -1,0 +1,134 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CategoryHeader from '../../components/CategoryHeader.astro';
+import OptimizedImage from '../../components/OptimizedImage.astro';
+import {
+  vGetDict,
+  vPickLocalized,
+  vSupportedLocales,
+  type vLocale,
+} from '../../utils/i18n';
+import { vGetSiteSettings } from '../../utils/siteSettings';
+
+export function getStaticPaths() {
+  return vSupportedLocales.map((vLang) => ({
+    params: { lang: vLang },
+  }));
+}
+
+const vLang = Astro.params.lang as vLocale;
+const vDict = vGetDict(vLang);
+const vSettings = await vGetSiteSettings();
+
+const vRawShopItems = await getCollection('shop');
+const vShopItems = [...vRawShopItems].sort((vA, vB) => vA.data.order - vB.data.order);
+---
+
+<BaseLayout
+  vLang={vLang}
+  vPageTitle={vDict.shopTitle}
+  vDescription={vDict.shopSubtitle}
+  vCurrentSubPath="shop/"
+>
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 min-h-[65vh]">
+    <CategoryHeader
+      vLang={vLang}
+      vTitle={vDict.shopTitle}
+      vSubtitle={vDict.shopSubtitle}
+      vLayoutBadge={vDict.shopBadge}
+    />
+
+    {
+      !vSettings.vShowShop ? (
+        <div class="max-w-xl mx-auto text-center py-16 px-6 rounded-3xl bg-paperDark/60 border border-ink/10">
+          <h2 class="font-serif text-2xl text-ink mb-3">{vDict.shopHiddenTitle}</h2>
+          <p class="text-sm text-inkMuted mb-6 leading-relaxed">{vDict.shopHiddenDesc}</p>
+          <button
+            type="button"
+            data-open-booking
+            class="px-7 py-3 rounded-full bg-terracotta text-paper text-sm font-semibold hover:bg-terracottaDark transition-colors cursor-pointer"
+          >
+            {vDict.navBookCall}
+          </button>
+        </div>
+      ) : (
+        <div
+          id="shop-grid"
+          data-toast-prefix={vDict.shopToastPrefix}
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+        >
+          {vShopItems.map((vItem) => {
+            const vData = vItem.data;
+            const vTitle = vPickLocalized(vLang, vData.title, vData.titleSl);
+            const vTag = vPickLocalized(vLang, vData.tag, vData.tagSl);
+            const vDesc = vPickLocalized(vLang, vData.description, vData.descriptionSl);
+
+            return (
+              <article class="rounded-3xl bg-paper border border-ink/10 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-lg transition-all">
+                <div>
+                  <div class="aspect-[4/4] bg-paperDark overflow-hidden">
+                    <OptimizedImage
+                      vSrc={vData.image}
+                      vAlt={vTitle}
+                      vWidths={[360, 680, 1000]}
+                      vSizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 290px"
+                    />
+                  </div>
+                  <div class="p-5">
+                    {vTag && (
+                      <span class="inline-block px-2.5 py-0.5 rounded-full bg-ochre/20 text-ink text-[11px] font-semibold mb-2">
+                        {vTag}
+                      </span>
+                    )}
+                    <h3 class="font-serif text-lg text-ink leading-snug mb-1">{vTitle}</h3>
+                    {vDesc && <p class="text-xs text-inkMuted leading-relaxed mb-2">{vDesc}</p>}
+                    <div class="text-base font-bold text-terracotta">{vData.price}</div>
+                  </div>
+                </div>
+
+                <div class="px-5 pb-5">
+                  {!vData.available ? (
+                    <span class="block w-full text-center py-2.5 rounded-full bg-paperDark text-inkMuted text-xs font-semibold">
+                      {vDict.shopUnavailable}
+                    </span>
+                  ) : vData.buyUrl ? (
+                    <a
+                      href={vData.buyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="block w-full text-center py-2.5 rounded-full bg-ink text-paper text-xs font-semibold hover:bg-terracotta transition-colors"
+                    >
+                      {vDict.shopBuyBtn}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      data-item-title={vTitle}
+                      class="shop-add-btn w-full py-2.5 rounded-full bg-ink text-paper text-xs font-semibold hover:bg-terracotta transition-colors cursor-pointer"
+                    >
+                      {vDict.shopAddBtn}
+                    </button>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )
+    }
+  </main>
+</BaseLayout>
+
+<script>
+  const vShopGrid = document.getElementById('shop-grid');
+  const vToastPrefix = vShopGrid?.dataset.toastPrefix || 'Added:';
+
+  document.querySelectorAll<HTMLButtonElement>('.shop-add-btn').forEach((vBtn) => {
+    vBtn.addEventListener('click', () => {
+      const vItemTitle = vBtn.dataset.itemTitle || '';
+      const vToastFn = (window as unknown as { vShowToast?: (vMsg: string) => void }).vShowToast;
+      vToastFn?.(`${vToastPrefix} "${vItemTitle}"`);
+    });
+  });
+</script>

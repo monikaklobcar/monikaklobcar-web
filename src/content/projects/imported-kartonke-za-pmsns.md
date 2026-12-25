@@ -1,0 +1,47 @@
+---
+title: "KARTONKE za PMSNS"
+titleSl: "KARTONKE za PMSNS"
+category: "books"
+client: "Pomurska Madžarska samoupravna narodna skupnost"
+year: "2024"
+medium: "Ilustracija"
+mediumSl: "Ilustracija"
+description: "Za Pomursko Madžarsko samoupravno narodno skupnost – Muravidéki Magyar Önkormányzati Nemzeti Közösség (PMSNS – MMÖNK) sem izdelala ilustracije za pet kartonk – slikanic za otroke. Kartonke so nastale v okviru Programa za spodbujanje gospodarske osnove madžarske narodne skupnosti 2021–2024 , v sklopu katerega se posebna pozornost posveča promociji programskega območja, ki obsega 5 občin (Hodoš, Šalovci, Moravske Toplice, Dobrovnik, Lendava) v Pomurju, kjer živijo pripadniki avtohtone madžarske na"
+descriptionSl: "Za Pomursko Madžarsko samoupravno narodno skupnost – Muravidéki Magyar Önkormányzati Nemzeti Közösség (PMSNS – MMÖNK) sem izdelala ilustracije za pet kartonk – slikanic za otroke. Kartonke so nastale v okviru Programa za spodbujanje gospodarske osnove madžarske narodne skupnosti 2021–2024 , v sklopu katerega se posebna pozornost posveča promociji programskega območja, ki obsega 5 občin (Hodoš, Šalovci, Moravske Toplice, Dobrovnik, Lendava) v Pomurju, kjer živijo pripadniki avtohtone madžarske na"
+featured: true
+order: 19
+panels:
+  - image: "../../assets/images/imported/kartonke-za-pmsns/kartonke-za-pmsns-01.webp"
+    caption: "ilustracija za slikanico/ kartonko za otroke"
+    captionSl: "ilustracija za slikanico/ kartonko za otroke"
+  - image: "../../assets/images/imported/kartonke-za-pmsns/kartonke-za-pmsns-02.webp"
+    caption: "ilustracija za slikanico/ kartonko za otroke"
+    captionSl: "ilustracija za slikanico/ kartonko za otroke"
+  - image: "../../assets/images/imported/kartonke-za-pmsns/kartonke-za-pmsns-03.webp"
+    caption: "ilustracija za slikanico/ kartonko za otroke"
+    captionSl: "ilustracija za slikanico/ kartonko za otroke"
+  - image: "../../assets/images/imported/kartonke-za-pmsns/kartonke-za-pmsns-04.webp"
+    caption: "ilustracija za slikanico/ kartonko za otroke"
+    captionSl: "ilustracija za slikanico/ kartonko za otroke"
+  - image: "../../assets/images/imported/kartonke-za-pmsns/kartonke-za-pmsns-05.webp"
+    caption: "ilustracija za slikanico/ kartonko za otroke"
+    captionSl: "ilustracija za slikanico/ kartonko za otroke"
+  - image: "../../assets/images/imported/kartonke-za-pmsns/kartonke-za-pmsns-06.webp"
+    caption: "ilustracija za slikanico/ kartonko za otroke"
+    captionSl: "ilustracija za slikanico/ kartonko za otroke"
+  - image: "../../assets/images/imported/kartonke-za-pmsns/kartonke-za-pmsns-07.webp"
+    caption: "ilustracija za otroško slikanico / kartonko"
+    captionSl: "ilustracija za otroško slikanico / kartonko"
+  - image: "../../assets/images/imported/kartonke-za-pmsns/kartonke-za-pmsns-08.webp"
+    caption: "ilustracija za otroško slikanico / kartonko"
+    captionSl: "ilustracija za otroško slikanico / kartonko"
+  - image: "../../assets/images/imported/kartonke-za-pmsns/kartonke-za-pmsns-09.webp"
+    caption: "ilustracija za otroško slikanico / kartonko"
+    captionSl: "ilustracija za otroško slikanico / kartonko"
+  - image: "../../assets/images/imported/kartonke-za-pmsns/kartonke-za-pmsns-10.webp"
+    caption: "ilustracija za otroško slikanico / kartonko"
+    captionSl: "ilustracija za otroško slikanico / kartonko"
+---
+
+Za Pomursko Madžarsko samoupravno narodno skupnost – Muravidéki Magyar Önkormányzati Nemzeti Közösség (PMSNS – MMÖNK) sem izdelala ilustracije za pet kartonk – slikanic za otroke.
+Kartonke so nastale v okviru Programa za spodbujanje gospodarske osnove madžarske narodne skupnosti 2021–2024 , v sklopu katerega se posebna pozornost posveča promociji programskega območja, ki obsega 5 občin (Hodoš, Šalovci, Moravske Toplice, Dobrovnik, Lendava) v Pomurju, kjer živijo pripadniki avtohtone madžarske narodne skupnosti. Za vsako območje je bila izdelana slikanica, da najmlajši publiki preko zgodbic približa nekdanje običaje in izdelke.

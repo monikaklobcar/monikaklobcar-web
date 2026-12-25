@@ -1,0 +1,268 @@
+media:
+  input: src/assets/images
+  output: ../../assets/images
+  categories: [image]
+
+content:
+  - name: settings
+    label: Nastavitve strani
+    type: file
+    path: src/content/settings/site.json
+    description: Globalne nastavitve spletne strani (jezik, trgovina, Cal.com, O meni).
+    fields:
+      - name: vSiteTitle
+        label: Ime spletne strani
+        type: string
+        required: true
+      - name: vDefaultLang
+        label: Privzeti jezik strani
+        type: select
+        required: true
+        description: Kateri jezik se prikaže ob obisku osnovnega naslova.
+        options:
+          values:
+            - value: en
+              label: Angleščina (EN)
+            - value: sl
+              label: Slovenščina (SL)
+      - name: vShowShop
+        label: Prikaži trgovino (Shop)
+        type: boolean
+        default: true
+        description: Globalno stikalo — izklopi, če želiš začasno skriti trgovino iz navigacije in strani.
+      - name: vCalComLink
+        label: Cal.com povezava (Book a Call)
+        type: string
+        description: Vnesi svoj Cal.com naslov (npr. monika-klobcar/25min ali cel URL). Če je polje prazno, gumb Book a Call prikazuje testno stanje.
+      - name: vHeroVideoUrl
+        label: Video povezava za Showreel (neobvezno)
+        type: string
+        description: Če ostane prazno, se na vrhu domače strani prikazuje vgrajeni animirani Showreel.
+      - name: vHeroStatementEn
+        label: Uvodna izjava (Angleško)
+        type: text
+        required: true
+      - name: vHeroStatementSl
+        label: Uvodna izjava (Slovensko)
+        type: text
+        required: true
+      - name: vContactEmail
+        label: Kontaktni e-poštni naslov
+        type: string
+      - name: vLocationEn
+        label: Lokacija v nogi (Angleško)
+        type: string
+      - name: vLocationSl
+        label: Lokacija v nogi (Slovensko)
+        type: string
+      - name: vAboutHeadlineEn
+        label: O meni — naslovna misel (Angleško)
+        type: string
+        required: true
+      - name: vAboutHeadlineSl
+        label: O meni — naslovna misel (Slovensko)
+        type: string
+        required: true
+      - name: vAboutBioEn
+        label: O meni — predstavitev (Angleško)
+        type: text
+        required: true
+      - name: vAboutBioSl
+        label: O meni — predstavitev (Slovensko)
+        type: text
+        required: true
+      - name: vAboutPortrait
+        label: O meni — portretna slika
+        type: image
+        description: Slike se samodejno optimizirajo v WebP/AVIF (ni jih treba ročno pomanjševati).
+      - name: vAboutStats
+        label: O meni — ključne številke
+        type: object
+        list: true
+        fields:
+          - name: value
+            label: Številka / poudarek (npr. 40+)
+            type: string
+            required: true
+          - name: labelEn
+            label: Opis (Angleško)
+            type: string
+            required: true
+          - name: labelSl
+            label: Opis (Slovensko)
+            type: string
+            required: true
+
+  - name: projects
+    label: Projekti (Portfelj)
+    type: collection
+    path: src/content/projects
+    filename: "{fields.category}-{primary}.md"
+    description: Vsi projekti v 7 kategorijah dela. Slike se samodejno pomanjšajo in pretvorijo v WebP/AVIF.
+    view:
+      fields: [title, category, client, year, featured, order]
+      primary: title
+      sort: [order, title]
+    fields:
+      - name: title
+        label: Naslov projekta (Angleško)
+        type: string
+        required: true
+      - name: titleSl
+        label: Naslov projekta (Slovensko)
+        type: string
+        description: Če je prazno, se uporabi angleški naslov.
+      - name: category
+        label: Kategorija dela
+        type: select
+        required: true
+        options:
+          values:
+            - value: books
+              label: Knjige (Books — vodoravni trakovi)
+            - value: boardgames
+              label: Namizne igre (Boardgames — vodoravni trakovi)
+            - value: cartoons
+              label: Risanke in animacija (Cartoons & Animation)
+            - value: conceptual
+              label: Konceptualna ilustracija (Conceptual Illustration)
+            - value: character
+              label: Oblikovanje likov (Character Design — kartice)
+            - value: arvr
+              label: AR/VR (3D predstavitev)
+            - value: personal
+              label: Osebni projekti (Personal Work)
+      - name: client
+        label: Naročnik / založba
+        type: string
+      - name: year
+        label: Leto
+        type: string
+      - name: medium
+        label: Tehnika in orodja (Angleško)
+        type: string
+      - name: mediumSl
+        label: Tehnika in orodja (Slovensko)
+        type: string
+      - name: role
+        label: Vloga / tip lika — za Character Design (Angleško)
+        type: string
+      - name: roleSl
+        label: Vloga / tip lika — za Character Design (Slovensko)
+        type: string
+      - name: badge
+        label: Oznaka — za AR/VR kartico (Angleško)
+        type: string
+      - name: badgeSl
+        label: Oznaka — za AR/VR kartico (Slovensko)
+        type: string
+      - name: description
+        label: Opis projekta (Angleško)
+        type: text
+        required: true
+      - name: descriptionSl
+        label: Opis projekta (Slovensko)
+        type: text
+      - name: featured
+        label: Prikaži na domači strani (Selected Projects)
+        type: boolean
+        default: false
+      - name: order
+        label: Vrstni red (manjša številka je višje)
+        type: number
+        default: 100
+      - name: panels
+        label: Slike / ilustracije projekta
+        type: object
+        list: true
+        description: Naloži poljubno število slik visoke ločljivosti — sistem jih samodejno optimizira.
+        fields:
+          - name: image
+            label: Slika
+            type: image
+            required: true
+          - name: caption
+            label: Podpis slike (Angleško)
+            type: string
+            required: true
+          - name: captionSl
+            label: Podpis slike (Slovensko)
+            type: string
+
+  - name: shop
+    label: Trgovina (Izdelki)
+    type: collection
+    path: src/content/shop
+    filename: "{primary}.md"
+    description: Grafike, knjige in podpisane izdaje v trgovini.
+    view:
+      fields: [title, price, available, order]
+      primary: title
+      sort: [order, title]
+    fields:
+      - name: title
+        label: Ime izdelka (Angleško)
+        type: string
+        required: true
+      - name: titleSl
+        label: Ime izdelka (Slovensko)
+        type: string
+      - name: price
+        label: Cena (npr. €34)
+        type: string
+        required: true
+      - name: tag
+        label: Oznaka naklade (Angleško)
+        type: string
+      - name: tagSl
+        label: Oznaka naklade (Slovensko)
+        type: string
+      - name: description
+        label: Kratek opis (Angleško)
+        type: text
+      - name: descriptionSl
+        label: Kratek opis (Slovensko)
+        type: text
+      - name: image
+        label: Slika izdelka
+        type: image
+        required: true
+      - name: buyUrl
+        label: Zunanja povezava za nakup (neobvezno)
+        type: string
+        description: Če je prazno, gumb odpre povpraševanje za naročilo.
+      - name: available
+        label: Na voljo za naročilo
+        type: boolean
+        default: true
+      - name: order
+        label: Vrstni red
+        type: number
+        default: 100
+
+  - name: clients
+    label: Naročniki (Vrteča pasica)
+    type: collection
+    path: src/content/clients
+    filename: "{primary}.json"
+    description: Logotipi naročnikov, ki se vrtijo v pasici na domači strani.
+    view:
+      fields: [name, order]
+      primary: name
+      sort: [order, name]
+    fields:
+      - name: name
+        label: Ime naročnika
+        type: string
+        required: true
+      - name: logo
+        label: Logotip (slika PNG/SVG/WebP)
+        type: image
+        description: Naloži logotip (priporočeno s prozornim ozadjem).
+      - name: url
+        label: Spletna stran naročnika (neobvezno)
+        type: string
+      - name: order
+        label: Vrstni red
+        type: number
+        default: 100

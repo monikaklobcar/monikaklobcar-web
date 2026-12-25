@@ -1,0 +1,74 @@
+---
+import {
+  vBuildLangUrl,
+  vCategoryMap,
+  vGetDict,
+  vPickLocalized,
+  type vLocale,
+} from '../utils/i18n';
+import type { vSiteSettingsData } from '../utils/siteSettings';
+
+interface Props {
+  vLang: vLocale;
+  vSettings: vSiteSettingsData;
+}
+
+const { vLang, vSettings } = Astro.props;
+const vDict = vGetDict(vLang);
+const vYear = new Date().getFullYear();
+const vLocation = vPickLocalized(vLang, vSettings.vLocationEn, vSettings.vLocationSl);
+const vBooksMeta = vCategoryMap.books;
+const vBoardgamesMeta = vCategoryMap.boardgames;
+---
+
+<footer class="border-t border-ink/10 bg-paperDark/60 mt-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-inkMuted">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+      <span class="font-semibold text-ink tracking-wider uppercase">{vSettings.vSiteTitle}</span>
+      <span>· {vLocation}</span>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-6">
+      <a
+        href={vBuildLangUrl(vLang, 'work/books/')}
+        class="hover:text-terracotta transition-colors"
+      >
+        {vPickLocalized(vLang, vBooksMeta.labelEn, vBooksMeta.labelSl)}
+      </a>
+      <a
+        href={vBuildLangUrl(vLang, 'work/boardgames/')}
+        class="hover:text-terracotta transition-colors"
+      >
+        {vPickLocalized(vLang, vBoardgamesMeta.labelEn, vBoardgamesMeta.labelSl)}
+      </a>
+      <a
+        href={vBuildLangUrl(vLang, 'about/')}
+        class="hover:text-terracotta transition-colors"
+      >
+        {vDict.navAbout}
+      </a>
+      {
+        vSettings.vShowShop && (
+          <a
+            href={vBuildLangUrl(vLang, 'shop/')}
+            class="hover:text-terracotta transition-colors"
+          >
+            {vDict.navShop}
+          </a>
+        )
+      }
+      <button
+        type="button"
+        data-open-booking
+        class="text-terracotta font-semibold hover:underline cursor-pointer"
+      >
+        {vDict.navBookCall}
+      </button>
+    </div>
+
+    <div class="text-xs">
+      © {vYear} {vSettings.vSiteTitle}. {vDict.footerRights}
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import OptimizedImage from './OptimizedImage.astro';
+import { vPickLocalized, type vLocale } from '../utils/i18n';
+import type { vSiteSettingsData } from '../utils/siteSettings';
+
+interface Props {
+  vLang: vLocale;
+  vSettings: vSiteSettingsData;
+}
+
+const { vLang, vSettings } = Astro.props;
+const vRawClients = await getCollection('clients');
+const vClients = [...vRawClients].sort((vA, vB) => vA.data.order - vB.data.order);
+const vDuplicatedClients = [...vClients, ...vClients];
+const vStatement = vPickLocalized(
+  vLang,
+  vSettings.vHeroStatementEn,
+  vSettings.vHeroStatementSl
+);
+---
+
+<section id="intro-and-clients" class="border-b border-ink/10 bg-paper">
+  <!-- Concise Editorial Statement -->
+  <div class="max-w-4xl mx-auto px-5 pt-10 pb-8 sm:pt-14 sm:pb-10 text-center">
+    <p class="font-serif text-2xl sm:text-3xl lg:text-[2.2rem] leading-snug text-ink font-normal">
+      {vStatement}
+    </p>
+  </div>
+
+  <!-- Seamless Infinite Marquee ('vrteča pasica') -->
+  <div class="marquee-wrapper relative overflow-hidden py-5 border-t border-ink/5 bg-paperDark/45">
+    <div class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-paper to-transparent z-10"></div>
+    <div class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-paper to-transparent z-10"></div>
+
+    <div class="marquee-track items-center gap-12 sm:gap-16 px-6">
+      {
+        vDuplicatedClients.map((vClient) => (
+          <div
+            class="flex items-center text-ink/55 hover:text-ink transition-colors select-none shrink-0"
+            title={vClient.data.name}
+          >
+            {vClient.data.logo ? (
+              <div class="h-7 w-auto opacity-75 hover:opacity-100 transition-opacity grayscale hover:grayscale-0">
+                <OptimizedImage
+                  vSrc={vClient.data.logo}
+                  vAlt={vClient.data.name}
+                  vClass="h-7 w-auto object-contain"
+                  vWidths={[160, 320]}
+                  vSizes="160px"
+                />
+              </div>
+            ) : vClient.data.svgMarkup ? (
+              <Fragment set:html={vClient.data.svgMarkup} />
+            ) : (
+              <span class="font-serif font-semibold text-base tracking-wide">
+                {vClient.data.name}
+              </span>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

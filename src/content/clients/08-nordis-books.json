@@ -1,0 +1,5 @@
+{
+  "name": "Nordis Books",
+  "svgMarkup": "<svg viewBox=\"0 0 150 36\" class=\"h-7 w-auto\"><path d=\"M16 7 L19 15 L27 18 L19 21 L16 29 L13 21 L5 18 L13 15 Z\" fill=\"currentColor\"/><text x=\"35\" y=\"23\" font-family=\"Fraunces, serif\" font-weight=\"600\" font-size=\"15\" fill=\"currentColor\">Nordis</text></svg>",
+  "order": 8
+}

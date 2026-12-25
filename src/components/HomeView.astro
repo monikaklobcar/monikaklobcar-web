@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroShowreel from './HeroShowreel.astro';
+import ClientMarquee from './ClientMarquee.astro';
+import ProjectStrip from './ProjectStrip.astro';
+import { vBuildLangUrl, vGetDict, type vLocale } from '../utils/i18n';
+import { vGetSiteSettings } from '../utils/siteSettings';
+
+interface Props {
+  vLang: vLocale;
+}
+
+const { vLang } = Astro.props;
+const vSettings = await vGetSiteSettings();
+const vDict = vGetDict(vLang);
+
+const vAllProjects = await getCollection('projects');
+const vFeaturedBooks = vAllProjects
+  .filter((vProj) => vProj.data.category === 'books' && vProj.data.featured)
+  .sort((vA, vB) => vA.data.order - vB.data.order);
+
+const vDisplayBooks =
+  vFeaturedBooks.length > 0
+    ? vFeaturedBooks
+    : vAllProjects
+        .filter((vProj) => vProj.data.category === 'books')
+        .sort((vA, vB) => vA.data.order - vB.data.order)
+        .slice(0, 4);
+---
+
+<BaseLayout vLang={vLang} vCurrentSubPath="">
+  <HeroShowreel vLang={vLang} vVideoUrl={vSettings.vHeroVideoUrl} />
+  <ClientMarquee vLang={vLang} vSettings={vSettings} />
+
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 min-h-[60vh]">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-4 border-b border-ink/10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta">
+          {vDict.featuredPortfolio}
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">
+          {vDict.selectedBooksTitle}
+        </h2>
+      </div>
+      <a
+        href={vBuildLangUrl(vLang, 'work/books/')}
+        class="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-terracotta transition-colors group self-start sm:self-auto"
+      >
+        <span>{vDict.seeAllWork}</span>
+        <span class="group-hover:translate-x-1 transition-transform">→</span>
+      </a>
+    </div>
+
+    <div class="space-y-12">
+      {
+        vDisplayBooks.map((vProj) => (
+          <ProjectStrip vLang={vLang} vProject={vProj} vGroupPrefix="home" />
+        ))
+      }
+    </div>
+  </main>
+</BaseLayout>

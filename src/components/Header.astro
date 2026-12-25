@@ -1,0 +1,300 @@
+---
+import {
+  vCategories,
+  vBuildLangUrl,
+  vGetDict,
+  vPickLocalized,
+  type vLocale,
+} from '../utils/i18n';
+import type { vSiteSettingsData } from '../utils/siteSettings';
+
+interface Props {
+  vLang: vLocale;
+  vCurrentSubPath: string;
+  vSettings: vSiteSettingsData;
+}
+
+const { vLang, vCurrentSubPath, vSettings } = Astro.props;
+const vDict = vGetDict(vLang);
+const vHomeHref = vBuildLangUrl(vLang);
+const vAboutHref = vBuildLangUrl(vLang, 'about/');
+const vShopHref = vBuildLangUrl(vLang, 'shop/');
+const vSwitchEnHref = vBuildLangUrl('en', vCurrentSubPath);
+const vSwitchSlHref = vBuildLangUrl('sl', vCurrentSubPath);
+const vIsAboutActive = vCurrentSubPath.startsWith('about');
+const vIsShopActive = vCurrentSubPath.startsWith('shop');
+const vIsWorkActive = vCurrentSubPath.startsWith('work/');
+---
+
+<header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-ink/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between">
+    <!-- Left: Whimsical SVG Emblem + Wordmark -->
+    <a
+      href={vHomeHref}
+      class="flex items-center gap-3 group focus:outline-none text-left"
+      aria-label={vSettings.vSiteTitle}
+    >
+      <span class="w-10 h-10 rounded-full bg-tealForest/10 border border-tealForest/25 flex items-center justify-center group-hover:bg-terracotta/15 group-hover:border-terracotta/40 transition-colors">
+        <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="21" r="12" fill="#2E6F68"></circle>
+          <circle cx="13" cy="12" r="4.5" fill="#2E6F68"></circle>
+          <circle cx="27" cy="12" r="4.5" fill="#2E6F68"></circle>
+          <circle cx="13" cy="12" r="2.2" fill="#FAF8F5"></circle>
+          <circle cx="27" cy="12" r="2.2" fill="#FAF8F5"></circle>
+          <circle cx="13.5" cy="12" r="1.1" fill="#1E1D1B"></circle>
+          <circle cx="27.5" cy="12" r="1.1" fill="#1E1D1B"></circle>
+          <path d="M13 23.5C16.5 27 23.5 27 27 23.5" stroke="#FAF8F5" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="11" cy="21" r="2" fill="#D95D39" opacity="0.85"></circle>
+          <circle cx="29" cy="21" r="2" fill="#D95D39" opacity="0.85"></circle>
+          <path d="M32 6L33.2 8.8L36 10L33.2 11.2L32 14L30.8 11.2L28 10L30.8 8.8L32 6Z" fill="#E5A93B"></path>
+        </svg>
+      </span>
+      <span class="font-sans font-bold tracking-[0.14em] text-sm sm:text-base text-ink group-hover:text-terracotta transition-colors uppercase">
+        {vSettings.vSiteTitle}
+      </span>
+    </a>
+
+    <!-- Right: Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-6 lg:gap-7" aria-label="Main Navigation">
+      <!-- WORK Dropdown -->
+      <div id="work-dropdown-wrapper" class="relative">
+        <button
+          id="work-dropdown-btn"
+          type="button"
+          class:list={[
+            'flex items-center gap-1.5 text-sm font-semibold tracking-wide transition-colors py-2 focus:outline-none cursor-pointer',
+            vIsWorkActive ? 'text-terracotta' : 'text-ink hover:text-terracotta',
+          ]}
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          <span>{vDict.navWork}</span>
+          <svg id="work-chevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 20 20" fill="currentColor">
+            <path
+              fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd"
+            ></path>
+          </svg>
+        </button>
+
+        <!-- 7 Categories Dropdown Menu -->
+        <div class="dropdown-panel absolute left-0 mt-2 w-64 rounded-2xl bg-paper border border-ink/10 shadow-xl py-2.5 z-50">
+          {
+            vCategories.map((vCat) => {
+              const vCatHref = vBuildLangUrl(vLang, `work/${vCat.slug}/`);
+              const vIsCurrentCat = vCurrentSubPath === `work/${vCat.slug}/`;
+              return (
+                <>
+                  {vCat.dividerBefore && <div class="my-1.5 border-t border-ink/10" />}
+                  <a
+                    href={vCatHref}
+                    class:list={[
+                      'w-full text-left px-4 py-2.5 text-sm font-medium flex items-center justify-between transition-colors',
+                      vIsCurrentCat
+                        ? 'bg-paperDark text-terracotta'
+                        : 'text-ink hover:bg-paperDark hover:text-terracotta',
+                    ]}
+                  >
+                    <span>{vPickLocalized(vLang, vCat.labelEn, vCat.labelSl)}</span>
+                    <span class="text-xs text-inkMuted">
+                      {vPickLocalized(vLang, vCat.layoutTagEn, vCat.layoutTagSl)}
+                    </span>
+                  </a>
+                </>
+              );
+            })
+          }
+        </div>
+      </div>
+
+      <a
+        href={vAboutHref}
+        class:list={[
+          'text-sm font-semibold tracking-wide transition-colors',
+          vIsAboutActive ? 'text-terracotta' : 'text-ink hover:text-terracotta',
+        ]}
+      >
+        {vDict.navAbout}
+      </a>
+
+      <!-- Prominent Pill CTA Button -->
+      <button
+        type="button"
+        data-open-booking
+        class="px-5 py-2.5 rounded-full bg-terracotta text-paper text-sm font-semibold tracking-wide hover:bg-terracottaDark shadow-sm hover:shadow-md transition-all active:scale-95 cursor-pointer"
+      >
+        {vDict.navBookCall}
+      </button>
+
+      {
+        vSettings.vShowShop && (
+          <a
+            href={vShopHref}
+            class:list={[
+              'text-sm font-semibold tracking-wide transition-colors',
+              vIsShopActive ? 'text-terracotta' : 'text-ink hover:text-terracotta',
+            ]}
+          >
+            {vDict.navShop}
+          </a>
+        )
+      }
+
+      <!-- Language Switcher (EN / SL) -->
+      <div
+        class="flex items-center rounded-full border border-ink/15 bg-paperDark/60 p-0.5 text-xs font-semibold"
+        aria-label="Language switcher"
+      >
+        <a
+          href={vSwitchEnHref}
+          class:list={[
+            'px-2.5 py-1 rounded-full transition-colors',
+            vLang === 'en' ? 'bg-ink text-paper' : 'text-inkMuted hover:text-ink',
+          ]}
+          hreflang="en"
+        >
+          EN
+        </a>
+        <a
+          href={vSwitchSlHref}
+          class:list={[
+            'px-2.5 py-1 rounded-full transition-colors',
+            vLang === 'sl' ? 'bg-ink text-paper' : 'text-inkMuted hover:text-ink',
+          ]}
+          hreflang="sl"
+        >
+          SL
+        </a>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <div class="flex md:hidden items-center gap-2">
+      <div class="flex items-center rounded-full border border-ink/15 bg-paperDark/60 p-0.5 text-[11px] font-semibold">
+        <a
+          href={vSwitchEnHref}
+          class:list={[
+            'px-2 py-1 rounded-full transition-colors',
+            vLang === 'en' ? 'bg-ink text-paper' : 'text-inkMuted',
+          ]}
+        >
+          EN
+        </a>
+        <a
+          href={vSwitchSlHref}
+          class:list={[
+            'px-2 py-1 rounded-full transition-colors',
+            vLang === 'sl' ? 'bg-ink text-paper' : 'text-inkMuted',
+          ]}
+        >
+          SL
+        </a>
+      </div>
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="p-2.5 rounded-xl border border-ink/15 text-ink hover:bg-paperDark focus:outline-none"
+        aria-label="Toggle Menu"
+        aria-expanded="false"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="hidden md:hidden bg-paper border-t border-ink/10 px-5 py-4 space-y-3 shadow-lg">
+    <div>
+      <div class="text-xs font-bold uppercase tracking-widest text-inkMuted mb-2">
+        {vDict.navWorkCategories}
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        {
+          vCategories.map((vCat, vIdx) => (
+            <a
+              href={vBuildLangUrl(vLang, `work/${vCat.slug}/`)}
+              class:list={[
+                'text-left px-3 py-2 rounded-xl bg-paperDark/70 text-sm font-medium text-ink hover:text-terracotta',
+                vIdx === vCategories.length - 1 ? 'col-span-2' : '',
+              ]}
+            >
+              {vPickLocalized(vLang, vCat.shortLabelEn, vCat.shortLabelSl)}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3 pt-2 border-t border-ink/10">
+      <a
+        href={vAboutHref}
+        class="flex-1 py-2.5 text-center rounded-xl border border-ink/15 text-sm font-semibold text-ink"
+      >
+        {vDict.navAbout}
+      </a>
+      {
+        vSettings.vShowShop && (
+          <a
+            href={vShopHref}
+            class="flex-1 py-2.5 text-center rounded-xl border border-ink/15 text-sm font-semibold text-ink"
+          >
+            {vDict.navShop}
+          </a>
+        )
+      }
+    </div>
+
+    <button
+      type="button"
+      data-open-booking
+      class="w-full py-3 rounded-full bg-terracotta text-paper text-sm font-semibold tracking-wide"
+    >
+      {vDict.navBookCall}
+    </button>
+  </div>
+</header>
+
+<script>
+  const vDropdownWrapper = document.getElementById('work-dropdown-wrapper');
+  const vDropdownBtn = document.getElementById('work-dropdown-btn');
+  const vChevron = document.getElementById('work-chevron');
+  const vMobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const vMobileMenu = document.getElementById('mobile-menu');
+
+  function vCloseDropdown() {
+    if (!vDropdownWrapper || !vDropdownBtn || !vChevron) return;
+    vDropdownWrapper.classList.remove('dropdown-open');
+    vDropdownBtn.setAttribute('aria-expanded', 'false');
+    vChevron.classList.remove('rotate-180');
+  }
+
+  vDropdownBtn?.addEventListener('click', (vEvent) => {
+    vEvent.stopPropagation();
+    if (!vDropdownWrapper || !vChevron) return;
+    const vIsOpen = vDropdownWrapper.classList.toggle('dropdown-open');
+    vDropdownBtn.setAttribute('aria-expanded', String(vIsOpen));
+    vChevron.classList.toggle('rotate-180', vIsOpen);
+  });
+
+  document.addEventListener('click', (vEvent) => {
+    if (vDropdownWrapper && !vDropdownWrapper.contains(vEvent.target as Node)) {
+      vCloseDropdown();
+    }
+  });
+
+  vMobileMenuBtn?.addEventListener('click', () => {
+    if (!vMobileMenu) return;
+    const vIsHidden = vMobileMenu.classList.toggle('hidden');
+    vMobileMenuBtn.setAttribute('aria-expanded', String(!vIsHidden));
+  });
+
+  document.querySelectorAll('[data-open-booking]').forEach((vBtn) => {
+    vBtn.addEventListener('click', () => {
+      vMobileMenu?.classList.add('hidden');
+      vCloseDropdown();
+    });
+  });
+</script>

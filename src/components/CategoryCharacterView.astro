@@ -1,0 +1,89 @@
+---
+import { getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import OptimizedImage from './OptimizedImage.astro';
+import { vCategoryMap, vPickLocalized, type vLocale } from '../utils/i18n';
+
+interface Props {
+  vLang: vLocale;
+  vProjects: CollectionEntry<'projects'>[];
+}
+
+const { vLang, vProjects } = Astro.props;
+const vCatMeta = vCategoryMap.character;
+const vCatLabel = vPickLocalized(vLang, vCatMeta.labelEn, vCatMeta.labelSl);
+const vGroupId = 'character-sheets';
+
+const vLightboxItems = await Promise.all(
+  vProjects.map(async (vProj) => {
+    const vData = vProj.data;
+    const vFirstPanel = vData.panels[0];
+    const vTitle = vPickLocalized(vLang, vData.title, vData.titleSl);
+    const vRole = vPickLocalized(vLang, vData.role, vData.roleSl);
+    const vOptimized =
+      vFirstPanel.image.format === 'svg' || vFirstPanel.image.format === 'gif'
+        ? { src: vFirstPanel.image.src }
+        : await getImage({ src: vFirstPanel.image, format: 'webp', width: 1600 });
+
+    return {
+      title: vTitle,
+      panelName: [vData.client, vRole].filter(Boolean).join(' — '),
+      category: vCatLabel,
+      medium: vPickLocalized(vLang, vData.medium, vData.mediumSl),
+      description: vPickLocalized(vLang, vData.description, vData.descriptionSl),
+      imageSrc: vOptimized.src,
+    };
+  })
+);
+---
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+  {
+    vProjects.map((vProj, vIdx) => {
+      const vData = vProj.data;
+      const vTitle = vPickLocalized(vLang, vData.title, vData.titleSl);
+      const vRole = vPickLocalized(vLang, vData.role, vData.roleSl);
+      const vDesc = vPickLocalized(vLang, vData.description, vData.descriptionSl);
+      const vCover = vData.panels[0];
+
+      return (
+        <article
+          data-lightbox-group={vGroupId}
+          data-lightbox-index={String(vIdx)}
+          class="cursor-pointer group rounded-3xl bg-paper border border-ink/10 overflow-hidden shadow-sm hover:shadow-xl transition-all"
+        >
+          <div class="aspect-[4/3] overflow-hidden bg-paperDark border-b border-ink/10">
+            <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
+              <OptimizedImage
+                vSrc={vCover.image}
+                vAlt={vTitle}
+                vWidths={[400, 760, 1200]}
+                vSizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 390px"
+              />
+            </div>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              {vData.client && (
+                <span class="text-[11px] font-bold uppercase tracking-wider text-tealForest">
+                  {vData.client}
+                </span>
+              )}
+              {vRole && <span class="text-[11px] text-inkMuted text-right">{vRole}</span>}
+            </div>
+            <h3 class="font-serif text-xl text-ink font-medium mb-2 group-hover:text-terracotta transition-colors">
+              {vTitle}
+            </h3>
+            <p class="text-sm text-inkMuted leading-relaxed">{vDesc}</p>
+          </div>
+        </article>
+      );
+    })
+  }
+</div>
+
+<script
+  type="application/json"
+  id={`lb-data-${vGroupId}`}
+  set:html={JSON.stringify(vLightboxItems)}
+/>

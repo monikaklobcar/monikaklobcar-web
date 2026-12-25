@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CategoryHeader from '../../../components/CategoryHeader.astro';
+import CategoryStripsView from '../../../components/CategoryStripsView.astro';
+import CategoryCharacterView from '../../../components/CategoryCharacterView.astro';
+import CategoryArVrView from '../../../components/CategoryArVrView.astro';
+import CategoryMasonryView from '../../../components/CategoryMasonryView.astro';
+import {
+  vCategories,
+  vCategoryMap,
+  vPickLocalized,
+  vSupportedLocales,
+  type vCategorySlug,
+  type vLocale,
+} from '../../../utils/i18n';
+
+export function getStaticPaths() {
+  const vPaths = [];
+  for (const vLang of vSupportedLocales) {
+    for (const vCat of vCategories) {
+      vPaths.push({
+        params: { lang: vLang, category: vCat.slug },
+      });
+    }
+  }
+  return vPaths;
+}
+
+const vLang = Astro.params.lang as vLocale;
+const vCategorySlug = Astro.params.category as vCategorySlug;
+const vCatMeta = vCategoryMap[vCategorySlug];
+
+const vAllProjects = await getCollection('projects');
+const vCategoryProjects = vAllProjects
+  .filter((vProj) => vProj.data.category === vCategorySlug)
+  .sort((vA, vB) => vA.data.order - vB.data.order);
+
+const vTitle = vPickLocalized(vLang, vCatMeta.labelEn, vCatMeta.labelSl);
+const vSubtitle = vPickLocalized(vLang, vCatMeta.subtitleEn, vCatMeta.subtitleSl);
+const vLayoutBadge = vPickLocalized(vLang, vCatMeta.layoutBadgeEn, vCatMeta.layoutBadgeSl);
+const vInitialVisible = vCategorySlug === 'boardgames' ? 3 : 4;
+---
+
+<BaseLayout
+  vLang={vLang}
+  vPageTitle={vTitle}
+  vDescription={vSubtitle}
+  vCurrentSubPath={`work/${vCategorySlug}/`}
+>
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 min-h-[65vh]">
+    <CategoryHeader
+      vLang={vLang}
+      vTitle={vTitle}
+      vSubtitle={vSubtitle}
+      vLayoutBadge={vLayoutBadge}
+    />
+
+    {
+      vCatMeta.layoutType === 'strips' && (
+        <CategoryStripsView
+          vLang={vLang}
+          vProjects={vCategoryProjects}
+          vInitialVisible={vInitialVisible}
+        />
+      )
+    }
+
+    {
+      vCatMeta.layoutType === 'character' && (
+        <CategoryCharacterView vLang={vLang} vProjects={vCategoryProjects} />
+      )
+    }
+
+    {
+      vCatMeta.layoutType === 'arvr' && (
+        <CategoryArVrView vLang={vLang} vProjects={vCategoryProjects} />
+      )
+    }
+
+    {
+      vCatMeta.layoutType === 'masonry' && (
+        <CategoryMasonryView
+          vLang={vLang}
+          vCategorySlug={vCategorySlug}
+          vProjects={vCategoryProjects}
+        />
+      )
+    }
+  </main>
+</BaseLayout>

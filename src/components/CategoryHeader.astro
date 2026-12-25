@@ -1,0 +1,29 @@
+---
+import { vBuildLangUrl, vGetDict, type vLocale } from '../utils/i18n';
+
+interface Props {
+  vLang: vLocale;
+  vTitle: string;
+  vSubtitle: string;
+  vLayoutBadge: string;
+}
+
+const { vLang, vTitle, vSubtitle, vLayoutBadge } = Astro.props;
+const vDict = vGetDict(vLang);
+---
+
+<div class="mb-10 pb-6 border-b border-ink/10">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <a
+      href={vBuildLangUrl(vLang)}
+      class="inline-flex items-center gap-1.5 text-sm font-semibold text-inkMuted hover:text-terracotta transition-colors"
+    >
+      {vDict.backToHome}
+    </a>
+    <span class="px-3 py-1 rounded-full bg-tealForest/10 text-tealForest text-xs font-semibold">
+      {vLayoutBadge}
+    </span>
+  </div>
+  <h1 class="font-serif text-3xl sm:text-5xl text-ink mb-2">{vTitle}</h1>
+  <p class="text-inkMuted max-w-2xl text-sm sm:text-base">{vSubtitle}</p>
+</div>

@@ -1,0 +1,34 @@
+{
+  "vSiteTitle": "Monika Klobčar",
+  "vDefaultLang": "en",
+  "vShowShop": true,
+  "vCalComLink": "",
+  "vHeroVideoUrl": "",
+  "vHeroStatementEn": "Visual storyteller crafting whimsical worlds for books, board games, characters, and interactive AR/VR experiences.",
+  "vHeroStatementSl": "Vizualna pripovedovalka, ki ustvarja pravljične svetove za knjige, namizne igre, like in interaktivne AR/VR izkušnje.",
+  "vContactEmail": "hello@monikaklobcar.com",
+  "vLocationEn": "Ljubljana, Slovenia",
+  "vLocationSl": "Ljubljana, Slovenija",
+  "vAboutHeadlineEn": "Turning complex ideas and playful stories into tactile, unforgettable visuals.",
+  "vAboutHeadlineSl": "Ilustratorka in grafična oblikovalka, ki zgodbe in ideje spreminja v nepozabne vizualne svetove.",
+  "vAboutBioEn": "I am an illustrator and graphic designer born in 1987 in Ljubljana, Slovenia. After graduating in Visual Communications from the Academy of Fine Arts and Design (ALUO) in Ljubljana in 2013, I have been working as an independent illustrator and designer.\n\nSoon after studying graphic design, I focused on illustration — creating primarily in digital vector and raster media across picture books, board and mobile games (including Umazana igra, Bond, and Junaki Slovenije), brand mascots (such as VITA), animated TV series, and immersive 360° AR/VR experiences.",
+  "vAboutBioSl": "Sem ilustratorka in grafična oblikovalka, rojena leta 1987 v Ljubljani. Maturirala sem na Gimnaziji Jožeta Plečnika v Ljubljani in izobraževanje nadaljevala na ljubljanski Akademiji za likovno umetnost in oblikovanje (ALUO). Po diplomi iz vizualnih komunikacij leta 2013 delujem kot samostojna ilustratorka in oblikovalka.\n\nKmalu po študiju grafičnega oblikovanja sem se preusmerila na področje ilustracije. Ustvarjam predvsem v digitalni tehniki (vektorska in rastrska grafika) — od otroških slikanic, družabnih in mobilnih iger (Umazana igra, Bond, Junaki Slovenije) ter prepoznavnih karakterjev (VITA) do televizijskih risank in interaktivnih 360° AR/VR svetov.",
+  "vAboutPortrait": "../../assets/images/about-portrait.png",
+  "vAboutStats": [
+    {
+      "value": "49+",
+      "labelEn": "Published Projects & Games",
+      "labelSl": "Izdanih projektov in iger"
+    },
+    {
+      "value": "7",
+      "labelEn": "Creative Disciplines",
+      "labelSl": "Ustvarjalnih področij"
+    },
+    {
+      "value": "12+",
+      "labelEn": "Years of Studio Experience",
+      "labelSl": "Let samostojnega ustvarjanja"
+    }
+  ]
+}

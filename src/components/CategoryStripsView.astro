@@ -1,0 +1,64 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectStrip from './ProjectStrip.astro';
+import { vGetDict, type vLocale } from '../utils/i18n';
+
+interface Props {
+  vLang: vLocale;
+  vProjects: CollectionEntry<'projects'>[];
+  vInitialVisible?: number;
+}
+
+const { vLang, vProjects, vInitialVisible = 4 } = Astro.props;
+const vDict = vGetDict(vLang);
+const vHasExtra = vProjects.length > vInitialVisible;
+---
+
+<div id="category-strips-list" class="space-y-12">
+  {
+    vProjects.map((vProject, vIdx) => (
+      <div
+        class:list={['strip-item-wrapper', vIdx >= vInitialVisible ? 'hidden extra-strip-item' : '']}
+      >
+        <ProjectStrip vLang={vLang} vProject={vProject} vGroupPrefix="cat" />
+      </div>
+    ))
+  }
+</div>
+
+<div class="mt-14 text-center">
+  {
+    vHasExtra ? (
+      <>
+        <button
+          id="load-more-strips-btn"
+          type="button"
+          class="px-7 py-3 rounded-full border border-ink/20 bg-paper hover:bg-ink hover:text-paper text-sm font-semibold transition-all cursor-pointer"
+        >
+          {vDict.loadMoreProjects}
+        </button>
+        <p
+          id="strips-end-message"
+          class="hidden text-xs uppercase tracking-widest text-inkMuted"
+        >
+          {vDict.endOfArchive}
+        </p>
+      </>
+    ) : (
+      <p class="text-xs uppercase tracking-widest text-inkMuted">{vDict.endOfArchive}</p>
+    )
+  }
+</div>
+
+<script>
+  const vLoadMoreBtn = document.getElementById('load-more-strips-btn');
+  const vEndMessage = document.getElementById('strips-end-message');
+
+  vLoadMoreBtn?.addEventListener('click', () => {
+    document.querySelectorAll('.extra-strip-item').forEach((vItem) => {
+      vItem.classList.remove('hidden');
+    });
+    vLoadMoreBtn.classList.add('hidden');
+    vEndMessage?.classList.remove('hidden');
+  });
+</script>

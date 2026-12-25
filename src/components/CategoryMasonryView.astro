@@ -1,0 +1,95 @@
+---
+import { getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import OptimizedImage from './OptimizedImage.astro';
+import {
+  vCategoryMap,
+  vPickLocalized,
+  type vCategorySlug,
+  type vLocale,
+} from '../utils/i18n';
+
+interface Props {
+  vLang: vLocale;
+  vCategorySlug: vCategorySlug;
+  vProjects: CollectionEntry<'projects'>[];
+}
+
+const { vLang, vCategorySlug, vProjects } = Astro.props;
+const vCatMeta = vCategoryMap[vCategorySlug];
+const vCatLabel = vPickLocalized(vLang, vCatMeta.labelEn, vCatMeta.labelSl);
+const vGroupId = `masonry-${vCategorySlug}`;
+
+const vLightboxItems = await Promise.all(
+  vProjects.map(async (vProj) => {
+    const vData = vProj.data;
+    const vFirstPanel = vData.panels[0];
+    const vOptimized =
+      vFirstPanel.image.format === 'svg' || vFirstPanel.image.format === 'gif'
+        ? { src: vFirstPanel.image.src }
+        : await getImage({ src: vFirstPanel.image, format: 'webp', width: 1600 });
+
+    return {
+      title: vPickLocalized(vLang, vData.title, vData.titleSl),
+      panelName: vPickLocalized(vLang, vFirstPanel.caption, vFirstPanel.captionSl) || vCatLabel,
+      category: vCatLabel,
+      medium: vPickLocalized(vLang, vData.medium, vData.mediumSl),
+      description: vPickLocalized(vLang, vData.description, vData.descriptionSl),
+      imageSrc: vOptimized.src,
+    };
+  })
+);
+---
+
+<div class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+  {
+    vProjects.map((vProj, vIdx) => {
+      const vData = vProj.data;
+      const vTitle = vPickLocalized(vLang, vData.title, vData.titleSl);
+      const vMedium = vPickLocalized(vLang, vData.medium, vData.mediumSl);
+      const vDesc = vPickLocalized(vLang, vData.description, vData.descriptionSl);
+      const vCover = vData.panels[0];
+
+      return (
+        <article
+          data-lightbox-group={vGroupId}
+          data-lightbox-index={String(vIdx)}
+          class="break-inside-avoid cursor-pointer group rounded-3xl overflow-hidden bg-paper border border-ink/10 shadow-sm hover:shadow-xl transition-all"
+        >
+          <div
+            class:list={[
+              'overflow-hidden bg-paperDark',
+              vIdx % 2 === 0 ? 'aspect-[4/3]' : 'aspect-[4/4]',
+            ]}
+          >
+            <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
+              <OptimizedImage
+                vSrc={vCover.image}
+                vAlt={vTitle}
+                vWidths={[400, 760, 1200]}
+                vSizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 390px"
+              />
+            </div>
+          </div>
+          <div class="p-5">
+            {vMedium && (
+              <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">
+                {vMedium}
+              </span>
+            )}
+            <h3 class="font-serif text-xl text-ink mt-1 mb-1.5 group-hover:text-terracotta transition-colors">
+              {vTitle}
+            </h3>
+            <p class="text-sm text-inkMuted">{vDesc}</p>
+          </div>
+        </article>
+      );
+    })
+  }
+</div>
+
+<script
+  type="application/json"
+  id={`lb-data-${vGroupId}`}
+  set:html={JSON.stringify(vLightboxItems)}
+/>

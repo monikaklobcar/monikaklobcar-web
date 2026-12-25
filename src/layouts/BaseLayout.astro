@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import LightboxModal from '../components/LightboxModal.astro';
+import BookingModal from '../components/BookingModal.astro';
+import { vBuildLangUrl, vGetDict, type vLocale } from '../utils/i18n';
+import { vGetSiteSettings } from '../utils/siteSettings';
+
+interface Props {
+  vLang: vLocale;
+  vPageTitle?: string;
+  vDescription?: string;
+  vCurrentSubPath?: string;
+}
+
+const {
+  vLang,
+  vPageTitle,
+  vDescription,
+  vCurrentSubPath = '',
+} = Astro.props;
+
+const vSettings = await vGetSiteSettings();
+const vDict = vGetDict(vLang);
+const vFullTitle = vPageTitle
+  ? `${vPageTitle} — ${vSettings.vSiteTitle}`
+  : `${vSettings.vSiteTitle} — ${vDict.siteTagline}`;
+const vMetaDesc =
+  vDescription ||
+  (vLang === 'sl' ? vSettings.vHeroStatementSl : vSettings.vHeroStatementEn);
+const vAltEnHref = vBuildLangUrl('en', vCurrentSubPath);
+const vAltSlHref = vBuildLangUrl('sl', vCurrentSubPath);
+---
+
+<!doctype html>
+<html lang={vLang} class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{vFullTitle}</title>
+    <meta name="description" content={vMetaDesc} />
+    <link rel="alternate" hreflang="en" href={vAltEnHref} />
+    <link rel="alternate" hreflang="sl" href={vAltSlHref} />
+
+    <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="antialiased selection:bg-ochre/30 selection:text-ink">
+    <Header vLang={vLang} vCurrentSubPath={vCurrentSubPath} vSettings={vSettings} />
+
+    <slot />
+
+    <Footer vLang={vLang} vSettings={vSettings} />
+
+    <LightboxModal vLang={vLang} />
+    <BookingModal vLang={vLang} vSettings={vSettings} />
+
+    <!-- Toast Notification -->
+    <div
+      id="toast-box"
+      class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-ink text-paper text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4"
+      role="status"
+      aria-live="polite"
+    >
+    </div>
+
+    <script>
+      let vToastTimer: number | undefined;
+      function vShowToast(vMessage: string) {
+        const vToast = document.getElementById('toast-box');
+        if (!vToast) return;
+        vToast.textContent = vMessage;
+        vToast.classList.remove('opacity-0', 'translate-y-4');
+        window.clearTimeout(vToastTimer);
+        vToastTimer = window.setTimeout(() => {
+          vToast.classList.add('opacity-0', 'translate-y-4');
+        }, 2800);
+      }
+      (window as unknown as { vShowToast?: typeof vShowToast }).vShowToast = vShowToast;
+    </script>
+  </body>
+</html>
