@@ -1,13 +1,13 @@
 ---
-title: "CDCUL – Promocijska animacija za raziskovalni projekt"
-titleSl: "CDCUL – Promocijska animacija za raziskovalni projekt"
+title: "CDCUL — Research Project Promo Animation"
+titleSl: "CDCUL — Promocijska animacija za raziskovalni projekt"
 category: "cartoons"
-client: "https://souporaba.zag.si"
+client: "ZAG / CDCUL"
 year: "2026"
-medium: "Ilustracija, TV in video"
-mediumSl: "Ilustracija, TV in video"
-description: "CDCUL (Consumer Demand for Circular Urban Living) je raziskovalni projekt, ki raziskuje, kako bi lahko v prihodnosti delili dele bivalnih prostorov namesto individualnega lastništva vsega. Moj cilj je bil kompleksno raziskovalno tematiko pretvoriti v jasno, privlačno in igrivo vizualno zgodbo, ki bi idejo približala širši javnosti."
-descriptionSl: "CDCUL (Consumer Demand for Circular Urban Living) je raziskovalni projekt, ki raziskuje, kako bi lahko v prihodnosti delili dele bivalnih prostorov namesto individualnega lastništva vsega. Moj cilj je bil kompleksno raziskovalno tematiko pretvoriti v jasno, privlačno in igrivo vizualno zgodbo, ki bi idejo približala širši javnosti."
+medium: "Illustration & Motion Design"
+mediumSl: "Ilustracija in 2D animacija"
+description: "Playful visual storytelling for the CDCUL (Consumer Demand for Circular Urban Living) research project, translating circular shared-living concepts into an engaging animated story."
+descriptionSl: "Vizualna zgodba za raziskovalni projekt CDCUL (krožno urbano bivanje), ki kompleksno raziskovalno tematiko souporabe bivalnih prostorov prevaja v jasno, igrivo animacijo."
 featured: false
 order: 4
 panels:

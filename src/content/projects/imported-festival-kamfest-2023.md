@@ -1,15 +1,17 @@
 ---
-title: "Festival Kamfest 2023 in 2024"
+title: "Kamfest Festival 2023 & 2024"
 titleSl: "Festival Kamfest 2023 in 2024"
 category: "arvr"
 client: "Kulturno društvo Priden možic"
 year: "2023"
-medium: "AR / VR / 360, Ilustracija, Oblikovanje"
-mediumSl: "AR / VR / 360, Ilustracija, Oblikovanje"
-description: "AR / VR / 360, Ilustracija, Oblikovanje"
-descriptionSl: "AR / VR / 360, Ilustracija, Oblikovanje"
+medium: "AR Experience, Illustration & Design"
+mediumSl: "AR izkušnja, ilustracija in oblikovanje"
+description: "Visual identity illustrations and interactive augmented-reality elements created for the Kamfest cultural festival in Kamnik."
+descriptionSl: "Ilustracije, grafično oblikovanje in interaktivni elementi obogatene resničnosti za poletni kulturni festival Kamfest v Kamniku."
 featured: false
 order: 15
+badge: "AR · Festival Visuals"
+badgeSl: "AR · Festivalska podoba"
 panels:
   - image: "../../assets/images/imported/festival-kamfest-2023/festival-kamfest-2023-01.webp"
     caption: "Festival Kamfest 2023 in 2024 #1"

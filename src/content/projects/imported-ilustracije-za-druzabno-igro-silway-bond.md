@@ -1,13 +1,13 @@
 ---
-title: "Ilustracije za družabno igro Bond"
+title: "Bond — Intergenerational Boardgame"
 titleSl: "Ilustracije za družabno igro Bond"
 category: "boardgames"
 client: "Silway"
 year: "2020"
-medium: "Družabne in mobilne igre, Ilustracija"
-mediumSl: "Družabne in mobilne igre, Ilustracija"
-description: "Na kratko o igri Igra Bond podjetja Silway ( https://sil-way.si ) je prva medgeneracijska družabna igra za povezovanje babic in dedkov s svojimi vnučki. Poleg mnogih terapevtskih nalog za krepitev spomina in motoričnih sposobnosti, igra Bond vsebuje več kot 120 različnih realističnih ilustracij in ilustriranih labirintov."
-descriptionSl: "Na kratko o igri Igra Bond podjetja Silway ( https://sil-way.si ) je prva medgeneracijska družabna igra za povezovanje babic in dedkov s svojimi vnučki. Poleg mnogih terapevtskih nalog za krepitev spomina in motoričnih sposobnosti, igra Bond vsebuje več kot 120 različnih realističnih ilustracij in ilustriranih labirintov."
+medium: "Boardgame Art & Realistic Illustration"
+mediumSl: "Namizne igre in realistična ilustracija"
+description: "Over 120 detailed realistic illustrations and illustrated labyrinths for Bond, an intergenerational boardgame connecting grandparents and grandchildren through memory and motor-skill play."
+descriptionSl: "Več kot 120 realističnih ilustracij in ilustriranih labirintov za prvo medgeneracijsko družabno igro Bond za povezovanje babic, dedkov in vnukov."
 featured: false
 order: 31
 panels:

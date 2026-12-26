@@ -1,0 +1,5 @@
+{
+  "name": "TEDxLjubljana",
+  "svgMarkup": "<svg viewBox=\"0 0 165 36\" class=\"h-7 w-auto\"><path d=\"M8 12l12 12M20 12L8 24\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><text x=\"30\" y=\"23\" font-family=\"Plus Jakarta Sans, sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"currentColor\">TEDxLjubljana</text></svg>",
+  "order": 10
+}

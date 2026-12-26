@@ -1,5 +1,5 @@
 {
   "name": "Zavarovalnica VITA",
-  "svgMarkup": "<svg viewBox=\"0 0 150 36\" class=\"h-7 w-auto\"><circle cx=\"16\" cy=\"18\" r=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><path d=\"M12 18l3 3 6-6\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\"/><text x=\"34\" y=\"23\" font-family=\"Plus Jakarta Sans, sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"currentColor\">VITA</text></svg>",
+  "svgMarkup": "<svg viewBox=\"0 0 185 36\" class=\"h-7 w-auto\"><circle cx=\"15\" cy=\"18\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"/><path d=\"M11 18l3 3 6-6\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\"/><text x=\"32\" y=\"23\" font-family=\"Plus Jakarta Sans, sans-serif\" font-weight=\"700\" font-size=\"13.5\" letter-spacing=\"0.4\" fill=\"currentColor\">Zavarovalnica VITA</text></svg>",
   "order": 1
 }

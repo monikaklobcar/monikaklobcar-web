@@ -1,13 +1,13 @@
 ---
-title: "Slikanica Medved Henri in največja zmaga"
+title: "Henri the Bear and the Greatest Victory"
 titleSl: "Slikanica Medved Henri in največja zmaga"
 category: "books"
-client: "Rdeči križ Slovenije | Slovenian Red Cross"
+client: "Rdeči križ Slovenije"
 year: "2025"
-medium: "Ilustracija, Oblikovanje"
-mediumSl: "Ilustracija, Oblikovanje"
-description: "Medved Henri in največja zmaga ( Henri the Bear and the Greatest Victory ) je otroška slikanica, nastala v sodelovanju z Rdečim križem Slovenije | Slovenian Red Cross. Projekt je bil del mednarodnega projekta Prevention in Action , katerega namen je preventiva in ozaveščanje o kroničnih nenalezljivih boleznih (srčno-žilne bolezni in diabetes). Knjiga na zabaven in prikupen način poučuje otroke o zdravem življenjskem slogu in prvi pomoči. Hkrati jih ozavešča tudi o kroničnih nenalezljivih bolezni"
-descriptionSl: "Medved Henri in največja zmaga ( Henri the Bear and the Greatest Victory ) je otroška slikanica, nastala v sodelovanju z Rdečim križem Slovenije | Slovenian Red Cross. Projekt je bil del mednarodnega projekta Prevention in Action , katerega namen je preventiva in ozaveščanje o kroničnih nenalezljivih boleznih (srčno-žilne bolezni in diabetes). Knjiga na zabaven in prikupen način poučuje otroke o zdravem življenjskem slogu in prvi pomoči. Hkrati jih ozavešča tudi o kroničnih nenalezljivih bolezni"
+medium: "Picture Book Illustration & Design"
+mediumSl: "Ilustracija in oblikovanje slikanice"
+description: "A heartwarming children’s picture book created with the Slovenian Red Cross (Prevention in Action), playfully teaching kids about healthy habits and first aid."
+descriptionSl: "Otroška slikanica, nastala v sodelovanju z Rdečim križem Slovenije (projekt Prevention in Action), ki otroke na prikupen način uči zdravega življenjskega sloga in prve pomoči."
 featured: true
 order: 5
 panels:

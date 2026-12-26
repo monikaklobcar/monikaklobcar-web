@@ -1,14 +1,15 @@
 ---
-title: "Koncept za TV oglasno risanko EUROSPIN"
+title: "Eurospin — Animated TV Commercial Concept"
 titleSl: "Koncept za TV oglasno risanko EUROSPIN"
 category: "cartoons"
 year: "2021"
-medium: "TV in video"
-mediumSl: "TV in video"
-description: "Za Eurospin Slovenija sem za tv reklamo za krede izdelala digitalne ilustracije: karakterje, storyboard ter ilustracijo. Postopek izdelave"
-descriptionSl: "Za Eurospin Slovenija sem za tv reklamo za krede izdelala digitalne ilustracije: karakterje, storyboard ter ilustracijo. Postopek izdelave"
+medium: "TV Commercial Storyboard & Illustration"
+mediumSl: "Storyboard in digitalna ilustracija"
+description: "Character design, illustrated key frames, and storyboard for Eurospin Slovenia’s animated television commercial."
+descriptionSl: "Digitalne ilustracije, razvoj karakterjev in snemalna knjiga za animirani televizijski oglas Eurospin Slovenija."
 featured: false
 order: 33
+client: "Eurospin Slovenija"
 panels:
   - image: "../../assets/images/imported/risani-tv-oglas/risani-tv-oglas-01.webp"
     caption: "Koncept za TV oglasno risanko EUROSPIN #1"

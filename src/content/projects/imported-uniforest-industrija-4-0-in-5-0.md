@@ -1,14 +1,15 @@
 ---
-title: "Uniforest / Industrija 4.0 in 5.0"
+title: "Uniforest — Industry 4.0 & 5.0"
 titleSl: "Uniforest / Industrija 4.0 in 5.0"
 category: "conceptual"
 year: "2025"
-medium: "Ilustracija"
-mediumSl: "Ilustracija"
-description: "Izdelava vektorskih ilustracij 1. Prikaz industrije 4.0 v ilustraciji"
-descriptionSl: "Izdelava vektorskih ilustracij 1. Prikaz industrije 4.0 v ilustraciji"
+medium: "Vector Technical Illustration"
+mediumSl: "Vektorska ilustracija"
+description: "Clear, structured vector illustrations visualizing smart forestry machinery and the transition from Industry 4.0 to human-centric Industry 5.0."
+descriptionSl: "Serija jasnih vektorskih ilustracij, ki vizualizirajo pametno gozdarsko tehnologijo ter prehod iz Industrije 4.0 v Industrijo 5.0."
 featured: false
 order: 8
+client: "Uniforest"
 panels:
   - image: "../../assets/images/imported/uniforest-industrija-4-0-in-5-0/uniforest-industrija-4-0-in-5-0-01.webp"
     caption: "Uniforest / Industrija 4.0 in 5.0 #1"

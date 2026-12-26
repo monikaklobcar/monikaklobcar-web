@@ -1,13 +1,13 @@
 ---
-title: "Multiplication Journey"
-titleSl: "Multiplication Journey"
+title: "Multiplication Journey — Educational Boardgame"
+titleSl: "Multiplication Journey — Didaktična družabna igra"
 category: "boardgames"
-client: "MENTOR GAMES"
+client: "Mentor Games"
 year: "2023"
-medium: "Družabne in mobilne igre, Ilustracija"
-mediumSl: "Družabne in mobilne igre, Ilustracija"
-description: "Didaktična družabna igra 'Multiplication Journey' je izobraževalna igra, namenjena otrokom za učenje množenja in deljenja. Za namen družabne igre sem razvila karakterje vesoljčke – številke v skafandrih, ki raziskujejo vesolje in igralcem s pomočjo velikega vesoljskega računalnika – igralno ploščo pomagajo pri zahtevnih računskih operacijah."
-descriptionSl: "Didaktična družabna igra 'Multiplication Journey' je izobraževalna igra, namenjena otrokom za učenje množenja in deljenja. Za namen družabne igre sem razvila karakterje vesoljčke – številke v skafandrih, ki raziskujejo vesolje in igralcem s pomočjo velikega vesoljskega računalnika – igralno ploščo pomagajo pri zahtevnih računskih operacijah."
+medium: "Boardgame Art & Character Design"
+mediumSl: "Namizne igre in oblikovanje likov"
+description: "An educational tabletop adventure helping children master multiplication and division alongside spacefaring number-characters and a cosmic computer game board."
+descriptionSl: "Didaktična družabna igra za učenje množenja in deljenja s simpatičnimi vesoljčki v skafandrih in vesoljsko igralno ploščo."
 featured: false
 order: 24
 panels:

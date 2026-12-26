@@ -1,13 +1,13 @@
 ---
-title: "Logotipi in znaki"
+title: "Logos & Visual Identity Marks"
 titleSl: "Logotipi in znaki"
 category: "conceptual"
-client: "Različna podjetja"
+client: "Selected Brands & Institutions"
 year: "2018"
-medium: "Oblikovanje"
-mediumSl: "Oblikovanje"
-description: "Active8-Planet Logotip za projekt Inovacijsko-razvojnega instituta Univerze v Ljubljani."
-descriptionSl: "Active8-Planet Logotip za projekt Inovacijsko-razvojnega instituta Univerze v Ljubljani."
+medium: "Brand Identity & Logo Design"
+mediumSl: "Grafično oblikovanje in CGP"
+description: "A curated collection of illustrated emblems, logos, and visual identities created for cultural institutions, research initiatives, and businesses."
+descriptionSl: "Izbor avtorskih logotipov, znakov in celostnih grafičnih podob za podjetja, kulturne ustanove in raziskovalne projekte."
 featured: false
 order: 44
 panels:

@@ -1,13 +1,13 @@
 ---
-title: "Poslovna ilustracija EURES"
+title: "EURES & ALMA — Business Illustration"
 titleSl: "Poslovna ilustracija EURES"
 category: "conceptual"
-client: "ZAVOD RS ZA ZAPOSLOVANJE"
+client: "Zavod RS za zaposlovanje"
 year: "2024"
-medium: "Ilustracija"
-mediumSl: "Ilustracija"
-description: "Ilustracija je nastala za projekt »Izvajanje mreže EURES in iniciative ALMA« pri Zavodu RS za zaposlovanje. Predstavlja delovno mobilnost, mlade, potovanje v Evropo ter kroženje kadra. Ilustracijo sem izdelala v vektorjih, barve pa so izbrane v skladu s CGP-jem EURES-a. Vektorska ilustracija"
-descriptionSl: "Ilustracija je nastala za projekt »Izvajanje mreže EURES in iniciative ALMA« pri Zavodu RS za zaposlovanje. Predstavlja delovno mobilnost, mlade, potovanje v Evropo ter kroženje kadra. Ilustracijo sem izdelala v vektorjih, barve pa so izbrane v skladu s CGP-jem EURES-a. Vektorska ilustracija"
+medium: "Vector Editorial Illustration"
+mediumSl: "Vektorska poslovna ilustracija"
+description: "Clean vector editorial illustrations created for the European EURES & ALMA mobility initiative, depicting youth career opportunities across Europe."
+descriptionSl: "Vektorske ilustracije za projekt EURES in iniciativo ALMA pri Zavodu RS za zaposlovanje, ki upodabljajo delovno mobilnost mladih po Evropi."
 featured: false
 order: 20
 panels:

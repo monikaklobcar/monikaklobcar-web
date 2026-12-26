@@ -1,14 +1,15 @@
 ---
-title: "Otroška / domišljijska ilustracija"
-titleSl: "Otroška / domišljijska ilustracija"
+title: "Children’s & Fantasy Illustration"
+titleSl: "Otroška in domišljijska ilustracija"
 category: "conceptual"
 year: "2018"
-medium: "Ilustracija"
-mediumSl: "Ilustracija"
-description: "tehnika: digitalna ilustracija / rastrska grafika program: Adobe Photoshop Trije prašički"
-descriptionSl: "tehnika: digitalna ilustracija / rastrska grafika program: Adobe Photoshop Trije prašički"
+medium: "Digital Illustration (Adobe Photoshop)"
+mediumSl: "Digitalna ilustracija (Adobe Photoshop)"
+description: "A lively showcase of whimsical fairy-tale scenes and imaginative storybook illustrations rendered in warm digital brushwork."
+descriptionSl: "Izbor igrivih pravljičnih prizorov in domišljijskih otroških ilustracij v topli digitalni rastrski tehniki."
 featured: false
 order: 29
+client: "Selected Editorial & Fairy Tales"
 panels:
   - image: "../../assets/images/imported/otroskailustracija/otroskailustracija-01.webp"
     caption: "Otroška / domišljijska ilustracija #1"

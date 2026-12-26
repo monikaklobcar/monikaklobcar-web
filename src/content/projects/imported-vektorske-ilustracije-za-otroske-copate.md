@@ -1,14 +1,15 @@
 ---
-title: "Vektorske ilustracije za otroške copate"
+title: "Vector Patterns for Children’s Slippers"
 titleSl: "Vektorske ilustracije za otroške copate"
 category: "conceptual"
 year: "2026"
-medium: "Ilustracija"
-mediumSl: "Ilustracija"
-description: "Za blagovno znamko Little Munchkins sem pripravila serijo vektorskih ilustracij – vzorcev za otroške copate. Projekt je vključeval razvoj vizualnih motivov, pripravo skic ter izdelavo končnih vektorskih ilustracij za aplikacijo na izdelke. Spodaj je prikazan proces oblikovanja – od začetnih skic vzorcev do končnih vektorskih rešitev in vizualizacij copatov."
-descriptionSl: "Za blagovno znamko Little Munchkins sem pripravila serijo vektorskih ilustracij – vzorcev za otroške copate. Projekt je vključeval razvoj vizualnih motivov, pripravo skic ter izdelavo končnih vektorskih ilustracij za aplikacijo na izdelke. Spodaj je prikazan proces oblikovanja – od začetnih skic vzorcev do končnih vektorskih rešitev in vizualizacij copatov."
+medium: "Surface Pattern & Vector Illustration"
+mediumSl: "Vektorska ilustracija vzorcev"
+description: "Playful vector motifs and surface patterns created for children’s footwear brand Little Munchkins — from hand-drawn sketches to production-ready product mockups."
+descriptionSl: "Serija igrivih vektorskih motivov in vzorcev za otroške copate blagovne znamke Little Munchkins — od začetnih skic do končnih aplikacij."
 featured: false
 order: 18
+client: "Little Munchkins"
 panels:
   - image: "../../assets/images/imported/vektorske-ilustracije-za-otroske-copate/vektorske-ilustracije-za-otroske-copate-01.webp"
     caption: "Vektorske ilustracije za otroške copate #1"

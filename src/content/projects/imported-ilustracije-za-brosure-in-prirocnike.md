@@ -1,13 +1,13 @@
 ---
-title: "Ilustracije za priročnik o sladkorni bolezni / UKC Ljubljana"
+title: "Diabetes Handbook Illustrations — UKC Ljubljana"
 titleSl: "Ilustracije za priročnik o sladkorni bolezni / UKC Ljubljana"
 category: "books"
-client: "Društvo EDMED"
+client: "Društvo EDMED & UKC Ljubljana"
 year: "2024"
-medium: "Ilustracija"
-mediumSl: "Ilustracija"
-description: "Ilustracije za priročnik o sladkorni bolezni Za priročnik o sladkorni bolezni sem izdelala 41 ilustracij na temo telesne vadbe in zdrave prehrane."
-descriptionSl: "Ilustracije za priročnik o sladkorni bolezni Za priročnik o sladkorni bolezni sem izdelala 41 ilustracij na temo telesne vadbe in zdrave prehrane."
+medium: "Editorial & Educational Illustration"
+mediumSl: "Izobraževalna ilustracija"
+description: "A series of 41 clear, approachable illustrations covering physical activity and healthy nutrition for a patient handbook on diabetes."
+descriptionSl: "Serija 41 jasnih in prijaznih ilustracij na temo telesne vadbe ter zdrave prehrane za priročnik o sladkorni bolezni."
 featured: false
 order: 21
 panels:

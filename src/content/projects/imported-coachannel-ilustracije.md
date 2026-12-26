@@ -1,13 +1,13 @@
 ---
-title: "Coachannel – vektorska ilustracija in explainer videi"
-titleSl: "Coachannel – vektorska ilustracija in explainer videi"
+title: "Coachannel — Vector Illustrations & Explainer Videos"
+titleSl: "Coachannel — Vektorska ilustracija in explainer videi"
 category: "cartoons"
 client: "Digistore24"
 year: "2020"
-medium: "Ilustracija, TV in video"
-mediumSl: "Ilustracija, TV in video"
-description: "Za podjetje Digistore24 sem izdelala dva karakterja: Bena in Maro, ki preko animiranih explainer videev in ilustracij predstavljata Coachannel. Animacije sta izdelala Klemen Vadnjal (Demo Video) https://klemen.me in Giorgio Gore ( Funnel Explanation Video) https://giorgiogore.com ."
-descriptionSl: "Za podjetje Digistore24 sem izdelala dva karakterja: Bena in Maro, ki preko animiranih explainer videev in ilustracij predstavljata Coachannel. Animacije sta izdelala Klemen Vadnjal (Demo Video) https://klemen.me in Giorgio Gore ( Funnel Explanation Video) https://giorgiogore.com ."
+medium: "Vector Illustration & Character Animation"
+mediumSl: "Vektorska ilustracija in animacija"
+description: "Designed two expressive brand characters, Ben and Mara, along with vector illustrations for Coachannel’s animated explainer and demo videos for Digistore24."
+descriptionSl: "Za podjetje Digistore24 sem ustvarila karakterja Bena in Maro ter vektorske ilustracije, ki skozi animirane explainer videe predstavljajo platformo Coachannel."
 featured: false
 order: 38
 panels:

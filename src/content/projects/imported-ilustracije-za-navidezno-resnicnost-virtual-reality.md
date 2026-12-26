@@ -1,15 +1,17 @@
 ---
-title: "Ilustracije za navidezno resničnost (VR) za Pravljično vas Leše"
-titleSl: "Ilustracije za navidezno resničnost (VR) za Pravljično vas Leše"
+title: "Fairy-Tale Village Leše — VR Worlds"
+titleSl: "VR ilustracije za Pravljično vas Leše"
 category: "arvr"
 client: "Občina Prevalje"
 year: "2019"
-medium: "AR / VR / 360, Ilustracija"
-mediumSl: "AR / VR / 360, Ilustracija"
-description: "Skrivnostni svet Žal žena, Kraljestvo škratov in Leškirski dol Za letošnji festival Pravljične vasi Leše sem izdelala tri interaktivne ilustracije, ki so jih obiskovalci s pomočjo virtualnih očal doživeli v navidezni (virtualni) resničnosti."
-descriptionSl: "Skrivnostni svet Žal žena, Kraljestvo škratov in Leškirski dol Za letošnji festival Pravljične vasi Leše sem izdelala tri interaktivne ilustracije, ki so jih obiskovalci s pomočjo virtualnih očal doživeli v navidezni (virtualni) resničnosti."
+medium: "360° Virtual Reality Illustration"
+mediumSl: "360° VR ilustracija"
+description: "Three interactive 360° virtual reality worlds — The Mysterious World of Žal žene, Dwarf Kingdom, and Leškirski dol — created for visitors to explore in VR headsets."
+descriptionSl: "Tri interaktivne 360-stopinjske VR ilustracije (Skrivnostni svet Žal žena, Kraljestvo škratov in Leškirski dol) za festival Pravljične vasi Leše."
 featured: false
 order: 30
+badge: "VR · 360° Folklore"
+badgeSl: "VR · 360° pravljica"
 panels:
   - image: "../../assets/images/imported/ilustracije-za-navidezno-resnicnost-virtual-reality/ilustracije-za-navidezno-resnicnost-virtual-reality-01.webp"
     caption: "Ilustracije za navidezno resničnost (VR) za Pravljično vas Leše #1"

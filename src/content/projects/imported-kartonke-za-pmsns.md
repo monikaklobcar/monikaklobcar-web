@@ -1,13 +1,13 @@
 ---
-title: "KARTONKE za PMSNS"
-titleSl: "KARTONKE za PMSNS"
+title: "Pomurje Board Books (Kartonke)"
+titleSl: "Kartonke za PMSNS"
 category: "books"
-client: "Pomurska Madžarska samoupravna narodna skupnost"
+client: "PMSNS – MMÖNK"
 year: "2024"
-medium: "Ilustracija"
-mediumSl: "Ilustracija"
-description: "Za Pomursko Madžarsko samoupravno narodno skupnost – Muravidéki Magyar Önkormányzati Nemzeti Közösség (PMSNS – MMÖNK) sem izdelala ilustracije za pet kartonk – slikanic za otroke. Kartonke so nastale v okviru Programa za spodbujanje gospodarske osnove madžarske narodne skupnosti 2021–2024 , v sklopu katerega se posebna pozornost posveča promociji programskega območja, ki obsega 5 občin (Hodoš, Šalovci, Moravske Toplice, Dobrovnik, Lendava) v Pomurju, kjer živijo pripadniki avtohtone madžarske na"
-descriptionSl: "Za Pomursko Madžarsko samoupravno narodno skupnost – Muravidéki Magyar Önkormányzati Nemzeti Közösség (PMSNS – MMÖNK) sem izdelala ilustracije za pet kartonk – slikanic za otroke. Kartonke so nastale v okviru Programa za spodbujanje gospodarske osnove madžarske narodne skupnosti 2021–2024 , v sklopu katerega se posebna pozornost posveča promociji programskega območja, ki obsega 5 občin (Hodoš, Šalovci, Moravske Toplice, Dobrovnik, Lendava) v Pomurju, kjer živijo pripadniki avtohtone madžarske na"
+medium: "Children’s Book Illustration"
+mediumSl: "Knjižna ilustracija za otroke"
+description: "A charming collection of five illustrated children’s board books celebrating the culture, nature, and heritage of five bilingual municipalities in the Pomurje region."
+descriptionSl: "Ilustracije za zbirko petih otroških kartonk, ki skozi tople zgodbe predstavljajo kulturno in naravno dediščino petih občin v Pomurju."
 featured: true
 order: 19
 panels:

@@ -1,13 +1,13 @@
 ---
-title: "Mobilna igra Junaki Slovenije za Statistični urad (SURS)"
-titleSl: "Mobilna igra Junaki Slovenije za Statistični urad (SURS)"
+title: "Heroes of Slovenia — Educational Mobile Game"
+titleSl: "Mobilna igra Junaki Slovenije (SURS)"
 category: "boardgames"
-client: "Statistični urad Republike Slovenije"
+client: "Statistični urad RS (SURS)"
 year: "2013"
-medium: "Družabne in mobilne igre, Ilustracija, Karakterji"
-mediumSl: "Družabne in mobilne igre, Ilustracija, Karakterji"
-description: "Mobilna izobraževalna igra Junaki Slovenije Grafična podoba, izdelava karakterjev, oblikovanje uporabniškega vmesnika in 2D animacija"
-descriptionSl: "Mobilna izobraževalna igra Junaki Slovenije Grafična podoba, izdelava karakterjev, oblikovanje uporabniškega vmesnika in 2D animacija"
+medium: "Mobile Game Art, UI & 2D Animation"
+mediumSl: "Oblikovanje mobilne igre in 2D animacija"
+description: "Visual identity, historical-inspired characters, user interface, and 2D animations for the Statistical Office of Slovenia’s educational mobile game."
+descriptionSl: "Grafična podoba, izdelava karakterjev, oblikovanje uporabniškega vmesnika in 2D animacija za izobraževalno mobilno igro Statističnega urada RS."
 featured: false
 order: 37
 panels:

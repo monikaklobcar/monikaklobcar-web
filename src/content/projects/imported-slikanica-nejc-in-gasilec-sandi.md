@@ -1,13 +1,13 @@
 ---
-title: "Slikanica Nejc in gasilec Sandi"
+title: "Nejc and Firefighter Sandi — Picture Book"
 titleSl: "Slikanica Nejc in gasilec Sandi"
 category: "books"
-client: "https://www.kclj.si"
+client: "UKC Ljubljana"
 year: "2026"
-medium: "Ilustracija, Karakterji"
-mediumSl: "Ilustracija, Karakterji"
-description: "V sodelovanju z gasilsko enoto Univerzitetnega kliničnega centra Ljubljana sem pripravila slikanico, namenjeno otrokom na pediatriji. Zgodbo so napisali gasilci in govori o dečku Nejcu, ki med bivanjem v bolnišnici doživi prav posebno dogodivščino in skozi izkušnjo spozna pogum, prijateljstvo in delo gasilcev ter drugih poklicev, ki so del vsakdana v bolnišnici. Razvoj karakterjev"
-descriptionSl: "V sodelovanju z gasilsko enoto Univerzitetnega kliničnega centra Ljubljana sem pripravila slikanico, namenjeno otrokom na pediatriji. Zgodbo so napisali gasilci in govori o dečku Nejcu, ki med bivanjem v bolnišnici doživi prav posebno dogodivščino in skozi izkušnjo spozna pogum, prijateljstvo in delo gasilcev ter drugih poklicev, ki so del vsakdana v bolnišnici. Razvoj karakterjev"
+medium: "Picture Book & Character Illustration"
+mediumSl: "Slikanica in razvoj karakterjev"
+description: "Created with the firefighting unit of University Medical Centre Ljubljana for children on the pediatric ward — a comforting tale of courage, friendship, and hospital heroes."
+descriptionSl: "Slikanica za otroke na pediatriji, ustvarjena v sodelovanju z gasilsko enoto UKC Ljubljana — topla zgodba o pogumu, prijateljstvu in bolnišničnih poklicih."
 featured: true
 order: 3
 panels:

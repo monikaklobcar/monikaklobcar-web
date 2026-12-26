@@ -1,14 +1,17 @@
 ---
-title: "Oblikovanje karakterjev"
+title: "Character Design Process & Explorations"
 titleSl: "Oblikovanje karakterjev"
 category: "character"
 year: "2019"
-medium: "Karakterji"
-mediumSl: "Karakterji"
-description: "Kako izdelam karakter? Predno se lotimo izdelave, določimo dve stvari: karakterjev značaj ter v kakšnem mediju ga bomo uporabljali ."
-descriptionSl: "Kako izdelam karakter? Predno se lotimo izdelave, določimo dve stvari: karakterjev značaj ter v kakšnem mediju ga bomo uporabljali ."
+medium: "Character Design & Sketching"
+mediumSl: "Oblikovanje karakterjev"
+description: "A behind-the-scenes look at building memorable characters — from defining personality traits and silhouettes to tailoring style for print, games, or animation."
+descriptionSl: "Vpogled v nastanek prepoznavnih karakterjev — od določitve značaja in silhuete do prilagoditve mediju uporabe."
 featured: false
 order: 28
+client: "Studio Showcase"
+role: "Character Development"
+roleSl: "Razvoj likov in osebnosti"
 panels:
   - image: "../../assets/images/imported/oblikovanje-karakterjev/oblikovanje-karakterjev-01.webp"
     caption: "Oblikovanje karakterjev #1"

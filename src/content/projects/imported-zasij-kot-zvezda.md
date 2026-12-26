@@ -1,13 +1,13 @@
 ---
-title: "Zasij kot zvezda"
+title: "Shine Like a Star (Zasij kot zvezda)"
 titleSl: "Zasij kot zvezda"
 category: "books"
 client: "Lunine modrosti"
 year: "2023"
-medium: "Ilustracija, Karakterji, Oblikovanje"
-mediumSl: "Ilustracija, Karakterji, Oblikovanje"
-description: "ZASIJ KOT ZVEZDA, Astrološki kažipot za starše in otroke Napisala: Nives Jurman Ilustrirala: Monika Klobčar Oblikovala in uredila: Monika Klobčar Jezikovno pregledala: Mateja Blažič Zemljič Izdala: Nives Jurman, Postojna (samozaložba) Slikanico lahko naročite na tej povezavi: https://www.lunine-modrosti.si/izdelek/zasij-kot-zvezda Zasnova karakterja za vseh 12 astroloških znamenj"
-descriptionSl: "ZASIJ KOT ZVEZDA, Astrološki kažipot za starše in otroke Napisala: Nives Jurman Ilustrirala: Monika Klobčar Oblikovala in uredila: Monika Klobčar Jezikovno pregledala: Mateja Blažič Zemljič Izdala: Nives Jurman, Postojna (samozaložba) Slikanico lahko naročite na tej povezavi: https://www.lunine-modrosti.si/izdelek/zasij-kot-zvezda Zasnova karakterja za vseh 12 astroloških znamenj"
+medium: "Picture Book, Characters & Book Design"
+mediumSl: "Slikanica, karakterji in oblikovanje knjige"
+description: "Complete illustration, character creation for all 12 zodiac signs, and book layout for an astrological storybook guide for parents and children."
+descriptionSl: "Celovita ilustracija, zasnova karakterjev za vseh 12 astroloških znamenj in grafično oblikovanje astrološke slikanice za starše ter otroke."
 featured: false
 order: 17
 panels:

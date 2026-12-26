@@ -1,14 +1,17 @@
 ---
-title: "Osebna vizitka z obogateno resničnostjo (AR)"
+title: "Personal AR Business Card"
 titleSl: "Osebna vizitka z obogateno resničnostjo (AR)"
 category: "arvr"
 year: "2019"
-medium: "AR / VR / 360, Karakterji, Oblikovanje"
-mediumSl: "AR / VR / 360, Karakterji, Oblikovanje"
-description: "Vizitko sem izdelala po naslednjih korakih: 1. Oblikovanje vizualne podobe"
-descriptionSl: "Vizitko sem izdelala po naslednjih korakih: 1. Oblikovanje vizualne podobe"
+medium: "Identity, Character & Augmented Reality"
+mediumSl: "CGP, karakter in obogatena resničnost"
+description: "An interactive personal branding business card that springs to life in augmented reality with an animated illustrated avatar."
+descriptionSl: "Osebna vizualna podoba in interaktivna vizitka z obogateno resničnostjo (AR), na kateri oživi animiran ilustriran avatar."
 featured: false
 order: 13
+client: "Studio Self-Promo"
+badge: "AR · Interactive Card"
+badgeSl: "AR · Interaktivna vizitka"
 panels:
   - image: "../../assets/images/imported/moj-avatar-cgp/moj-avatar-cgp-01.webp"
     caption: "Osebna vizitka z obogateno resničnostjo (AR) #1"

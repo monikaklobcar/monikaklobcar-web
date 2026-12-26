@@ -1,13 +1,13 @@
 ---
-title: "Ilustracije za TV-serijo Živalice"
+title: "Živalice — Children’s TV Documentary Series"
 titleSl: "Ilustracije za TV-serijo Živalice"
 category: "cartoons"
-client: "POP TV / OTO in ZOO Ljubljana"
+client: "POP TV / OTO & ZOO Ljubljana"
 year: "2018"
-medium: "TV in video"
-mediumSl: "TV in video"
-description: "O seriji Živalice Dokumentarna oddaja je namenjena otrokom, predstavlja pa živali iz ljubljanskega živalskega vrta. Vsaka serija opiše eno živalico: sibirskega tigra, alpako, dvogrbo kamelo, geparda, kanadskega volka, mačjo pando in druge. Živalice spremljajo komične ilustracije, ki posnemajo otroško risbo. Slovenska dokumentarna oddaja Živalice o živalih iz ljubljanskega živalskega vrta.Sibirski tiger, alpaka, dvogrba kamela, gepard, kanadski volk in ljubki mačji panda je le nekaj od predstavlj"
-descriptionSl: "O seriji Živalice Dokumentarna oddaja je namenjena otrokom, predstavlja pa živali iz ljubljanskega živalskega vrta. Vsaka serija opiše eno živalico: sibirskega tigra, alpako, dvogrbo kamelo, geparda, kanadskega volka, mačjo pando in druge. Živalice spremljajo komične ilustracije, ki posnemajo otroško risbo. Slovenska dokumentarna oddaja Živalice o živalih iz ljubljanskega živalskega vrta.Sibirski tiger, alpaka, dvogrba kamela, gepard, kanadski volk in ljubki mačji panda je le nekaj od predstavlj"
+medium: "TV Graphics & Comedic Illustration"
+mediumSl: "TV grafika in ilustracija"
+description: "Playful, childlike comedic illustrations and graphic identity for a children’s documentary series introducing animals from ZOO Ljubljana — from Siberian tigers to red pandas."
+descriptionSl: "Grafična podoba in komične ilustracije za otroško dokumentarno oddajo Živalice na POP TV / OTO o živalih iz ljubljanskega živalskega vrta."
 featured: false
 order: 47
 panels:

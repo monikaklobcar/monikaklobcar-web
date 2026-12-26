@@ -4,10 +4,10 @@ titleSl: "Why Anthropology Needs the Global South"
 category: "books"
 client: "Routledge"
 year: "2026"
-medium: "Ilustracija"
-mediumSl: "Ilustracija"
-description: "Za akademsko knjigo Why Anthropology Needs the Global South , ki je izšla pri založbi Routledge, sem izdelala serijo konceptnih ilustracij v preprostem črno-belem slogu. Z ilustracijami sem kompleksne teme in ideje posameznih poglavij prevedla v jasne, igrive vizualne metafore. Foreword — Hebe Vessuri"
-descriptionSl: "Za akademsko knjigo Why Anthropology Needs the Global South , ki je izšla pri založbi Routledge, sem izdelala serijo konceptnih ilustracij v preprostem črno-belem slogu. Z ilustracijami sem kompleksne teme in ideje posameznih poglavij prevedla v jasne, igrive vizualne metafore. Foreword — Hebe Vessuri"
+medium: "Conceptual Black & White Book Illustration"
+mediumSl: "Konceptualna črno-bela knjižna ilustracija"
+description: "A cohesive series of minimalist black-and-white conceptual illustrations for the academic Routledge volume, translating complex chapter themes into playful visual metaphors."
+descriptionSl: "Serija minimalističnih črno-belih konceptualnih ilustracij za akademsko knjigo pri založbi Routledge, ki zapletene teme poglavij prevajajo v jasne vizualne metafore."
 featured: false
 order: 1
 panels:

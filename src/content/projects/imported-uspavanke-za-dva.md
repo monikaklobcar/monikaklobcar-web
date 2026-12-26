@@ -1,13 +1,13 @@
 ---
-title: "Uspavanke za dva / Zavarovalnica Vita"
+title: "Lullabies for Two (Uspavanke za dva)"
 titleSl: "Uspavanke za dva / Zavarovalnica Vita"
 category: "books"
-client: "Agencija Diginom, Zavarovalnica Vita"
+client: "Zavarovalnica VITA & Diginom"
 year: "2025"
-medium: "Ilustracija"
-mediumSl: "Ilustracija"
-description: "V sodelovanju z agencijo Diginom sem ustvarila digitalne ilustracije za album Uspavanke za dva . Album združuje 10 ljudskih uspavank, ki so pomirile že generacije otrok, s predelanimi besedili, ki zdaj pomirjajo tudi mamice. Vsako pesem sem ilustrirala tako, da podpira besedilo, s čimer sem želela ustvariti vizualno atmosfero, ki dopolnjuje melodijo in sporočilo pesmi. Ilustracije sem narisala digitalno v programu Adobe Photoshop."
-descriptionSl: "V sodelovanju z agencijo Diginom sem ustvarila digitalne ilustracije za album Uspavanke za dva . Album združuje 10 ljudskih uspavank, ki so pomirile že generacije otrok, s predelanimi besedili, ki zdaj pomirjajo tudi mamice. Vsako pesem sem ilustrirala tako, da podpira besedilo, s čimer sem želela ustvariti vizualno atmosfero, ki dopolnjuje melodijo in sporočilo pesmi. Ilustracije sem narisala digitalno v programu Adobe Photoshop."
+medium: "Digital Illustration (Adobe Photoshop)"
+mediumSl: "Digitalna ilustracija (Adobe Photoshop)"
+description: "Dreamy digital illustrations created for a ten-track album reimagining traditional folk lullabies to soothe both babies and new mothers."
+descriptionSl: "Nežne digitalne ilustracije za glasbeni album desetih ljudskih uspavank s predelanimi besedili, ki pomirjajo tako otroke kot mamice."
 featured: false
 order: 10
 panels:

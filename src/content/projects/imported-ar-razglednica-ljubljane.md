@@ -1,15 +1,17 @@
 ---
-title: "AR-razglednica Ljubljane / TEDX Ljubljana"
-titleSl: "AR-razglednica Ljubljane / TEDX Ljubljana"
+title: "Ljubljana AR Postcard — TEDxLjubljana"
+titleSl: "AR-razglednica Ljubljane / TEDxLjubljana"
 category: "arvr"
-client: "osebni projekt"
+client: "TEDxLjubljana"
 year: "2024"
-medium: "AR / VR / 360, Ilustracija"
-mediumSl: "AR / VR / 360, Ilustracija"
-description: "V okviru dogodka TEDxLjubljana 2024 sem izdelala AR kartice Ljubljane, ki so se skrivale v darilnih vrečkah za vse obiskovalce. S skeniranjem kode QR na zadnji strani kartice so obiskovalci s pomočjo tehnologije obogatene resničnosti (AR) odkrili ljubljanskega zmaja. Tehnika: rastrska grafika (Adobe Photoshop), animacija (Adobe Animate), efekt AR (Adobe Aero)."
-descriptionSl: "V okviru dogodka TEDxLjubljana 2024 sem izdelala AR kartice Ljubljane, ki so se skrivale v darilnih vrečkah za vse obiskovalce. S skeniranjem kode QR na zadnji strani kartice so obiskovalci s pomočjo tehnologije obogatene resničnosti (AR) odkrili ljubljanskega zmaja. Tehnika: rastrska grafika (Adobe Photoshop), animacija (Adobe Animate), efekt AR (Adobe Aero)."
+medium: "Photoshop, Adobe Animate & Adobe Aero AR"
+mediumSl: "Photoshop, Adobe Animate in Adobe Aero AR"
+description: "Interactive augmented-reality postcards gifted to TEDxLjubljana 2024 attendees — scanning the QR code reveals an animated Ljubljana Dragon leaping off the printed card."
+descriptionSl: "AR razglednice Ljubljane za obiskovalce dogodka TEDxLjubljana 2024 — ob skeniranju kode QR na zadnji strani kartice s pomočjo obogatene resničnosti oživi ljubljanski zmaj."
 featured: false
 order: 12
+badge: "WebAR · Postcard"
+badgeSl: "AR · Razglednica"
 panels:
   - image: "../../assets/images/imported/ar-razglednica-ljubljane/ar-razglednica-ljubljane-01.gif"
     caption: "AR-razglednica Ljubljane / TEDX Ljubljana #1"

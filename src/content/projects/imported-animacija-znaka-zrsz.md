@@ -1,13 +1,13 @@
 ---
-title: "animacija logotipa Zavoda Republike Slovenije za zaposlovanje"
-titleSl: "animacija logotipa Zavoda Republike Slovenije za zaposlovanje"
+title: "Employment Service of Slovenia (ZRSZ) — Logo Animation"
+titleSl: "Animacija logotipa Zavoda RS za zaposlovanje"
 category: "cartoons"
-client: "Zavod Republike Slovenije za zaposlovanje"
+client: "Zavod RS za zaposlovanje"
 year: "2025"
-medium: "Ilustracija, TV in video"
-mediumSl: "Ilustracija, TV in video"
-description: "Ob 125-letnici delovanja Zavoda RS za zaposlovanje sem v sodelovanju s Studijem Wheels soustvarila animacijo njihovega logotipa, ki pripoveduje zgodbo njegovega nastanka in pomena. Sama sem poskrbela za idejno zasnovo, storyboard in ilustracije, medtem ko je Studio Wheels poskrbel za animacijo in končno montažo."
-descriptionSl: "Ob 125-letnici delovanja Zavoda RS za zaposlovanje sem v sodelovanju s Studijem Wheels soustvarila animacijo njihovega logotipa, ki pripoveduje zgodbo njegovega nastanka in pomena. Sama sem poskrbela za idejno zasnovo, storyboard in ilustracije, medtem ko je Studio Wheels poskrbel za animacijo in končno montažo."
+medium: "Illustration, Storyboard & 2D Animation"
+mediumSl: "Ilustracija, snemalna knjiga in 2D animacija"
+description: "Created for the 125th anniversary of the Employment Service of Slovenia in collaboration with Studio Wheels — covering concept design, storyboard, and illustrations telling the story behind their emblem."
+descriptionSl: "Ob 125-letnici delovanja Zavoda RS za zaposlovanje sem v sodelovanju s Studijem Wheels soustvarila animacijo njihovega logotipa — idejno zasnovo, storyboard in ilustracije o zgodbi njihovega znaka."
 featured: false
 order: 7
 panels:

@@ -1,14 +1,15 @@
 ---
-title: "'Korona edition' zaznamki za knjigo"
-titleSl: "'Korona edition' zaznamki za knjigo"
+title: "Origami Bookmarks — Corona Edition"
+titleSl: "Origami zaznamki za knjigo — »Korona edition«"
 category: "books"
 year: "2020"
-medium: "Ilustracija"
-mediumSl: "Ilustracija"
-description: "Tematsko ilustrirani origami zaznamki V času koronavirusa (marca 2020 in decembra 2020) sem se odločila izdelati in podariti ilustrirane origami zaznamke za knjigo, ki si jih lahko sprintamo in sestavimo doma sami."
-descriptionSl: "Tematsko ilustrirani origami zaznamki V času koronavirusa (marca 2020 in decembra 2020) sem se odločila izdelati in podariti ilustrirane origami zaznamke za knjigo, ki si jih lahko sprintamo in sestavimo doma sami."
+medium: "Print Illustration & Paper Craft"
+mediumSl: "Ilustracija in papirnati origami"
+description: "A playful printable series of themed origami corner bookmarks created and gifted to readers during the 2020 lockdowns to fold and enjoy at home."
+descriptionSl: "Tematsko ilustrirani origami zaznamki za knjige za domači tisk in zlaganje, ustvarjeni kot igrivo darilo bralcem leta 2020."
 featured: false
 order: 42
+client: "Self-Initiated Print Gift"
 panels:
   - image: "../../assets/images/imported/korona-edition-zaznamki-za-knjige/korona-edition-zaznamki-za-knjige-01.webp"
     caption: "'Korona edition' zaznamki za knjigo #1"

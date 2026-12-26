@@ -1,14 +1,15 @@
 ---
-title: "Explainer video 'Kaj je strast'"
-titleSl: "Explainer video 'Kaj je strast'"
+title: "Explainer Video “What Is Passion”"
+titleSl: "Explainer video »Kaj je strast«"
 category: "cartoons"
 year: "2019"
-medium: "Ilustracija, Karakterji, TV in video"
-mediumSl: "Ilustracija, Karakterji, TV in video"
-description: "Izdelava storyboarda, vektorskih ilustracij in karakterjev za promocijski video 'Kaj je strast' Digitalne ilustracije in karakterji, ki sem jih ustvarila v vektorski tehniki, so končno oživeli! Za to je odgovorna sposobna ekipa, ki je moje grafike spravila v red in akcijo, da lahko zdaj v tem prikupnem explainer videu pojasnjujejo, kaj je strast."
-descriptionSl: "Izdelava storyboarda, vektorskih ilustracij in karakterjev za promocijski video 'Kaj je strast' Digitalne ilustracije in karakterji, ki sem jih ustvarila v vektorski tehniki, so končno oživeli! Za to je odgovorna sposobna ekipa, ki je moje grafike spravila v red in akcijo, da lahko zdaj v tem prikupnem explainer videu pojasnjujejo, kaj je strast."
+medium: "Storyboard, Characters & Vector Art"
+mediumSl: "Storyboard, karakterji in vektorska grafika"
+description: "Storyboard, custom vector characters, and colorful scenes crafted for an animated explainer video celebrating curiosity and passion."
+descriptionSl: "Izdelava snemalne knjige, vektorskih ilustracij in karakterjev za prikupen animirani explainer video »Kaj je strast«."
 featured: false
 order: 49
+client: "Promo Video Production"
 panels:
   - image: "../../assets/images/imported/video-explainer/video-explainer-01.gif"
     caption: "Explainer video 'Kaj je strast' #1"

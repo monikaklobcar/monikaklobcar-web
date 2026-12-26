@@ -1,13 +1,13 @@
 ---
-title: "Koncept in storyboard za risanko OTO Vse najboljše!"
+title: "OTO Happy Birthday! — Cartoon Concept & Storyboard"
 titleSl: "Koncept in storyboard za risanko OTO Vse najboljše!"
 category: "cartoons"
 client: "POP TV / OTO"
 year: "2018"
-medium: "Ilustracija, Karakterji, TV in video"
-mediumSl: "Ilustracija, Karakterji, TV in video"
-description: "Koncept, zasnova zgodbe, oblikovanje karakterjev, ilustracija ozadij in storyboard za 3D animirano risanko Opomba: za naročitev videovoščilnice jaz ne odgovarjam, prosim da se vsi, ki bi radi naročili voščilnico, obrnete na vodstvo programa OTO. 🙂"
-descriptionSl: "Koncept, zasnova zgodbe, oblikovanje karakterjev, ilustracija ozadij in storyboard za 3D animirano risanko Opomba: za naročitev videovoščilnice jaz ne odgovarjam, prosim da se vsi, ki bi radi naročili voščilnico, obrnete na vodstvo programa OTO. 🙂"
+medium: "Concept Art, Character Design & Storyboard"
+mediumSl: "Konceptna ilustracija, liki in storyboard"
+description: "Story concept, character design, environment paintings, and full storyboard for POP TV / OTO’s beloved animated birthday greeting cartoon."
+descriptionSl: "Zasnova zgodbe, oblikovanje karakterjev, ilustracija ozadij in snemalna knjiga za 3D animirano otroško videovoščilnico na programu OTO."
 featured: false
 order: 35
 panels:

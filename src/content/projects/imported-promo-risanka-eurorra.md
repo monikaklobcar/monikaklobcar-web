@@ -1,13 +1,13 @@
 ---
-title: "Promo risanka Eurorra"
+title: "Eurorra — Animated Promo Cartoon"
 titleSl: "Promo risanka Eurorra"
 category: "cartoons"
 client: "Eurorra Systems"
 year: "2021"
-medium: "TV in video"
-mediumSl: "TV in video"
-description: "Postopek izdelave Izdelava koncepta, karakterjev, storyboarda in barvne palete"
-descriptionSl: "Postopek izdelave Izdelava koncepta, karakterjev, storyboarda in barvne palete"
+medium: "Concept Art, Characters & Storyboard"
+mediumSl: "Koncept, karakterji in storyboard"
+description: "Visual development, character sheets, color script, and storyboard created for Eurorra Systems’ promotional animated spot."
+descriptionSl: "Izdelava vizualnega koncepta, karakterjev, barvne palete in snemalne knjige za promocijsko risanko podjetja Eurorra Systems."
 featured: false
 order: 41
 panels:

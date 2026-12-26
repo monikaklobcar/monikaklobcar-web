@@ -1,14 +1,15 @@
 ---
-title: "Ilustracija za razglednice"
+title: "Postcard Illustration Series"
 titleSl: "Ilustracija za razglednice"
 category: "personal"
 year: "2022"
-medium: "Ilustracija"
-mediumSl: "Ilustracija"
-description: "tehnika: digitalna ilustracija/ rastrska grafika program: Adobe Photoshop Postopek izdelave: 1. Idejna zasnova"
-descriptionSl: "tehnika: digitalna ilustracija/ rastrska grafika program: Adobe Photoshop Postopek izdelave: 1. Idejna zasnova"
+medium: "Digital Illustration (Adobe Photoshop)"
+mediumSl: "Digitalna ilustracija (Adobe Photoshop)"
+description: "A warm, playful collection of illustrated greeting postcards developed from early pencil concepts to richly textured digital artwork."
+descriptionSl: "Topla serija ilustriranih razglednic v digitalni tehniki — od idejne zasnove in skic do končne ilustracije v Adobe Photoshopu."
 featured: false
 order: 23
+client: "Personal Series"
 panels:
   - image: "../../assets/images/imported/ilustracija-za-razglednice/ilustracija-za-razglednice-01.webp"
     caption: "Ilustracija za razglednice #1"

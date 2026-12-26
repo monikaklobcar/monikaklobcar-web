@@ -1,15 +1,17 @@
 ---
-title: "Lesarius"
+title: "Lesarius — AR Woodland Mascot"
 titleSl: "Lesarius"
 category: "character"
 client: "Center za zunanjo ureditev"
 year: "2020"
-medium: "Karakterji"
-mediumSl: "Karakterji"
-description: "Izdelava koncepta za 3D karakter v obogateni resničnosti Karakter Lesarius je dobrodušen in pozitiven virtualni lik. Njegov namen je pripovedovanje zgodb o drevesih in širjenje znanja vseh obdelovalcev lesa."
-descriptionSl: "Izdelava koncepta za 3D karakter v obogateni resničnosti Karakter Lesarius je dobrodušen in pozitiven virtualni lik. Njegov namen je pripovedovanje zgodb o drevesih in širjenje znanja vseh obdelovalcev lesa."
+medium: "Character Design (AR)"
+mediumSl: "Oblikovanje karakterjev za AR"
+description: "Warm-hearted virtual woodland character created as a 3D augmented-reality concept to share stories about trees and traditional woodworking craft."
+descriptionSl: "Dobrodušen virtualni lik za obogateno resničnost (AR), zasnovan za pripovedovanje zgodb o drevesih in znanju obdelovalcev lesa."
 featured: false
 order: 32
+role: "AR Character Concept"
+roleSl: "Koncept 3D/AR karakterja"
 panels:
   - image: "../../assets/images/imported/lesarius/lesarius-01.gif"
     caption: "Lesarius #1"

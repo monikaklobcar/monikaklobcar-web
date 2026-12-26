@@ -1,13 +1,13 @@
 ---
-title: "MOJEIME.SI – ilustracija otroških imen"
-titleSl: "MOJEIME.SI – ilustracija otroških imen"
+title: "MOJEIME.SI — Illustrated Children’s Names"
+titleSl: "MOJEIME.SI — Ilustracija otroških imen"
 category: "conceptual"
 client: "Moje ime"
 year: "2024"
-medium: "Ilustracija, Oblikovanje"
-mediumSl: "Ilustracija, Oblikovanje"
-description: "Luč sveta je ugledal moj projekt MOJE IME – ilustracija otroških imen! 👶 V zadnjih letih me je veliko mamic spraševalo, če bi lahko izdelala ilustracijo imena njihovega otroka. Ker vsakemu naročilu posebej nisem uspela nakloniti toliko časa (in sredstev), kot bi si želela, sem se odločila ustvariti narisane abecede, s katerimi lahko v zelo kratkem času narišem 100+ otroških imen."
-descriptionSl: "Luč sveta je ugledal moj projekt MOJE IME – ilustracija otroških imen! 👶 V zadnjih letih me je veliko mamic spraševalo, če bi lahko izdelala ilustracijo imena njihovega otroka. Ker vsakemu naročilu posebej nisem uspela nakloniti toliko časa (in sredstev), kot bi si želela, sem se odločila ustvariti narisane abecede, s katerimi lahko v zelo kratkem času narišem 100+ otroških imen."
+medium: "Illustrated Typography & Print"
+mediumSl: "Ilustrirana abeceda in oblikovanje"
+description: "Bespoke illustrated alphabets designed to compose over 100 personalized children’s name prints filled with whimsical themes like outer space and woodland tales."
+descriptionSl: "Avtorske ilustrirane abecede, s katerimi je mogoče v različnih pravljičnih in vesoljskih tematikah sestaviti več kot 100 personaliziranih otroških imen."
 featured: false
 order: 14
 panels:

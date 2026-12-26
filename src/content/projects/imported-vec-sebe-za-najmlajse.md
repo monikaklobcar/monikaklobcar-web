@@ -1,13 +1,13 @@
 ---
-title: "Slikanica VEČ SEBE za najmlajše"
+title: "More of Yourself for Little Ones (Picture Book)"
 titleSl: "Slikanica VEČ SEBE za najmlajše"
 category: "books"
-client: "https://masterchangetraining.si"
+client: "Master Change Training"
 year: "2026"
-medium: "Ilustracija, Karakterji"
-mediumSl: "Ilustracija, Karakterji"
-description: "Svetel svet psičke Abe: zgodbe o pogumu, rasti in zadovoljstvu Za slikanico Več sebe / za najmlajše sem ustvarila ilustracije, ki spremljajo resnične zgodbe psičke Abe ter mladim bralcem pomagajo vstopiti v njen svet."
-descriptionSl: "Svetel svet psičke Abe: zgodbe o pogumu, rasti in zadovoljstvu Za slikanico Več sebe / za najmlajše sem ustvarila ilustracije, ki spremljajo resnične zgodbe psičke Abe ter mladim bralcem pomagajo vstopiti v njen svet."
+medium: "Picture Book & Character Illustration"
+mediumSl: "Ilustracija slikanice in karakterjev"
+description: "Bright, uplifting storybook illustrations following the true-life adventures of little dog Aba — gentle tales of courage, growth, and everyday joy."
+descriptionSl: "Tople ilustracije za slikanico o resničnih zgodbah psičke Abe — svetel svet poguma, rasti in zadovoljstva za najmlajše bralce."
 featured: true
 order: 2
 panels:

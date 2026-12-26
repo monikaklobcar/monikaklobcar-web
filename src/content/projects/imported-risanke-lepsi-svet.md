@@ -1,13 +1,13 @@
 ---
-title: "Ilustracije za serijo risank za RTV / Borzen"
-titleSl: "Ilustracije za serijo risank za RTV / Borzen"
+title: "A Better World (Lepši svet) — RTV Animated Series"
+titleSl: "Serija risank Lepši svet (RTV / Borzen)"
 category: "cartoons"
-client: "Borzen in RTV SLO"
+client: "Borzen & RTV Slovenija"
 year: "2018"
-medium: "Karakterji, TV in video"
-mediumSl: "Karakterji, TV in video"
-description: "Razvoj karakterjev, grafična podoba in vektorska ilustracija Lepši svet je miniserija slovenskih okoljskih risank, ki pripoveduje o učinkoviti rabi energije ter obnovljivih virih energije. Namenjena je otrokom in njihovim staršem, da jih gledajo skupaj ter se pogovarjajo o okoljski problematiki."
-descriptionSl: "Razvoj karakterjev, grafična podoba in vektorska ilustracija Lepši svet je miniserija slovenskih okoljskih risank, ki pripoveduje o učinkoviti rabi energije ter obnovljivih virih energije. Namenjena je otrokom in njihovim staršem, da jih gledajo skupaj ter se pogovarjajo o okoljski problematiki."
+medium: "Character Design & Vector Animation Art"
+mediumSl: "Karakterji, grafična podoba in vektorska ilustracija"
+description: "Visual identity, character cast, and vector illustrations for a Slovenian TV miniseries teaching children and families about renewable energy and sustainability."
+descriptionSl: "Razvoj karakterjev, grafična podoba in vektorska ilustracija za miniserijo okoljskih risank o obnovljivih virih energije za RTV Slovenija in Borzen."
 featured: false
 order: 40
 panels:

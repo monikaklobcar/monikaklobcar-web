@@ -1,13 +1,13 @@
 ---
-title: "Branje je iskanje"
+title: "Reading Is Discovery (Branje je iskanje)"
 titleSl: "Branje je iskanje"
 category: "conceptual"
 client: "Knjižnica Franceta Balantiča Kamnik"
 year: "2020"
-medium: "Ilustracija"
-mediumSl: "Ilustracija"
-description: "Oblikovanje podobe za družinsko bralno značko Branje je iskanje Branje je iskanje je medobčinski bralni projekt osnovnih šol Kamnika in okolice. Namen projekta je širjenje bralne kulture med družine ter branje predstaviti kot prijetno, prostočasno dejavnost, ki povezuje. Sodelujoče družine z branjem, literarnimi izleti in obiskovanjem dogodkov zbirajo žige v bralne izkaznice."
-descriptionSl: "Oblikovanje podobe za družinsko bralno značko Branje je iskanje Branje je iskanje je medobčinski bralni projekt osnovnih šol Kamnika in okolice. Namen projekta je širjenje bralne kulture med družine ter branje predstaviti kot prijetno, prostočasno dejavnost, ki povezuje. Sodelujoče družine z branjem, literarnimi izleti in obiskovanjem dogodkov zbirajo žige v bralne izkaznice."
+medium: "Visual Identity & Digital Illustration"
+mediumSl: "Vizualna podoba in digitalna ilustracija"
+description: "Visual identity and storybook illustrations for a community family reading badge uniting schools and families in Kamnik around the joy of reading."
+descriptionSl: "Vizualna podoba in ilustracije za medobčinsko družinsko bralno značko osnovnih šol Kamnika in okolice, ki povezuje družine ob branju."
 featured: false
 order: 48
 panels:

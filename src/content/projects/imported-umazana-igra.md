@@ -1,13 +1,13 @@
 ---
-title: "Umazana igra"
+title: "Dirty Game (Umazana igra)"
 titleSl: "Umazana igra"
 category: "boardgames"
 client: "ZRC SAZU"
 year: "2023"
-medium: "Družabne in mobilne igre, Ilustracija, Karakterji, Oblikovanje"
-mediumSl: "Družabne in mobilne igre, Ilustracija, Karakterji, Oblikovanje"
-description: "Umazana igra je sodelovalna in izobraževalna igra, ki pokaže, kakšne so posledice nepremišljenega ravnanja z odpadki. V igri se igralci postavijo v vlogo podgan, ki s svojimi tolpami skušajo mesto vrniti v prijetno umazano stanje. Za igro sem razvila šest podganjih karakterjev, izdelala ilustracijo ter oblikovala embalažo, igralne karte, pravila igre ter knjižico dejstev."
-descriptionSl: "Umazana igra je sodelovalna in izobraževalna igra, ki pokaže, kakšne so posledice nepremišljenega ravnanja z odpadki. V igri se igralci postavijo v vlogo podgan, ki s svojimi tolpami skušajo mesto vrniti v prijetno umazano stanje. Za igro sem razvila šest podganjih karakterjev, izdelala ilustracijo ter oblikovala embalažo, igralne karte, pravila igre ter knjižico dejstev."
+medium: "Boardgame Art, Packaging & Characters"
+mediumSl: "Namizna igra, embalaža, karte in karakterji"
+description: "Cooperative educational card & board game about the hidden life of waste — featuring six mischievous rat characters, illustrated cards, box packaging, rules, and fact booklet."
+descriptionSl: "Sodelovalna in izobraževalna družabna igra o odpadkih za ZRC SAZU — šest podganjih karakterjev, ilustracija, embalaža, igralne karte, pravila in knjižica dejstev."
 featured: false
 order: 22
 panels:

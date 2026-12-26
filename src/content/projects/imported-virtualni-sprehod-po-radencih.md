@@ -1,15 +1,17 @@
 ---
-title: "Virtualni sprehod po Radencih"
+title: "Virtual Walk Through Radenci"
 titleSl: "Virtualni sprehod po Radencih"
 category: "arvr"
-client: "hotel Radin, Art Rebel 9"
+client: "Hotel Radin & ArtRebel9"
 year: "2023"
-medium: "AR / VR / 360, Ilustracija"
-mediumSl: "AR / VR / 360, Ilustracija"
-description: "360-stopinjska ilustracija za aplikacijo obogatene resničnosti (AR) Virtualni svet je bil ustvarjen za izobraževalno AR aplikacijo hotela Radin v Radencih."
-descriptionSl: "360-stopinjska ilustracija za aplikacijo obogatene resničnosti (AR) Virtualni svet je bil ustvarjen za izobraževalno AR aplikacijo hotela Radin v Radencih."
+medium: "360° AR Illustration"
+mediumSl: "360° ilustracija za AR aplikacijo"
+description: "Immersive 360-degree illustrated world crafted for Hotel Radin’s educational augmented-reality mobile application in Radenci."
+descriptionSl: "360-stopinjski ilustrirani svet, ustvarjen za izobraževalno aplikacijo obogatene resničnosti (AR) hotela Radin v Radencih."
 featured: false
 order: 25
+badge: "AR · 360° World"
+badgeSl: "AR · 360° svet"
 panels:
   - image: "../../assets/images/imported/virtualni-sprehod-po-radencih/virtualni-sprehod-po-radencih-01.webp"
     caption: "Virtualni sprehod po Radencih #1"

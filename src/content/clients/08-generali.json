@@ -1,0 +1,5 @@
+{
+  "name": "Generali",
+  "svgMarkup": "<svg viewBox=\"0 0 135 36\" class=\"h-7 w-auto\"><polygon points=\"15,7 25,18 15,29 5,18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"/><text x=\"33\" y=\"23\" font-family=\"Fraunces, serif\" font-weight=\"600\" font-size=\"15.5\" fill=\"currentColor\">Generali</text></svg>",
+  "order": 8
+}

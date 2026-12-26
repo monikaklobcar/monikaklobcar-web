@@ -1,13 +1,13 @@
 ---
-title: "Slikanica 'Napadla nas je Korona'"
-titleSl: "Slikanica 'Napadla nas je Korona'"
+title: "Picture Book “Corona Attacked Us”"
+titleSl: "Slikanica »Napadla nas je Korona«"
 category: "books"
-client: "Mark Sedlak (samozaložba)"
+client: "Mark Sedlak (Self-Published)"
 year: "2021"
-medium: "Ilustracija, Karakterji, Oblikovanje"
-mediumSl: "Ilustracija, Karakterji, Oblikovanje"
-description: "Izdelava karakterjev in ilustracij ter oblikovanje slikanice Avtorica teksta: 11-letna Maruška Sedlak"
-descriptionSl: "Izdelava karakterjev in ilustracij ter oblikovanje slikanice Avtorica teksta: 11-letna Maruška Sedlak"
+medium: "Picture Book Illustration & Layout"
+mediumSl: "Ilustracija, karakterji in prelom knjige"
+description: "Full character creation, expressive illustrations, and book layout for a charming children’s story written by 11-year-old author Maruška Sedlak."
+descriptionSl: "Izdelava karakterjev, ilustracij in celostno oblikovanje slikanice po zgodbi 11-letne avtorice Maruške Sedlak."
 featured: false
 order: 27
 panels:

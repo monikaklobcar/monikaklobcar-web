@@ -1,15 +1,17 @@
 ---
-title: "Virtualna izložba za prikaz produktov"
+title: "Virtual Showroom — 360° VR Product Space"
 titleSl: "Virtualna izložba za prikaz produktov"
 category: "arvr"
 client: "MBIT d.o.o."
 year: "2020"
-medium: "AR / VR / 360, Ilustracija"
-mediumSl: "AR / VR / 360, Ilustracija"
-description: "Mišek v mišji tovarni / VR 360 stopinjska ilustracija Za naročnika sem izdelala dve ilustraciji za navidezno resničnost oziroma 360 stopinjski prostor. Cilj je bil izdelati dve sobi (ki se lahko kasneje tudi širita), kamor naročnik pozicionira fotografije svojih izdelkov."
-descriptionSl: "Mišek v mišji tovarni / VR 360 stopinjska ilustracija Za naročnika sem izdelala dve ilustraciji za navidezno resničnost oziroma 360 stopinjski prostor. Cilj je bil izdelati dve sobi (ki se lahko kasneje tudi širita), kamor naročnik pozicionira fotografije svojih izdelkov."
+medium: "360° Virtual Reality Illustration"
+mediumSl: "360° VR ilustracija"
+description: "Two expandable 360° illustrated virtual reality rooms (“Mouse in the Mouse Factory”) designed as an interactive showcase space for client products."
+descriptionSl: "Dve razširljivi 360-stopinjski VR ilustrirani sobi (Mišek v mišji tovarni) za interaktivno predstavitev produktov v navidezni resničnosti."
 featured: false
 order: 34
+badge: "VR · 360° Showroom"
+badgeSl: "VR · 360° izložba"
 panels:
   - image: "../../assets/images/imported/virtualna-izlozba-za-prikaz-produktov/virtualna-izlozba-za-prikaz-produktov-01.webp"
     caption: "Virtualna izložba za prikaz produktov #1"

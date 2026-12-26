@@ -1,13 +1,13 @@
 ---
-title: "Oblikovanje igre Toliti"
+title: "Toliti — Mobile Word Game"
 titleSl: "Oblikovanje igre Toliti"
 category: "boardgames"
 client: "Top App"
 year: "2013"
-medium: "Družabne in mobilne igre, Ilustracija, Karakterji"
-mediumSl: "Družabne in mobilne igre, Ilustracija, Karakterji"
-description: "Oblikovanje karakterja, ilustracij, grafična podoba igre in oblikovanje uporabniškega vmesnika Igra Toliti je mobilna besedna igra slovenskih razvijalcev. Glavna junakinja igre je simpatična in radovedna čebelica z imenom Toliti."
-descriptionSl: "Oblikovanje karakterja, ilustracij, grafična podoba igre in oblikovanje uporabniškega vmesnika Igra Toliti je mobilna besedna igra slovenskih razvijalcev. Glavna junakinja igre je simpatična in radovedna čebelica z imenom Toliti."
+medium: "Game Art, Mascot & UI Design"
+mediumSl: "Oblikovanje igre, likov in vmesnika"
+description: "Game world illustration, UI design, and curious honeybee protagonist crafted for the Slovenian mobile word game Toliti."
+descriptionSl: "Oblikovanje glavnega lika radovedne čebelice Toliti, igralnega okolja in uporabniškega vmesnika za slovensko mobilno besedno igro."
 featured: false
 order: 43
 panels:

@@ -1,13 +1,13 @@
 ---
-title: "Oblikovanje igre SAVE CITY"
+title: "SAVE CITY — Interactive Mobile Game"
 titleSl: "Oblikovanje igre SAVE CITY"
 category: "boardgames"
-client: "GENERALI d.d."
+client: "Generali"
 year: "2018"
-medium: "Družabne in mobilne igre"
-mediumSl: "Družabne in mobilne igre"
-description: "Oblikovanje igre, karakterjev in uporabniškega vmesnika, vektorska ilustracija, 2D animacija V igri SAVE CITY zavarovalnice GENERALI igralec prevzame vlogo varuha mesta, meščanov in premoženja. Igra ga vodi skozi več stopenj – od doma, soseske in parkirišča, do rekreacije, sankanja in Generalijeve poslovalnice."
-descriptionSl: "Oblikovanje igre, karakterjev in uporabniškega vmesnika, vektorska ilustracija, 2D animacija V igri SAVE CITY zavarovalnice GENERALI igralec prevzame vlogo varuha mesta, meščanov in premoženja. Igra ga vodi skozi več stopenj – od doma, soseske in parkirišča, do rekreacije, sankanja in Generalijeve poslovalnice."
+medium: "Game Art, UI & 2D Animation"
+mediumSl: "Oblikovanje igre, UI in 2D animacija"
+description: "Full visual world, character cast, user interface, and 2D vector animation for Generali’s multi-level mobile game where players protect their neighborhood."
+descriptionSl: "Celovito oblikovanje igre, karakterjev, uporabniškega vmesnika in 2D vektorskih animacij za večstopenjsko igro zavarovalnice Generali."
 featured: false
 order: 45
 panels:

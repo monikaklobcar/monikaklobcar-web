@@ -1,15 +1,17 @@
 ---
-title: "karakter VITA"
-titleSl: "karakter VITA"
+title: "VITA — Brand Mascot Character"
+titleSl: "Karakter VITA"
 category: "character"
-client: "Zavarovalnica VITA I https://www.zav-vita.si"
+client: "Zavarovalnica VITA"
 year: "2025"
-medium: "Ilustracija, Karakterji"
-mediumSl: "Ilustracija, Karakterji"
-description: "Za Zavarovalnico VITA in promocijo Vitinega otroškega teka v okviru Ljubljanskega maratona sem zasnovala in oblikovala lik VITA – prijazno in dinamično ambasadorko, ki na igriv način spodbuja otroke k gibanju ter razvijanju odgovornosti. Koncept Karakter uteleša pozitivno energijo, radovednost in skrb za druge. Zasnovan je z nežnim pridihom zaščitništva, ki subtilno odraža vrednote varovanja in zaupanja. Osrednji prepoznavni element je značilni plašček–ogrinjalo , ki simbolizira njeno “supermoč”"
-descriptionSl: "Za Zavarovalnico VITA in promocijo Vitinega otroškega teka v okviru Ljubljanskega maratona sem zasnovala in oblikovala lik VITA – prijazno in dinamično ambasadorko, ki na igriv način spodbuja otroke k gibanju ter razvijanju odgovornosti. Koncept Karakter uteleša pozitivno energijo, radovednost in skrb za druge. Zasnovan je z nežnim pridihom zaščitništva, ki subtilno odraža vrednote varovanja in zaupanja. Osrednji prepoznavni element je značilni plašček–ogrinjalo , ki simbolizira njeno “supermoč”"
+medium: "Character Design & Digital Illustration"
+mediumSl: "Oblikovanje likov in ilustracija"
+description: "Friendly, energetic brand ambassador designed for Zavarovalnica VITA and the Ljubljana Marathon Kids’ Run — featuring her signature cape symbolizing care, confidence, and movement."
+descriptionSl: "Prijazna in dinamična maskota za Zavarovalnico VITA ter Vitin otroški tek na Ljubljanskem maratonu — z značilnim plaščkom, ki simbolizira skrb, zaupanje in gibanje."
 featured: false
 order: 6
+role: "Brand Ambassador Mascot"
+roleSl: "Maskota blagovne znamke"
 panels:
   - image: "../../assets/images/imported/karakter-vita/karakter-vita-01.webp"
     caption: "karakter VITA #1"

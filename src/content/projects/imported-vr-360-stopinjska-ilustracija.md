@@ -1,14 +1,17 @@
 ---
-title: "Nekega zimskega dne / 360 stopinjska ilustracija"
-titleSl: "Nekega zimskega dne / 360 stopinjska ilustracija"
+title: "One Winter’s Day — 360° VR Illustration"
+titleSl: "Nekega zimskega dne / 360° ilustracija"
 category: "arvr"
 year: "2019"
-medium: "AR / VR / 360, Ilustracija"
-mediumSl: "AR / VR / 360, Ilustracija"
-description: "Moja čisto prva VR 360 stopinjska ilustracija – okolje s preprosto zimsko pokrajino za navidezno resničnost (Virtual Reality). V primerjavi z 2D sliko te takoj prestavi v drug svet.? Če smo bili prej navajeni sliko samo gledati, se moramo zdaj aktivno vključiti v okolje, v mojem primeru sledimo stopinjam ter ilustriran svet postopoma odkrivamo.?"
-descriptionSl: "Moja čisto prva VR 360 stopinjska ilustracija – okolje s preprosto zimsko pokrajino za navidezno resničnost (Virtual Reality). V primerjavi z 2D sliko te takoj prestavi v drug svet.? Če smo bili prej navajeni sliko samo gledati, se moramo zdaj aktivno vključiti v okolje, v mojem primeru sledimo stopinjam ter ilustriran svet postopoma odkrivamo.?"
+medium: "360° Spatial Illustration"
+mediumSl: "360° prostorska ilustracija"
+description: "A serene snowy 360-degree virtual reality landscape inviting viewers to step inside the artwork and follow footprints through an illustrated winter world."
+descriptionSl: "Prva avtorska 360-stopinjska zimska VR pokrajina, v katero gledalec aktivno stopi in ob sledenju stopinjam postopoma odkriva ilustriran svet."
 featured: false
 order: 46
+client: "Personal VR Exploration"
+badge: "VR · 360° Landscape"
+badgeSl: "VR · 360° pokrajina"
 panels:
   - image: "../../assets/images/imported/vr-360-stopinjska-ilustracija/vr-360-stopinjska-ilustracija-01.webp"
     caption: "Nekega zimskega dne / 360 stopinjska ilustracija #1"

@@ -1,13 +1,13 @@
 ---
-title: "Zakulisje evropskih projektov"
+title: "Behind the Scenes of European Projects"
 titleSl: "Zakulisje evropskih projektov"
 category: "conceptual"
-client: "ZRC SAZU"
+client: "Založba ZRC SAZU"
 year: "2024"
-medium: "Ilustracija"
-mediumSl: "Ilustracija"
-description: "Avtor: Gregor Cerinšek Založba: ZALOŽBA ZRC"
-descriptionSl: "Avtor: Gregor Cerinšek Založba: ZALOŽBA ZRC"
+medium: "Editorial Book Illustration"
+mediumSl: "Uredniška knjižna ilustracija"
+description: "Witty editorial illustrations crafted for Gregor Cerinšek’s publication by Založba ZRC exploring the real-world workings of European research projects."
+descriptionSl: "Duhovite uredniške ilustracije za knjigo avtorja Gregorja Cerinška pri Založbi ZRC o zakulisju evropskih projektov."
 featured: false
 order: 16
 panels:
