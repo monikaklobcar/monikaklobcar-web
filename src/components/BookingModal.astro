@@ -12,29 +12,28 @@ const vDict = vGetDict(vLang);
 const vCalSlug = vNormalizeCalComSlug(vSettings.vCalComLink);
 const vHasCalCom = vCalSlug.length > 0;
 const vCalFullUrl = vHasCalCom ? `https://cal.com/${vCalSlug}` : '';
-const vCalEmbedUrl = vHasCalCom ? `https://cal.com/${vCalSlug}?embed=true&theme=light` : '';
 ---
 
 <div
   id="booking-modal"
-  class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/75 backdrop-blur-sm p-4"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/75 backdrop-blur-sm p-2 sm:p-4"
   role="dialog"
   aria-modal="true"
   aria-labelledby="booking-title"
   data-lang={vLang}
   data-has-cal={String(vHasCalCom)}
-  data-cal-embed-url={vCalEmbedUrl}
+  data-cal-slug={vCalSlug}
 >
   <div
     class:list={[
-      'relative w-full bg-paper rounded-3xl shadow-2xl border border-ink/10 p-6 sm:p-8 max-h-[92vh] overflow-y-auto',
-      vHasCalCom ? 'max-w-3xl' : 'max-w-lg',
+      'relative w-full bg-paper rounded-3xl shadow-2xl border border-ink/10 p-4 sm:p-8 max-h-[92vh] overflow-y-auto',
+      vHasCalCom ? 'max-w-4xl' : 'max-w-lg',
     ]}
   >
     <button
       id="booking-close"
       type="button"
-      class="absolute top-4 right-4 w-9 h-9 rounded-full bg-paperDark text-ink hover:bg-terracotta hover:text-paper flex items-center justify-center transition-colors cursor-pointer"
+      class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 w-9 h-9 rounded-full bg-paperDark text-ink hover:bg-terracotta hover:text-paper flex items-center justify-center transition-colors cursor-pointer"
       aria-label="Close Booking Modal"
     >
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -44,23 +43,27 @@ const vCalEmbedUrl = vHasCalCom ? `https://cal.com/${vCalSlug}?embed=true&theme=
 
     {
       vHasCalCom ? (
-        <!-- LIVE CAL.COM MODAL EMBED -->
+        <!-- LIVE CAL.COM OFFICIAL EMBED -->
         <div>
           <span class="inline-block px-3 py-1 rounded-full bg-tealForest/10 text-tealForest text-xs font-semibold uppercase tracking-wider mb-2">
             {vDict.bookingBadge}
           </span>
-          <h3 id="booking-title" class="font-serif text-2xl sm:text-3xl text-ink mb-1">
+          <h3 id="booking-title" class="font-serif text-2xl sm:text-3xl text-ink mb-1 pr-10">
             {vDict.bookingTitle}
           </h3>
-          <p class="text-sm text-inkMuted mb-5">{vDict.bookingCalSubtitle}</p>
+          <p class="text-sm text-inkMuted mb-4 sm:mb-5">{vDict.bookingCalSubtitle}</p>
 
-          <div class="w-full rounded-2xl overflow-hidden border border-ink/10 bg-white min-h-[520px]">
-            <iframe
-              id="cal-embed-frame"
-              title="Cal.com Scheduler"
-              src=""
-              class="w-full h-[540px] border-0"
-              loading="lazy"
+          <div class="relative w-full rounded-2xl overflow-hidden border border-ink/10 bg-white min-h-[540px]">
+            <div
+              id="cal-embed-loading"
+              class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-sm text-inkMuted bg-white pointer-events-none"
+            >
+              <span class="w-7 h-7 rounded-full border-2 border-terracotta/30 border-t-terracotta animate-spin" />
+              <span>{vLang === 'sl' ? 'Nalagam koledar Cal.com …' : 'Loading Cal.com calendar…'}</span>
+            </div>
+            <div
+              id="cal-inline-embed"
+              class="w-full min-h-[540px] overflow-auto relative z-[1]"
             />
           </div>
 
@@ -79,7 +82,7 @@ const vCalEmbedUrl = vHasCalCom ? `https://cal.com/${vCalSlug}?embed=true&theme=
         <!-- INTERACTIVE TEST STATE (Until Cal.com link is configured in Pages CMS) -->
         <>
           <div id="booking-form-container">
-            <div class="flex flex-wrap items-center gap-2 mb-2">
+            <div class="flex flex-wrap items-center gap-2 mb-2 pr-10">
               <span class="inline-block px-3 py-1 rounded-full bg-terracotta/10 text-terracotta text-xs font-semibold uppercase tracking-wider">
                 {vDict.bookingBadge}
               </span>
@@ -199,17 +202,96 @@ const vCalEmbedUrl = vHasCalCom ? `https://cal.com/${vCalSlug}?embed=true&theme=
 <script>
   const vBookingModal = document.getElementById('booking-modal');
   const vHasCal = vBookingModal?.dataset.hasCal === 'true';
-  const vCalEmbedUrl = vBookingModal?.dataset.calEmbedUrl || '';
+  const vCalSlug = vBookingModal?.dataset.calSlug || '';
   const vLang = vBookingModal?.dataset.lang || 'en';
-  const vCalFrame = document.getElementById('cal-embed-frame') as HTMLIFrameElement | null;
+  const vCalMountEl = document.getElementById('cal-inline-embed');
+  const vCalLoadingEl = document.getElementById('cal-embed-loading');
 
+  let vCalMounted = false;
   let vSelectedDay = vLang === 'sl' ? 'Pon 28' : 'Mon 28';
   let vSelectedTime = '10:00';
 
+  function vMountCalEmbed() {
+    if (vCalMounted || !vCalSlug || !vCalMountEl) return;
+    vCalMounted = true;
+
+    const vWin = window as unknown as {
+      Cal?: {
+        (...vArgs: unknown[]): void;
+        loaded?: boolean;
+        ns?: Record<string, (...vArgs: unknown[]) => void>;
+        q?: unknown[];
+      };
+    };
+
+    // Official Cal.com lightweight embed loader
+    if (!vWin.Cal) {
+      const vQueueFn = function (...vArgs: unknown[]) {
+        const vCalRef = vWin.Cal!;
+        if (!vCalRef.loaded) {
+          vCalRef.ns = {};
+          vCalRef.q = vCalRef.q || [];
+          const vScript = document.createElement('script');
+          vScript.src = 'https://app.cal.com/embed/embed.js';
+          vScript.async = true;
+          document.head.appendChild(vScript);
+          vCalRef.loaded = true;
+        }
+        if (vArgs[0] === 'init') {
+          const vApi = function (...vNsArgs: unknown[]) {
+            (vApi as unknown as { q: unknown[] }).q.push(vNsArgs);
+          };
+          (vApi as unknown as { q: unknown[] }).q = [];
+          const vNamespace = vArgs[1];
+          if (typeof vNamespace === 'string') {
+            vCalRef.ns = vCalRef.ns || {};
+            vCalRef.ns[vNamespace] = vCalRef.ns[vNamespace] || vApi;
+            vCalRef.ns[vNamespace](...vArgs);
+            vCalRef.q?.push(['initNamespace', vNamespace]);
+          } else {
+            vCalRef.q?.push(vArgs);
+          }
+          return;
+        }
+        vCalRef.q?.push(vArgs);
+      };
+      vWin.Cal = vQueueFn;
+    }
+
+    vWin.Cal('init', 'booking', { origin: 'https://cal.com' });
+    vWin.Cal.ns?.booking?.('inline', {
+      elementOrSelector: '#cal-inline-embed',
+      calLink: vCalSlug,
+      config: {
+        layout: 'month_view',
+        theme: 'light',
+      },
+    });
+    vWin.Cal.ns?.booking?.('ui', {
+      theme: 'light',
+      cssVarsPerTheme: {
+        light: {
+          'cal-brand': '#D95D39',
+        },
+      },
+      hideEventTypeDetails: false,
+      layout: 'month_view',
+    });
+    vWin.Cal.ns?.booking?.('on', {
+      action: '__iframeReady',
+      callback: () => {
+        vCalLoadingEl?.classList.add('hidden');
+      },
+    });
+    window.setTimeout(() => {
+      vCalLoadingEl?.classList.add('hidden');
+    }, 3500);
+  }
+
   function vOpenBookingModal() {
     if (!vBookingModal) return;
-    if (vHasCal && vCalFrame && !vCalFrame.src) {
-      vCalFrame.src = vCalEmbedUrl;
+    if (vHasCal) {
+      vMountCalEmbed();
     } else {
       document.getElementById('booking-form-container')?.classList.remove('hidden');
       document.getElementById('booking-success-container')?.classList.add('hidden');
@@ -313,8 +395,8 @@ const vCalEmbedUrl = vHasCalCom ? `https://cal.com/${vCalSlug}?embed=true&theme=
       if (vSummaryEl) {
         vSummaryEl.textContent =
           vLang === 'sl'
-            ? `Hvala, ${vName}! Tvoj 25-minutni uvodni klic za »${vType}« je predvidoma rezerviran za ${vSelectedDay} ob ${vSelectedTime} CET.`
-            : `Thank you, ${vName}! Your 25-minute discovery call for "${vType}" is penciled in for ${vSelectedDay} at ${vSelectedTime} CET.`;
+            ? `Hvala, ${vName}! Tvoj 30-minutni uvodni klic za »${vType}« je predvidoma rezerviran za ${vSelectedDay} ob ${vSelectedTime} CET.`
+            : `Thank you, ${vName}! Your 30-minute discovery call for "${vType}" is penciled in for ${vSelectedDay} at ${vSelectedTime} CET.`;
       }
 
       document.getElementById('booking-form-container')?.classList.add('hidden');
