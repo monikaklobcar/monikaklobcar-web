@@ -1,4 +1,4 @@
-name: Build and Deploy to GitHub Pages
+name: Build and Deploy (GitHub Pages + Neoserv Beta)
 
 on:
   push:
@@ -42,9 +42,9 @@ jobs:
           restore-keys: |
             astro-assets-${{ runner.os }}-
 
-      - name: Build Astro static site
+      - name: Build Astro static site (GitHub Pages)
         env:
-          # Preview deployment on GitHub Pages (does not touch monikaklobcar.com)
+          ASTRO_TELEMETRY_DISABLED: '1'
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: npm run build
@@ -65,10 +65,66 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-  # =========================================================================
-  # KASNEJŠA OBJAVA NA NEOSERV cPANEL (SFTP/FTP) — trenutno izklopljeno
-  # Ko bo nova stran pripravljena za produkcijsko domeno monikaklobcar.com:
-  # 1. V GitHub Secrets dodaj FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
-  # 2. Nastavi SITE_URL=https://monikaklobcar.com in BASE_PATH=/
-  # 3. Odkomentiraj spodnji korak (npr. SamKirkland/FTP-Deploy-Action)
-  # =========================================================================
+  deploy-neoserv:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check if Neoserv FTP secrets are configured
+        id: check_ftp
+        env:
+          vFtpServer: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -n "$vFtpServer" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.check_ftp.outputs.enabled == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        if: steps.check_ftp.outputs.enabled == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.check_ftp.outputs.enabled == 'true'
+        run: npm ci
+
+      - name: Restore Astro image cache
+        if: steps.check_ftp.outputs.enabled == 'true'
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.astro
+          key: astro-assets-${{ runner.os }}-${{ hashFiles('src/assets/**') }}
+          restore-keys: |
+            astro-assets-${{ runner.os }}-
+
+      - name: Build Astro static site (beta.monikaklobcar.com)
+        if: steps.check_ftp.outputs.enabled == 'true'
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+          SITE_URL: https://beta.monikaklobcar.com
+          BASE_PATH: /
+        run: npm run build
+
+      - name: Deploy dist/ to Neoserv cPanel (FTPS)
+        if: steps.check_ftp.outputs.enabled == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          local-dir: ./dist/
+          server-dir: /
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .well-known/**
+            cgi-bin/**
