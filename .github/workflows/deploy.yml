@@ -95,14 +95,14 @@ jobs:
         if: steps.check_ftp.outputs.enabled == 'true'
         run: npm ci
 
-      - name: Restore Astro image cache
+      - name: Cache Astro image assets (Neoserv)
         if: steps.check_ftp.outputs.enabled == 'true'
         uses: actions/cache@v4
         with:
           path: node_modules/.astro
-          key: astro-assets-${{ runner.os }}-${{ hashFiles('src/assets/**') }}
+          key: astro-assets-neoserv-${{ runner.os }}-${{ hashFiles('src/assets/**') }}
           restore-keys: |
-            astro-assets-${{ runner.os }}-
+            astro-assets-neoserv-${{ runner.os }}-
 
       - name: Build Astro static site (beta.monikaklobcar.com)
         if: steps.check_ftp.outputs.enabled == 'true'
