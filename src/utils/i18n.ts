@@ -182,7 +182,7 @@ export const vTranslations = {
     lightboxMedium: 'Medium & Tools',
     lightboxPanel: 'Panel',
     lightboxInquire: 'Inquire About Similar Project',
-    bookingBadge: 'Discovery Call · 25 min',
+    bookingBadge: 'Discovery Call · 30 min',
     bookingTestBadge: 'Test Mode (Cal.com not linked yet)',
     bookingTitle: 'Let’s bring your world to life',
     bookingSubtitle:
@@ -247,7 +247,7 @@ export const vTranslations = {
     lightboxMedium: 'Tehnika in orodja',
     lightboxPanel: 'Slika',
     lightboxInquire: 'Povprašaj za podoben projekt',
-    bookingBadge: 'Uvodni klic · 25 min',
+    bookingBadge: 'Uvodni klic · 30 min',
     bookingTestBadge: 'Testno stanje (Cal.com še ni povezan)',
     bookingTitle: 'Oživimo vaš svet skupaj',
     bookingSubtitle:

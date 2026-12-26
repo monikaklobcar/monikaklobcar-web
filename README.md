@@ -6,8 +6,10 @@ Sodobna statična portfeljska spletna stran za ilustratorko **Moniko Klobčar** 
 
 - **GitHub račun:** `monikaklobcar` (`monika.klobcar@gmail.com`)
 - **GitHub repozitorij:** https://github.com/monikaklobcar/monikaklobcar-web
+- **Beta spletna stran (Neoserv):** https://beta.monikaklobcar.com/
 - **Predogled (GitHub Pages):** https://monikaklobcar.github.io/monikaklobcar-web/
 - **Urejevalnik za Moniko (Pages CMS):** https://app.pagescms.org (prijava z GitHub računom `monikaklobcar`)
+- **Rezervacije klicev (Cal.com):** https://cal.com/monikaklobcar/30min (račun `monika.klobcar@gmail.com`)
 - **Produkcijska domena (kasneje):** `monikaklobcar.com` (trenutno se je ne dotikamo)
 
 ## Ključne lastnosti
