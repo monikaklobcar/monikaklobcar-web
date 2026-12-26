@@ -1,14 +1,37 @@
 ---
-import { vGetDict, type vLocale } from '../utils/i18n';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { vBuildUrl, vGetDict, type vLocale } from '../utils/i18n';
 
 interface Props {
   vLang: vLocale;
   vVideoUrl?: string;
+  vVideoPoster?: ImageMetadata;
+  vVideoLabel?: string;
 }
 
-const { vLang, vVideoUrl = '' } = Astro.props;
+const {
+  vLang,
+  vVideoUrl = '',
+  vVideoPoster,
+  vVideoLabel = 'Showreel',
+} = Astro.props;
+
 const vDict = vGetDict(vLang);
-const vHasVideo = vVideoUrl.trim().length > 0;
+const vTrimmedVideo = vVideoUrl.trim();
+const vHasVideo = vTrimmedVideo.length > 0;
+const vResolvedVideoSrc = vHasVideo
+  ? /^https?:\/\//i.test(vTrimmedVideo)
+    ? vTrimmedVideo
+    : vBuildUrl(vTrimmedVideo)
+  : '';
+
+const vPosterUrl =
+  vHasVideo && vVideoPoster
+    ? vVideoPoster.format === 'svg' || vVideoPoster.format === 'gif'
+      ? vVideoPoster.src
+      : (await getImage({ src: vVideoPoster, format: 'webp', width: 1600 })).src
+    : undefined;
 ---
 
 <section id="hero-section" class="w-full bg-ink relative overflow-hidden">
@@ -21,11 +44,13 @@ const vHasVideo = vVideoUrl.trim().length > 0;
       vHasVideo ? (
         <video
           id="hero-showreel-video"
-          src={vVideoUrl}
+          src={vResolvedVideoSrc}
+          poster={vPosterUrl}
           autoplay
           muted
           loop
           playsinline
+          preload="metadata"
           class="w-full h-full object-cover block"
         />
       ) : (
@@ -36,16 +61,34 @@ const vHasVideo = vVideoUrl.trim().length > 0;
     <!-- Subtle vignette overlay -->
     <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-ink/15"></div>
 
-    <!-- Scene Label Badge (Top Left) -->
+    <!-- Scene / Video Label Badge (Top Left) -->
     <div class="absolute top-4 left-4 sm:top-6 sm:left-8 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ink/55 backdrop-blur-md border border-paper/15 text-paper text-xs font-medium tracking-wide">
       <span class="w-2 h-2 rounded-full bg-ochre animate-pulse"></span>
-      <span id="hero-scene-label">{vDict.showreelScenes[0]}</span>
+      <span id="hero-scene-label">{vHasVideo ? vVideoLabel : vDict.showreelScenes[0]}</span>
     </div>
 
     <!-- Bottom Right Controls -->
     <div class="absolute bottom-4 right-4 sm:bottom-6 sm:right-8 flex items-center gap-3 bg-ink/55 backdrop-blur-md px-3.5 py-2 rounded-full border border-paper/15">
       {
-        !vHasVideo && (
+        vHasVideo ? (
+          <>
+            <button
+              id="hero-mute-toggle"
+              type="button"
+              class="text-paper hover:text-ochre transition-colors focus:outline-none flex items-center gap-1 text-xs font-semibold cursor-pointer"
+              aria-label="Toggle Sound"
+            >
+              <svg id="hero-muted-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+              </svg>
+              <svg id="hero-unmuted-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+            </button>
+            <div class="w-px h-4 bg-paper/20" />
+          </>
+        ) : (
           <>
             <div id="hero-scene-dots" class="flex items-center gap-2">
               {vDict.showreelScenes.map((vSceneLabel, vIdx) => (
@@ -88,6 +131,9 @@ const vHasVideo = vVideoUrl.trim().length > 0;
   const vPlayToggleBtn = document.getElementById('hero-play-toggle');
   const vPauseIcon = document.getElementById('hero-pause-icon');
   const vPlayIcon = document.getElementById('hero-play-icon');
+  const vMuteToggleBtn = document.getElementById('hero-mute-toggle');
+  const vMutedIcon = document.getElementById('hero-muted-icon');
+  const vUnmutedIcon = document.getElementById('hero-unmuted-icon');
 
   if (vVideoEl && vPlayToggleBtn) {
     vPlayToggleBtn.addEventListener('click', () => {
@@ -100,6 +146,12 @@ const vHasVideo = vVideoUrl.trim().length > 0;
         vPauseIcon?.classList.add('hidden');
         vPlayIcon?.classList.remove('hidden');
       }
+    });
+
+    vMuteToggleBtn?.addEventListener('click', () => {
+      vVideoEl.muted = !vVideoEl.muted;
+      vMutedIcon?.classList.toggle('hidden', !vVideoEl.muted);
+      vUnmutedIcon?.classList.toggle('hidden', vVideoEl.muted);
     });
   } else if (vCanvasEl && vContainer) {
     const vCtx = vCanvasEl.getContext('2d');

@@ -1,7 +1,14 @@
 media:
-  input: src/assets/images
-  output: ../../assets/images
-  categories: [image]
+  - name: images
+    label: Slike
+    input: src/assets/images
+    output: ../../assets/images
+    categories: [image]
+  - name: videos
+    label: Videi (Showreel)
+    input: public/media
+    output: /media
+    categories: [video]
 
 content:
   - name: settings
@@ -35,9 +42,24 @@ content:
         type: string
         description: Vnesi svoj Cal.com naslov (npr. monika-klobcar/25min ali cel URL). Če je polje prazno, gumb Book a Call prikazuje testno stanje.
       - name: vHeroVideoUrl
-        label: Video povezava za Showreel (neobvezno)
+        label: Video za glavno pasico (Showreel MP4/WebM)
+        type: file
+        options:
+          media: videos
+          categories: [video]
+        description: Naloži kratek video (MP4/WebM, brez zvoka, priporočeno do 8 MB). Če izprazniš, se prikaže vgrajeni animirani Showreel.
+      - name: vHeroVideoPoster
+        label: Naslovna slika videa — Poster (neobvezno)
+        type: image
+        options:
+          media: images
+        description: Slika, ki se prikaže za delček sekunde, preden se video naloži.
+      - name: vHeroVideoLabelEn
+        label: Oznaka na videu (Angleško)
         type: string
-        description: Če ostane prazno, se na vrhu domače strani prikazuje vgrajeni animirani Showreel.
+      - name: vHeroVideoLabelSl
+        label: Oznaka na videu (Slovensko)
+        type: string
       - name: vHeroStatementEn
         label: Uvodna izjava (Angleško)
         type: text
